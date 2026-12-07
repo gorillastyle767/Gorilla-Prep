@@ -1,0 +1,441 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .pf { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: grid; gap: var(--cds-gap-xl); }
+  .pf h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .pf h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .pf .sub { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+  .pf .lede { margin: var(--cds-gap-sm) 0 0; max-width: 70ch; }
+  .pf .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); max-width: 75ch; }
+  .pf .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .pf .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .pf .kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .pf .kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); white-space: nowrap; }
+  .pf .kpi-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+  .pf .tbl-wrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .pf table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+  .pf th, .pf td { text-align: left; padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .pf th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); background: var(--color-panel); }
+  .pf td.num, .pf th.num { text-align: right; }
+  .pf tbody tr:last-child td { border-bottom: 0; }
+  .pf .good { color: var(--color-ok); }
+  .pf .bad { color: var(--color-bad); }
+  .pf .warn { color: var(--color-warn); }
+  .pf .muted { color: var(--color-fg-muted); }
+  .pf .tier { display: inline-block; min-width: 1.6em; text-align: center; border-radius: var(--cds-radius); padding: 0 var(--cds-pad-xs); font-weight: var(--cds-font-weight-medium); border: 1px solid var(--color-border-line); }
+  .pf .tier-A { color: var(--color-ok); border-color: var(--color-ok); }
+  .pf .tier-B { color: var(--color-warn); border-color: var(--color-warn); }
+  .pf .empty { padding: var(--cds-pad-lg); color: var(--color-fg-muted); }
+  .pf .chart { position: relative; min-height: 220px; }
+  .pf .chart svg { display: block; width: 100%; }
+  .pf .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .pf .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .pf details summary { cursor: pointer; color: var(--color-fg-muted); }
+  .pf details ul { max-width: 75ch; color: var(--color-fg-muted); }
+  .pf a { color: inherit; }
+</style>
+
+<div class="pf">
+  <header id="top">
+    <h1>PickFinder: NFL &amp; NBA on Polymarket</h1>
+    <p class="sub">Polymarket and Hard Rock Bet prices compared with a consensus of DraftKings, Kalshi and other markets, plus what the most profitable Polymarket sports traders are holding.</p>
+    <p class="lede" data-read lang="en">Right now: <b data-draw="t-picks" data-source="summary" data-field="plus_ev_now" data-row="0">—</b> +EV picks and <b data-draw="t-leans" data-source="summary" data-field="sharp_leans_now" data-row="0">—</b> sharp-money leans across <b data-draw="t-games" data-source="summary" data-field="games_compared" data-row="0">—</b> games with comparable lines. Scanned <span data-draw="t-time">—</span>.</p>
+  </header>
+
+  <section class="kpis" id="kpis">
+    <div class="card" id="kpi-picks">
+      <div class="kpi-label">+EV picks now</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-picks" data-source="summary" data-field="plus_ev_now" data-row="0"></div>
+      <div class="kpi-foot">EV after fees ≥ <span data-draw="k-minev" data-source="summary" data-field="min_ev" data-row="0">—</span></div>
+    </div>
+    <div class="card" id="kpi-best">
+      <div class="kpi-label">Best EV now</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-best" data-source="summary" data-field="best_ev_now" data-row="0"></div>
+      <div class="kpi-foot">Per $1 staked, after Polymarket fee</div>
+    </div>
+    <div class="card" id="kpi-leans">
+      <div class="kpi-label">Sharp-money leans</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-leans" data-source="summary" data-field="sharp_leans_now" data-row="0"></div>
+      <div class="kpi-foot">From <span data-draw="k-wallets" data-source="summary" data-field="sharp_wallets" data-row="0">—</span> top sports wallets</div>
+    </div>
+    <div class="card" id="kpi-clv">
+      <div class="kpi-label">Closing line value</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-clv" data-source="summary" data-field="avg_clv" data-row="0"></div>
+      <div class="kpi-foot">Beat the close on <span data-draw="k-beat" data-source="summary" data-field="beat_close" data-row="0">—</span> of <span data-draw="k-clvn" data-source="summary" data-field="clv_n" data-row="0">—</span> picks</div>
+    </div>
+    <div class="card" id="kpi-arbs">
+      <div class="kpi-label">Polymarket–Kalshi arbitrage</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-arbs" data-source="summary" data-field="arbs_now" data-row="0"></div>
+      <div class="kpi-foot">Fair odds from <span data-draw="k-sources" data-source="summary" data-field="sources" data-row="0">—</span></div>
+    </div>
+    <div class="card" id="kpi-record">
+      <div class="kpi-label">Record (settled picks)</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-record"></div>
+      <div class="kpi-foot"><span data-draw="k-open" data-source="summary" data-field="open" data-row="0">—</span> picks still open</div>
+    </div>
+    <div class="card" id="kpi-roi">
+      <div class="kpi-label">ROI (settled picks)</div>
+      <div class="kpi-value dash-skeleton" data-draw="k-roi" data-source="summary" data-field="roi" data-row="0"></div>
+      <div class="kpi-foot">P&amp;L <span data-draw="k-pnl" data-source="summary" data-field="pnl" data-row="0">—</span> at suggested stakes</div>
+    </div>
+  </section>
+
+  <section id="picks">
+    <h2>+EV picks</h2>
+    <p class="note">Price is the average fill from the live order book at the suggested stake. Fair is the consensus of DraftKings, Kalshi and any other sources (see "How the numbers are worked out"). Tier A: EV ≥ 4% with sources agreeing and no sharp money against. Stake is quarter-Kelly on the bankroll set in the scanner, capped at 3%.</p>
+    <div class="tbl-wrap">
+      <table data-source="picks" data-row-key="game,bet">
+        <thead><tr>
+          <th data-field="tier">Tier</th><th data-field="league">League</th><th data-field="game">Game</th><th data-field="start">Start</th>
+          <th data-field="bet">Bet</th><th class="num" data-field="price">Price</th><th class="num" data-field="fair">Fair</th>
+          <th class="num" data-field="dk">DraftKings</th><th class="num" data-field="kalshi">Kalshi</th><th class="num" data-field="model">Model</th>
+          <th class="num" data-field="ev">EV</th><th class="num" data-field="stake">Stake</th><th class="num" data-field="depth_usd">Liquidity</th>
+          <th data-field="signals">Signals</th><th data-field="link">Market</th>
+        </tr></thead>
+        <tbody data-draw="picks-body"></tbody>
+      </table>
+      <div class="empty" data-draw="picks-empty" hidden></div>
+    </div>
+  </section>
+
+  <section id="hardrock">
+    <h2>Hard Rock Bet +EV</h2>
+    <p class="note">Hard Rock's own lines (Florida feed where it differs) priced against everyone else: DraftKings, Kalshi, Polymarket's mid-price, and Pinnacle and FanDuel when available. EV is per $1 at Hard Rock's odds; stake is quarter-Kelly. Hard Rock never counts toward its own fair price.</p>
+    <div class="tbl-wrap">
+      <table data-source="hardrock" data-row-key="game,bet">
+        <thead><tr>
+          <th data-field="tier">Tier</th><th data-field="league">League</th><th data-field="game">Game</th><th data-field="start">Start</th>
+          <th data-field="bet">Bet</th><th class="num" data-field="odds">Hard Rock odds</th><th class="num" data-field="fair">Fair</th>
+          <th class="num" data-field="ev">EV</th><th class="num" data-field="stake">Stake</th>
+          <th data-field="sources">Priced from</th><th data-field="signals">Signals</th>
+        </tr></thead>
+        <tbody data-draw="hardrock-body"></tbody>
+      </table>
+      <div class="empty" data-draw="hardrock-empty" hidden></div>
+    </div>
+  </section>
+
+  <section id="leans">
+    <h2>Sharp-money leans</h2>
+    <p class="note">Moneylines where Polymarket's most profitable sports wallets hold at least $5K on one side and 3× more than on the other. This follows proven traders; it is not a price edge, so check the EV column.</p>
+    <div class="tbl-wrap">
+      <table data-source="leans" data-row-key="game">
+        <thead><tr>
+          <th data-field="league">League</th><th data-field="game">Game</th><th data-field="start">Start</th><th data-field="side">Sharps on</th>
+          <th class="num" data-field="sharp_for">Sharp $ for</th><th class="num" data-field="sharp_against">Against</th>
+          <th class="num" data-field="price">Price</th><th class="num" data-field="fair">Fair</th><th class="num" data-field="ev">EV</th>
+          <th data-field="top_wallets">Top wallets</th><th data-field="link">Market</th>
+        </tr></thead>
+        <tbody data-draw="leans-body"></tbody>
+      </table>
+      <div class="empty" data-draw="leans-empty" hidden></div>
+    </div>
+  </section>
+
+  <section id="arbs">
+    <h2>Polymarket–Kalshi arbitrage</h2>
+    <p class="note">Buying one team on Polymarket and the other on Kalshi for less than $1 combined, after both exchanges' fees, locks in a profit whoever wins. These close fast and need accounts and funds on both exchanges.</p>
+    <div class="tbl-wrap">
+      <table data-source="arbs" data-row-key="game,poly_side">
+        <thead><tr>
+          <th data-field="league">League</th><th data-field="game">Game</th><th data-field="start">Start</th>
+          <th data-field="poly_side">Buy on Polymarket</th><th class="num" data-field="poly_cost">Cost</th>
+          <th data-field="kalshi_side">Buy on Kalshi</th><th class="num" data-field="kalshi_cost">Cost</th>
+          <th class="num" data-field="locked_return">Locked return</th><th data-field="link">Market</th>
+        </tr></thead>
+        <tbody data-draw="arbs-body"></tbody>
+      </table>
+      <div class="empty" data-draw="arbs-empty" hidden></div>
+    </div>
+  </section>
+
+  <section id="backtest">
+    <h2>Does the model beat the market?</h2>
+    <p class="note">Every game this season, predicted using only games played before it, then scored against the real result. Lower log loss is better. The scanner gives the model only the weight it earned here, so a 0% weight means fair odds come from the markets alone.</p>
+    <div class="tbl-wrap">
+      <table data-source="backtest" data-row-key="league,market">
+        <thead><tr>
+          <th data-field="league">League</th><th data-field="market">Market</th><th class="num" data-field="games">Games</th>
+          <th class="num" data-field="logloss_market">Market log loss</th><th class="num" data-field="logloss_model">Model log loss</th>
+          <th class="num" data-field="accuracy_market">Market picks winner</th><th class="num" data-field="accuracy_model">Model picks winner</th>
+          <th class="num" data-field="model_weight">Model weight used</th>
+        </tr></thead>
+        <tbody data-draw="backtest-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="edge-chart">
+    <h2>Home team: fair probability minus Polymarket price</h2>
+    <p class="note">Points of probability. Right of zero, the home team is cheaper on Polymarket than its fair chance; left, the away team is. The fee eats about 1 point, so small gaps are noise.</p>
+    <div class="card chart" data-source="board" data-draw="edge-chart"></div>
+  </section>
+
+  <section id="board">
+    <h2>Game board</h2>
+    <p class="note">Every upcoming game the scanner found. NFL lines for next week usually appear on DraftKings from midweek, so those games show "no DK line yet" until then.</p>
+    <div class="tbl-wrap">
+      <table data-source="board" data-row-key="game">
+        <thead><tr>
+          <th data-field="league">League</th><th data-field="game">Game</th><th data-field="start">Start</th>
+          <th class="num" data-field="away_price">Away price</th><th class="num" data-field="away_fair">Away fair</th>
+          <th class="num" data-field="home_price">Home price</th><th class="num" data-field="home_fair">Home fair</th>
+          <th class="num" data-field="home_dk">Home DK</th><th class="num" data-field="home_kalshi">Home Kalshi</th><th class="num" data-field="home_model">Home model</th>
+          <th class="num" data-field="dk_spread_home">DK home spread</th><th class="num" data-field="dk_total">DK total</th>
+          <th class="num" data-field="home_move_pp">Home move since open</th>
+          <th class="num" data-field="sharp_away">Sharp $ away</th><th class="num" data-field="sharp_home">Sharp $ home</th>
+          <th class="num" data-field="best_ev">Best EV</th><th data-field="status">Status</th>
+        </tr></thead>
+        <tbody data-draw="board-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>Pick log</h2>
+    <p class="note">Every flagged pick is logged once and settled automatically when its Polymarket market resolves, so the record above is real, not back-tested.</p>
+    <div class="tbl-wrap">
+      <table data-source="results" data-row-key="condition_id,outcome_index">
+        <thead><tr>
+          <th data-field="start">Game date</th><th data-field="league">League</th><th data-field="game">Game</th><th data-field="bet">Bet</th>
+          <th data-field="tier">Tier</th><th class="num" data-field="price">Price</th><th class="num" data-field="close_price">Close</th><th class="num" data-field="clv">CLV</th>
+          <th class="num" data-field="ev">EV</th><th class="num" data-field="stake">Stake</th>
+          <th data-field="status">Status</th><th data-field="result">Result</th><th class="num" data-field="pnl">P&amp;L</th>
+        </tr></thead>
+        <tbody data-draw="results-body"></tbody>
+      </table>
+      <div class="empty" data-draw="results-empty" hidden></div>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How the numbers are worked out</summary>
+    <ul data-read lang="en">
+      <li>Fair probability: a weighted average, in log-odds, of DraftKings (vig removed), Kalshi's mid-price (when its quote is within 6¢) and Pinnacle when an Odds API key is set (double weight). The team-rating model is blended in only at the weight its backtest earned.</li>
+      <li>Consensus: at least two sources within 2.5 points. Sources split: more than 5 points apart, which usually means news one market hasn't priced yet. Tier A needs EV ≥ 4%, consensus, and no sharp money or source split against it.</li>
+      <li>Closing line value (CLV): Polymarket's last price before the game started minus the price paid. Beating the close consistently is the best early sign of a real edge, long before win/loss settles down.</li>
+      <li>Cost per share: Polymarket price plus the sports taker fee, fee rate × price × (1 − price). EV = fair ÷ cost − 1.</li>
+      <li>Spreads and totals are compared only when Polymarket has the exact DraftKings line.</li>
+      <li>Sharp money: the top Polymarket sports traders by profit (all-time and last month) found among each market's 100 largest holders.</li>
+      <li>Steam: DraftKings moved at least 1.5 points of probability toward the side since the line opened.</li>
+      <li>DraftKings is not the sharpest book, so a gap against it is a lead, not a sure edge. Track the pick log before staking real size.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  const pct = (v, d = 1) => (v == null ? '—' : (v * 100).toFixed(d) + '%');
+  const spct = (v, d = 1) => (v == null ? '—' : (v > 0 ? '+' : '') + (v * 100).toFixed(d) + '%');
+  const cents = (v) => (v == null ? '—' : (v * 100).toFixed(1) + '¢');
+  const usd = (v) => (v == null ? '—' : (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US'));
+  const num = (v, d = 1) => (v == null || v === '' ? '—' : (+v > 0 ? '+' : '') + (+v).toFixed(d));
+  const when = (s) => {
+    if (!s) return '—';
+    const d = new Date(s);
+    return isNaN(d) ? s : d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  };
+  window.pfFmt = { pct, spct, cents, usd, num, when };
+
+  const summary = () => {
+    const s = dash.data('summary');
+    return s.status === 'ok' && s.data.length ? s.data[0] : null;
+  };
+  function kpi(name, fn) {
+    dash.draw(name, (el) => {
+      const r = summary();
+      const st = dash.data('summary').status;
+      if (st !== 'loading') el.classList.remove('dash-skeleton');
+      el.textContent = r ? fn(r) : '—';
+      el.classList.toggle('good', false); el.classList.toggle('bad', false);
+      return r;
+    });
+  }
+  kpi('t-picks', (r) => r.plus_ev_now);
+  kpi('t-leans', (r) => r.sharp_leans_now);
+  kpi('t-games', (r) => r.games_compared);
+  kpi('t-time', (r) => when(r.generated_at));
+  kpi('k-picks', (r) => r.plus_ev_now);
+  kpi('k-minev', (r) => pct(r.min_ev, 0));
+  kpi('k-best', (r) => spct(r.best_ev_now));
+  kpi('k-leans', (r) => r.sharp_leans_now);
+  kpi('k-wallets', (r) => r.sharp_wallets);
+  kpi('k-record', (r) => r.wins + '–' + r.losses);
+  kpi('k-open', (r) => r.open);
+  kpi('k-roi', (r) => (r.roi == null ? 'No results yet' : spct(r.roi)));
+  kpi('k-pnl', (r) => usd(r.pnl));
+
+  // Generic table drawer
+  window.pfTable = function (name, source, cols, opts = {}) {
+    dash.draw(name, (tbody) => {
+      const d = dash.data(source);
+      tbody.replaceChildren();
+      const empty = opts.empty ? document.querySelector(`[data-draw="${opts.empty}"]`) : null;
+      if (d.status === 'error') {
+        const tr = tbody.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length;
+        td.className = 'muted'; td.textContent = 'This table failed to load.';
+        return;
+      }
+      if (d.status !== 'ok') return;
+      let rows = d.data.slice();
+      if (opts.sort) rows.sort(opts.sort);
+      rows.forEach((r) => {
+        const tr = tbody.insertRow();
+        if (opts.key) tr.dataset.key = opts.key(r);
+        cols.forEach((c) => {
+          const td = tr.insertCell();
+          if (c.num) td.className = 'num';
+          const v = r[c.f];
+          if (c.link) {
+            if (typeof v === 'string' && /^https?:\/\//.test(v)) {
+              const a = document.createElement('a'); a.href = v; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open'; td.append(a);
+            } else td.textContent = '—';
+          } else if (c.tier) {
+            const s = document.createElement('span'); s.className = 'tier tier-' + v; s.textContent = v; td.append(s);
+          } else {
+            td.textContent = c.fmt ? c.fmt(v, r) : (v == null || v === '' ? '—' : v);
+          }
+          if (c.cls) { const k = c.cls(v, r); if (k) td.classList.add(k); }
+        });
+      });
+      if (empty) { empty.hidden = rows.length > 0; }
+    });
+  };
+  const evCls = (v) => (v == null ? null : v >= 0.02 ? 'good' : v < 0 ? 'muted' : null);
+
+  pfTable('picks-body', 'picks', [
+    { f: 'tier', tier: true }, { f: 'league' }, { f: 'game' }, { f: 'start', fmt: when }, { f: 'bet' },
+    { f: 'price', num: true, fmt: cents }, { f: 'fair', num: true, fmt: (v) => pct(v) },
+    { f: 'dk', num: true, fmt: (v) => pct(v) }, { f: 'kalshi', num: true, fmt: (v) => pct(v) }, { f: 'model', num: true, fmt: (v) => pct(v), cls: () => 'muted' },
+    { f: 'ev', num: true, fmt: (v) => spct(v), cls: evCls }, { f: 'stake', num: true, fmt: usd },
+    { f: 'depth_usd', num: true, fmt: usd }, { f: 'signals', fmt: (v) => v || '—', cls: (v) => (/against/.test(v || '') ? 'bad' : null) }, { f: 'link', link: true },
+  ], { empty: 'picks-empty', key: (r) => encodeURIComponent(r.game) + ',' + encodeURIComponent(r.bet) });
+  dash.draw('picks-empty', (el) => { el.textContent = 'No +EV picks right now. Polymarket is in line with DraftKings on every comparable market; check back after the next scan.'; });
+
+  pfTable('leans-body', 'leans', [
+    { f: 'league' }, { f: 'game' }, { f: 'start', fmt: when }, { f: 'side' },
+    { f: 'sharp_for', num: true, fmt: usd }, { f: 'sharp_against', num: true, fmt: usd },
+    { f: 'price', num: true, fmt: cents }, { f: 'fair', num: true, fmt: (v) => pct(v) },
+    { f: 'ev', num: true, fmt: (v) => spct(v), cls: evCls }, { f: 'top_wallets' }, { f: 'link', link: true },
+  ], { empty: 'leans-empty', key: (r) => encodeURIComponent(r.game) });
+  dash.draw('leans-empty', (el) => { el.textContent = 'No game has a clear sharp-money lean right now.'; });
+
+  pfTable('board-body', 'board', [
+    { f: 'league' }, { f: 'game' }, { f: 'start', fmt: when },
+    { f: 'away_price', num: true, fmt: cents }, { f: 'away_fair', num: true, fmt: (v) => pct(v) },
+    { f: 'home_price', num: true, fmt: cents }, { f: 'home_fair', num: true, fmt: (v) => pct(v) },
+    { f: 'home_dk', num: true, fmt: (v) => pct(v) }, { f: 'home_kalshi', num: true, fmt: (v) => pct(v) }, { f: 'home_model', num: true, fmt: (v) => pct(v), cls: () => 'muted' },
+    { f: 'dk_spread_home', num: true, fmt: (v) => num(v, 1) }, { f: 'dk_total', num: true, fmt: (v) => (v == null ? '—' : v) },
+    { f: 'home_move_pp', num: true, fmt: (v) => (v == null ? '—' : num(v, 1) + ' pts') },
+    { f: 'sharp_away', num: true, fmt: usd }, { f: 'sharp_home', num: true, fmt: usd },
+    { f: 'best_ev', num: true, fmt: (v) => spct(v), cls: evCls }, { f: 'status', cls: (v) => (v === 'compared' ? null : 'muted') },
+  ], { key: (r) => encodeURIComponent(r.game) });
+
+  pfTable('results-body', 'results', [
+    { f: 'start', fmt: when }, { f: 'league' }, { f: 'game' }, { f: 'bet' },
+    { f: 'tier', tier: true }, { f: 'price', num: true, fmt: cents }, { f: 'close_price', num: true, fmt: cents },
+    { f: 'clv', num: true, fmt: (v) => (v == null ? '—' : num(v * 100, 1) + '¢'), cls: (v) => (v > 0 ? 'good' : v < 0 ? 'bad' : null) },
+    { f: 'ev', num: true, fmt: (v) => spct(v) }, { f: 'stake', num: true, fmt: usd },
+    { f: 'status' }, { f: 'result', fmt: (v) => v || '—', cls: (v) => (v === 'win' ? 'good' : v === 'loss' ? 'bad' : null) },
+    { f: 'pnl', num: true, fmt: usd, cls: (v) => (v > 0 ? 'good' : v < 0 ? 'bad' : null) },
+  ], { empty: 'results-empty', sort: (a, b) => (b.start || '').localeCompare(a.start || ''), key: (r) => encodeURIComponent(r.condition_id) + ',' + r.outcome_index });
+  dash.draw('results-empty', (el) => { el.textContent = 'No picks logged yet. Each scan adds the +EV picks it finds here.'; });
+
+  kpi('k-clv', (r) => (r.avg_clv == null ? 'After first games' : num(r.avg_clv * 100, 1) + '¢'));
+  kpi('k-beat', (r) => (r.beat_close == null ? '—' : pct(r.beat_close, 0)));
+  kpi('k-clvn', (r) => (r.clv_n == null ? 0 : r.clv_n));
+  kpi('k-arbs', (r) => r.arbs_now);
+  kpi('k-sources', (r) => r.sources || '—');
+
+  pfTable('hardrock-body', 'hardrock', [
+    { f: 'tier', tier: true }, { f: 'league' }, { f: 'game' }, { f: 'start', fmt: when }, { f: 'bet' },
+    { f: 'odds', num: true }, { f: 'fair', num: true, fmt: (v) => pct(v) },
+    { f: 'ev', num: true, fmt: (v) => spct(v), cls: evCls }, { f: 'stake', num: true, fmt: usd },
+    { f: 'sources' }, { f: 'signals', fmt: (v) => v || '—' },
+  ], { empty: 'hardrock-empty', key: (r) => encodeURIComponent(r.game) + ',' + encodeURIComponent(r.bet) });
+  dash.draw('hardrock-empty', (el) => {
+    const r = summary();
+    el.textContent = r && r.hardrock_feed === 'off'
+      ? 'Hard Rock odds come from The Odds API, which is not switched on yet. Once its key is set for the scanner, Hard Rock bets appear here.'
+      : 'No +EV bets at Hard Rock right now: every line is priced at or below fair after its margin.';
+  });
+
+  pfTable('arbs-body', 'arbs', [
+    { f: 'league' }, { f: 'game' }, { f: 'start', fmt: when }, { f: 'poly_side' }, { f: 'poly_cost', num: true, fmt: cents },
+    { f: 'kalshi_side' }, { f: 'kalshi_cost', num: true, fmt: cents }, { f: 'locked_return', num: true, fmt: (v) => spct(v), cls: () => 'good' },
+    { f: 'link', link: true },
+  ], { empty: 'arbs-empty', key: (r) => encodeURIComponent(r.game) + ',' + encodeURIComponent(r.poly_side) });
+  dash.draw('arbs-empty', (el) => { el.textContent = 'No arbitrage right now: Polymarket and Kalshi prices plus fees add up to more than $1 on every game.'; });
+
+  pfTable('backtest-body', 'backtest', [
+    { f: 'league' }, { f: 'market' }, { f: 'games', num: true },
+    { f: 'logloss_market', num: true, fmt: (v) => (v == null ? '—' : v.toFixed(4)) },
+    { f: 'logloss_model', num: true, fmt: (v) => (v == null ? '—' : v.toFixed(4)), cls: (v, r) => (v < r.logloss_market ? 'good' : 'bad') },
+    { f: 'accuracy_market', num: true, fmt: (v) => pct(v) }, { f: 'accuracy_model', num: true, fmt: (v) => pct(v) },
+    { f: 'model_weight', num: true, fmt: (v) => pct(v, 0) },
+  ], { key: (r) => encodeURIComponent(r.league) + ',' + encodeURIComponent(r.market) });
+})();
+</script>
+
+<script>
+(function () {
+  dash.draw('edge-chart', {
+    mount(el) {
+      const svg = d3.select(el).append('svg').attr('role', 'img')
+        .attr('aria-label', 'Bar chart: for each game, the home team\'s fair probability minus its Polymarket price, in points');
+      const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+      return { svg, tip };
+    },
+    update(el, { svg, tip }) {
+      const d = dash.data('board');
+      svg.selectAll('*').remove();
+      if (d.status === 'error') { svg.attr('height', 40).append('text').attr('x', 0).attr('y', 20).text('The game board failed to load.'); return; }
+      if (d.status !== 'ok') return;
+      const rows = d.data.filter((r) => r.home_edge_pp != null).sort((a, b) => b.home_edge_pp - a.home_edge_pp);
+      if (!rows.length) { svg.attr('height', 40).append('text').attr('x', 0).attr('y', 20).text('No games with comparable moneylines right now.'); return; }
+      const W = el.clientWidth - 2 * 16 || 600;
+      const rowH = 26, top = 8, bottom = 28;
+      const label = (r) => r.league + ' · ' + r.game;
+      const probe = svg.append('g');
+      let maxL = 0;
+      rows.forEach((r) => { const t = probe.append('text').text(label(r)); maxL = Math.max(maxL, t.node().getComputedTextLength()); });
+      probe.remove();
+      const left = Math.min(maxL + 12, W * 0.55), right = 40;
+      const H = top + rows.length * rowH + bottom;
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+      const ext = Math.max(3, d3.max(rows, (r) => Math.abs(r.home_edge_pp)) * 1.1);
+      const x = d3.scaleLinear().domain([-ext, ext]).range([left, W - right]);
+      const y = d3.scaleBand().domain(rows.map(label)).range([top, top + rows.length * rowH]).padding(0.25);
+      const ticks = Math.max(2, Math.floor((W - left - right) / 70));
+      svg.append('g').attr('transform', `translate(0,${top + rows.length * rowH})`)
+        .call(d3.axisBottom(x).ticks(ticks).tickFormat((v) => (v > 0 ? '+' : '') + v))
+        .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+      svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', top + rows.length * rowH).style('stroke', 'var(--cds-chart-reference)');
+      [-1, 1].forEach((f) => svg.append('line').attr('x1', x(f)).attr('x2', x(f)).attr('y1', top).attr('y2', top + rows.length * rowH)
+        .style('stroke', 'var(--cds-chart-grid)').style('stroke-dasharray', '3,3'));
+      svg.append('g').selectAll('text').data(rows).join('text')
+        .attr('x', left - 8).attr('y', (r) => y(label(r)) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+        .text((r) => { const s = label(r); return s; });
+      svg.append('g').selectAll('rect').data(rows).join('rect')
+        .attr('x', (r) => Math.min(x(0), x(r.home_edge_pp))).attr('width', (r) => Math.max(1, Math.abs(x(r.home_edge_pp) - x(0))))
+        .attr('y', (r) => y(label(r))).attr('height', y.bandwidth())
+        .style('fill', (r) => (Math.abs(r.home_edge_pp) > 1.5 ? dash.colors[0] : 'var(--cds-chart-muted)'))
+        .on('pointermove', (ev, r) => {
+          const [mx, my] = d3.pointer(ev, el);
+          const side = r.home_edge_pp >= 0 ? r.home : r.away;
+          tip.style('display', null).text('');
+          tip.append('div').text(r.game);
+          tip.append('div').text(`Home ${r.home}: price ${(r.home_price * 100).toFixed(1)}¢, fair ${(r.home_fair * 100).toFixed(1)}%`);
+          tip.append('div').text(`Gap ${r.home_edge_pp > 0 ? '+' : ''}${r.home_edge_pp} pts in favour of ${side}`);
+          const tw = tip.node().offsetWidth;
+          tip.style('left', Math.max(0, Math.min(mx + 12, el.clientWidth - tw - 4)) + 'px').style('top', (my + 12) + 'px');
+        })
+        .on('pointerleave', () => tip.style('display', 'none'));
+      svg.append('g').selectAll('text').data(rows).join('text')
+        .attr('x', (r) => x(r.home_edge_pp) + (r.home_edge_pp >= 0 ? 4 : -4)).attr('text-anchor', (r) => (r.home_edge_pp >= 0 ? 'start' : 'end'))
+        .attr('y', (r) => y(label(r)) + y.bandwidth() / 2).attr('dy', '0.35em')
+        .text((r) => (r.home_edge_pp > 0 ? '+' : '') + r.home_edge_pp);
+    },
+  });
+})();
+</script>

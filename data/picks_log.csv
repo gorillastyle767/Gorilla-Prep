@@ -1,0 +1,2 @@
+logged_at,league,game,start,market,side,line,tier,price,cost,fair,ev,stake,signals,n_sources,condition_id,outcome_index,token_id,close_price,clv,status,result,pnl
+2026-12-06T19:13:20+00:00,nba,Lakers @ Thunder,2026-12-07T00:00Z,Total,Over,224.5,C,0.47,0.4825,0.4935,0.0229,5.34,sharps-against,1,0xf090990c214d1826f37e0abb9c937d2efeef86ea38d432c2f136fe6ab11f0c2a,0,10993242726361871672384129955266392738366707798167649583423013404569315770049,,,open,,
