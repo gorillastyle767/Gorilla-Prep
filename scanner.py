@@ -740,7 +740,8 @@ def log_and_settle(result):
     # Closing line value: Polymarket's last price before the game started vs what we paid
     now = dt.datetime.now(dt.timezone.utc)
     need = [r for r in rows if not r.get("close_price") and r.get("token_id")
-            and parse_time(r["start"]) <= now - dt.timedelta(minutes=5)]
+            and parse_time(r["start"]) <= now - dt.timedelta(minutes=5)
+            and "halftime" not in (r.get("signals") or "")]  # live bets have no pregame close
 
     def closing(r):
         start = int(parse_time(r["start"]).timestamp())

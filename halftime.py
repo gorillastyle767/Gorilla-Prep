@@ -41,6 +41,7 @@ KALSHI_2H = {"nba": ("KXNBA2HWINNER", "KXNBA2HSPREAD", "KXNBA2HTOTAL", "KXNBAGAM
              "nfl": ("KXNFL2HWINNER", "KXNFL2HSPREAD", "KXNFL2HTOTAL", "KXNFLGAME", "KXNFLSPREAD", "KXNFLTOTAL")}
 MIN_EV_LIVE = float(os.environ.get("PF_MIN_EV_LIVE", "0.03"))
 MODEL_WEIGHT_LIVE = float(os.environ.get("PF_HT_MODEL_WEIGHT", "0.5"))
+MAX_EV_LIVE = float(os.environ.get("PF_MAX_EV_LIVE", "0.15"))
 
 
 def logloss(p, y):
@@ -147,5 +148,338 @@ def fit():
     print(f"Saved {PARAMS}")
 
 
-if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fit":
-    fit()
+
+# ------------------------------------------------------------------ live
+def american(p):
+    p = min(max(p, 0.01), 0.99)
+    return f"-{round(100 * p / (1 - p))}" if p >= 0.5 else f"+{round(100 * (1 - p) / p)}"
+
+
+def scoreboard(league, days=(0, -1)):
+    """Today's (and yesterday's, ET) ESPN games with live status and first-half scores."""
+    out = {}
+    today = dt.datetime.now(ET).date()
+    for d in days:
+        day = (today + dt.timedelta(days=d)).strftime("%Y%m%d")
+        try:
+            sb = get(f"{ESPN}/{LEAGUES[league]['espn']}/scoreboard", {"dates": day})
+        except Exception as e:
+            print(f"  ESPN {league} {day} failed: {e}", file=sys.stderr)
+            continue
+        for ev in sb.get("events", []):
+            comp = ev["competitions"][0]
+            st = ev["status"]
+            c = {x["homeAway"]: x for x in comp["competitors"]}
+            ls = {k: [float(q.get("value", 0)) for q in (v.get("linescores") or [])] for k, v in c.items()}
+            out[ev["id"]] = {
+                "league": league, "espn_id": ev["id"], "start": ev["date"],
+                "status": st["type"]["name"], "state": st["type"]["state"], "period": st.get("period", 0),
+                "home": c["home"]["team"].get("name"), "away": c["away"]["team"].get("name"),
+                "home_abbr": c["home"]["team"].get("abbreviation"), "away_abbr": c["away"]["team"].get("abbreviation"),
+                "home_team": c["home"]["team"], "away_team": c["away"]["team"],
+                "home_full": c["home"]["team"].get("displayName", ""), "away_full": c["away"]["team"].get("displayName", ""),
+                "h1_home": sum(ls["home"][:2]) if len(ls["home"]) >= 2 else None,
+                "h1_away": sum(ls["away"][:2]) if len(ls["away"]) >= 2 else None,
+                "score_home": float(c["home"].get("score") or 0), "score_away": float(c["away"].get("score") or 0)}
+    return out
+
+
+def pregame_line(league, gid):
+    """DraftKings pregame (not live) home spread and total from ESPN's core odds feed."""
+    try:
+        r = get(f"{CORE}/{LEAGUE[league]['core']}/events/{gid}/competitions/{gid}/odds")
+    except Exception:
+        return None
+    items = r.get("items", [])
+    pick = next((it for it in items if (it.get("provider") or {}).get("name") == "DraftKings"), None) \
+        or next((it for it in items if "live" not in (it.get("provider") or {}).get("name", "").lower()), None)
+    if not pick or pick.get("spread") is None or pick.get("overUnder") is None:
+        return None
+    return {"pre_m": -float(pick["spread"]), "pre_t": float(pick["overUnder"])}
+
+
+def team_side(name, g):
+    n = norm(name)
+    if n in (norm(g["home"]), norm(g["home_full"])):
+        return "home"
+    if n in (norm(g["away"]), norm(g["away_full"])):
+        return "away"
+    return None
+
+
+def evaluate_team(g, p, kref_full, kref_2h, poly_ev):
+    """Price live team markets at halftime. Returns (picks, sheet)."""
+    pre = pregame_line(g["league"], g["espn_id"])
+    if not pre or g["h1_home"] is None:
+        return [], None
+    m1, t1 = g["h1_home"] - g["h1_away"], g["h1_home"] + g["h1_away"]
+    mu_m, mu_t = predict_2h(p, pre["pre_m"], pre["pre_t"], m1, t1)
+    sm, st = p["s_m"], p["s_t"]
+
+    def q_margin(side, line, half):  # P(side's margin + line > 0)
+        mean = (mu_m if half else m1 + mu_m) * (1 if side == "home" else -1)
+        return phi((mean + line) / sm)
+
+    def q_over(line, half):
+        return phi(((mu_t if half else t1 + mu_t) - line) / st)
+
+    names = {"home": g["home"], "away": g["away"]}
+    picks = []
+    kinds = {"moneyline": (False, "ml"), "spreads": (False, "spread"), "totals": (False, "total"),
+             "second_half_moneyline": (True, "ml"), "second_half_spreads": (True, "spread"),
+             "second_half_totals": (True, "total")}
+    for m in (poly_ev or {}).get("markets", []):
+        smt = m.get("sportsMarketType")
+        if smt not in kinds or m.get("closed") or not m.get("acceptingOrders", True):
+            continue
+        half, kind = kinds[smt]
+        kref = (kref_2h if half else kref_full) or {}
+        outs, toks = jloads(m.get("outcomes")), jloads(m.get("clobTokenIds"))
+        if len(outs) != 2 or len(toks) != 2:
+            continue
+        line = float(m["line"]) if m.get("line") is not None else None
+        for idx in (0, 1):
+            if kind == "ml":
+                side = team_side(outs[idx], g)
+                if not side:
+                    continue
+                q, k = q_margin(side, 0, half), (kref.get("ml") or {}).get(side)
+                label, ln = names[side], None
+            elif kind == "spread":
+                s0 = team_side(outs[0], g)
+                if not s0 or line is None:
+                    continue
+                side = s0 if idx == 0 else ("away" if s0 == "home" else "home")
+                ln = line if idx == 0 else -line
+                q = q_margin(side, ln, half)
+                fav = s0 if line < 0 else ("away" if s0 == "home" else "home")
+                kf = (kref.get("spread") or {}).get((fav, abs(line)))
+                k = None if kf is None else (kf if side == fav else 1 - kf)
+                label = names[side]
+            else:
+                o = outs[idx].lower()
+                if o not in ("over", "under") or line is None:
+                    continue
+                qo = q_over(line, half)
+                ko = (kref.get("total") or {}).get(line)
+                q = qo if o == "over" else 1 - qo
+                k = None if ko is None else (ko if o == "over" else 1 - ko)
+                label, ln = o.capitalize(), line
+            ba = book_ask(toks[idx], 50)
+            if not ba or ba["best"] >= 0.97 or ba["best"] <= 0.03:
+                continue
+            fair = blend(k, q, MODEL_WEIGHT_LIVE) if k is not None else q
+            price = ba["avg_fill"]
+            cost = price + fee_per_share(price)
+            ev = fair / cost - 1
+            if ev < MIN_EV_LIVE:
+                continue
+            k_ev = (k / cost - 1) if k is not None else None
+            tier = "A" if ev >= 0.05 and k_ev is not None and k_ev > 0 else "B"
+            if ev > MAX_EV_LIVE:  # live edges this big are almost always stale prices or bad data
+                tier = "C"
+            kelly = max(0.0, (fair - cost) / (1 - cost))
+            stake = round(min(kelly * CONFIG["KELLY_FRACTION"], CONFIG["MAX_STAKE_PCT"]) * CONFIG["BANKROLL"], 2)
+            picks.append({"league": g["league"], "game": f"{g['away']} @ {g['home']}", "start": g["start"],
+                          "market": ("2H " if half else "Live ") + {"ml": "Moneyline", "spread": "Spread", "total": "Total"}[kind],
+                          "side": label, "line": ln, "price": round(price, 4), "cost": round(cost, 4),
+                          "fair": round(fair, 4), "model": round(q, 4), "kalshi": round(k, 4) if k is not None else None,
+                          "ev": round(ev, 4), "stake": stake, "tier": tier, "depth": round(ba["depth_usd"]),
+                          "signals": ["halftime", "model+kalshi" if k is not None else "model-only"],
+                          "condition_id": m.get("conditionId"), "outcome_index": idx, "token_id": toks[idx],
+                          "venue": "Polymarket"})
+    # Fair odds sheet, to compare against Hard Rock's halftime lines
+    fav = "home" if mu_m >= 0 else "away"
+    fav_m = abs(mu_m)
+    sheet = {"score": f"{g['away_abbr']} {g['h1_away']:.0f} - {g['home_abbr']} {g['h1_home']:.0f}",
+             "pregame": f"{g['home_abbr']} {-pre['pre_m']:+g}, total {pre['pre_t']:g}",
+             "proj_2h": f"{g[fav + '_abbr']} by {fav_m:.1f}, {mu_t:.1f} pts",
+             "proj_final": f"{g['home_abbr']} {g['h1_home'] + (mu_t + mu_m) / 2:.0f} - {g['away_abbr']} {g['h1_away'] + (mu_t - mu_m) / 2:.0f}",
+             "2H_ml": {g["home_abbr"]: american(q_margin("home", 0, True)), g["away_abbr"]: american(q_margin("away", 0, True))},
+             "full_ml": {g["home_abbr"]: american(q_margin("home", 0, False)), g["away_abbr"]: american(q_margin("away", 0, False))},
+             "2H_spread": {f"{g[fav + '_abbr']} {-L:+g}": american(q_margin(fav, -L, True))
+                           for L in (math.floor(fav_m) - 0.5, math.floor(fav_m) + 0.5, math.floor(fav_m) + 1.5) if L > 0},
+             "2H_total": {f"o{T:g}": american(q_over(T, True))
+                          for T in (math.floor(mu_t) - 2.5, math.floor(mu_t) + 0.5, math.floor(mu_t) + 3.5)},
+             "kalshi_2h": bool(kref_2h), "polymarket": bool(poly_ev)}
+    best = {}
+    for x in sorted(picks, key=lambda x: (x["tier"] == "C", -x["ev"])):  # one line per market and side
+        best.setdefault((x["market"], x["side"]), x)
+    return sorted(best.values(), key=lambda x: (x["tier"], -x["ev"])), sheet
+
+
+def log_live(picks, now):
+    """Polymarket halftime picks go into the main pick log (auto-settled there; no CLV for live bets)."""
+    path = os.path.join(DATA, "picks_log.csv")
+    rows = load_log(path)
+    seen = {(r["condition_id"], str(r["outcome_index"])) for r in rows}
+    for p in picks:
+        key = (p["condition_id"], str(p["outcome_index"]))
+        if not p.get("condition_id") or key in seen:
+            continue
+        rows.append({"logged_at": now, "league": p["league"], "game": p["game"], "start": p["start"],
+                     "market": p["market"], "side": p["side"], "line": p["line"] if p["line"] is not None else "",
+                     "tier": p["tier"], "price": p["price"], "cost": p["cost"], "fair": p["fair"], "ev": p["ev"],
+                     "stake": p["stake"], "signals": "|".join(p["signals"]), "condition_id": p["condition_id"],
+                     "outcome_index": p["outcome_index"], "token_id": p["token_id"], "status": "open"})
+        seen.add(key)
+    save_log(path, rows)
+
+
+SHORT = {"points": "pts", "rebounds": "reb", "assists": "ast", "threes": "3s"}
+
+
+def alert_text(r):
+    """Short phone-notification text for one halftime game."""
+    sh = r.get("sheet") or {}
+    parts = [f"HT {sh.get('score', r['game'])}", f"2H proj {sh.get('proj_2h', '?')}"]
+    for p in [x for x in r["picks"] if x["tier"] in ("A", "B")][:2]:
+        parts.append(f"{p['tier']}: {p['market']} {p['side']}{'' if p['line'] is None else ' %+g' % p['line'] if p['market'].endswith('Spread') else '' if p['line'] is None else ' %g' % p['line']} @{p['price']:.2f} EV {p['ev']:+.0%}")
+    pr = r.get("props") or {}
+    for pk in (pr.get("picks") or [])[:1]:
+        parts.append(f"Kalshi {pk['player']} {pk['bet']} @{pk['price']:.2f} EV {pk['ev']:+.0%}")
+    for l in (pr.get("safe_legs") or [])[:2]:
+        parts.append(f"{l['player'].split()[-1]} o{l['line']:g} {SHORT.get(l['stat'], l['stat'])} {l['p_over']:.0%}")
+    if pr.get("combo") and pr["combo"].get("p_all"):
+        parts.append(f"3-leg {pr['combo']['p_all']:.0%}")
+    return " · ".join(parts)[:240]
+
+
+def evaluate_halftime(games):
+    """Full halftime evaluation for a list of scoreboard games (all at halftime)."""
+    params = json.load(open(PARAMS))
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    results = []
+    by_lg = {}
+    for g in games:
+        by_lg.setdefault(g["league"], []).append(g)
+    for lg, gs in by_lg.items():
+        from refs import kalshi_refs
+        kf = kalshi_refs(lg, gs)
+        k2 = kalshi_refs(lg, gs, series=KALSHI_2H[lg][:3])
+        try:
+            from scanner import poly_events, match_event
+            evs = poly_events(lg)
+        except Exception:
+            evs = []
+        kprops = None
+        for g in gs:
+            ev = match_event(g, evs) if evs else None
+            picks, sheet = evaluate_team(g, params[lg], kf.get(g["espn_id"]), k2.get(g["espn_id"]), ev)
+            r = {"league": lg.upper(), "game": f"{g['away']} @ {g['home']}", "espn_id": g["espn_id"],
+                 "at": now, "picks": picks, "sheet": sheet, "props": None}
+            if lg == "nba":
+                try:
+                    import props
+                    if kprops is None:
+                        kprops = props.kalshi_props()
+                    pr = props.live([g["espn_id"]], kprops=kprops)[0]
+                    pr.pop("all_legs", None)
+                    r["props"] = pr
+                except Exception as e:
+                    r["props_error"] = str(e)
+            r["alert"] = alert_text(r)
+            results.append(r)
+            log_live(picks, now)
+    # dashboard history
+    hist = json.load(open(HT_DASH)).get("rows", []) if os.path.exists(HT_DASH) else []
+    for r in results:
+        sh = r["sheet"] or {}
+        pr = r.get("props") or {}
+        hist.insert(0, {"at": r["at"], "league": r["league"], "game": r["game"], "score": sh.get("score"),
+                        "proj_2h": sh.get("proj_2h"), "proj_final": sh.get("proj_final"),
+                        "best_bet": (f"{r['picks'][0]['market']} {r['picks'][0]['side']} @ {r['picks'][0]['price']:.2f} "
+                                     f"(EV {r['picks'][0]['ev']:+.1%}, tier {r['picks'][0]['tier']})") if r["picks"] else "none",
+                        "prop_legs": "; ".join(f"{l['player']} o{l['line']:g} {l['stat']} {l['p_over']:.0%} ({l['fair_over']})"
+                                               for l in (pr.get("safe_legs") or [])[:4]),
+                        "combo": pr.get("combo", {}).get("p_all") if pr else None, "alert": r["alert"]})
+    json.dump({"rows": hist[:200], "meta": [{"label": "Updated", "value": now}]}, open(HT_DASH, "w"))
+    return results
+
+
+def watch(minutes=25, only=None, poll=40):
+    """Poll ESPN until a target game reaches halftime; evaluate, print JSON, exit."""
+    done = set(json.load(open(DONE))) if os.path.exists(DONE) else set()
+    deadline = time.time() + minutes * 60
+    leagues = {"nba", "nfl"}
+    while True:
+        games = {}
+        for lg in leagues:
+            games.update(scoreboard(lg))
+        targets = {gid: g for gid, g in games.items() if (not only or gid in only) and gid not in done}
+        ht = [g for g in targets.values() if g["status"] == "STATUS_HALFTIME"
+              or (g["state"] == "in" and g["period"] == 2 and g["status"] == "STATUS_END_PERIOD")]
+        pending = [gid for gid, g in targets.items()
+                   if g["state"] == "pre" or (g["state"] == "in" and g["period"] <= 2 and g not in ht)]
+        if ht:
+            res = evaluate_halftime(ht)
+            done.update(g["espn_id"] for g in ht)
+            json.dump(sorted(done), open(DONE, "w"))
+            pending = [x for x in pending if x not in done]
+            print(json.dumps({"halftime": res, "still_waiting": pending}, indent=1, default=str))
+            return res
+        if not pending or time.time() > deadline:
+            print(json.dumps({"halftime": [], "still_waiting": pending,
+                              "reason": "timeout" if pending else "no target games left before halftime"}))
+            return []
+        time.sleep(poll)
+
+
+def plan(record=True):
+    """Expected halftime windows for today's games not yet checked; groups games within 20 minutes."""
+    sched_path = os.path.join(DATA, "halftime_scheduled.json")
+    sched = json.load(open(sched_path)) if os.path.exists(sched_path) else {}
+    done = set(json.load(open(DONE))) if os.path.exists(DONE) else set()
+    now = dt.datetime.now(dt.timezone.utc)
+    items = []
+    for lg in ("nba", "nfl"):
+        for gid, g in scoreboard(lg, days=(0,)).items():
+            if gid in done or gid in sched or g["state"] == "post" or (g["state"] == "in" and g["period"] > 2):
+                continue
+            ht = parse_time(g["start"]) + dt.timedelta(minutes=HALFTIME_AFTER[lg])
+            if ht < now - dt.timedelta(minutes=10):
+                ht = now + dt.timedelta(minutes=2)
+            items.append((ht, gid, f"{g['away_abbr']}@{g['home_abbr']}"))
+    items.sort()
+    clusters = []
+    for ht, gid, name in items:
+        if clusters and (ht - clusters[-1]["first"]).total_seconds() <= 20 * 60:
+            c = clusters[-1]
+            c["games"].append(gid); c["names"].append(name); c["last"] = ht
+        else:
+            clusters.append({"first": ht, "last": ht, "games": [gid], "names": [name]})
+    out = []
+    for c in clusters:
+        wake = max(c["first"] - dt.timedelta(minutes=10), now + dt.timedelta(minutes=1))
+        minutes = int((c["last"] - wake).total_seconds() / 60) + 30
+        out.append({"wake_at_utc": wake.strftime("%Y-%m-%dT%H:%M:00Z"),
+                    "wake_at_et": wake.astimezone(ET).strftime("%-I:%M %p ET"),
+                    "minutes": minutes, "games": c["games"], "names": c["names"],
+                    "command": f"python3 halftime.py watch --minutes {minutes} --games {','.join(c['games'])}"})
+        if record:
+            for gid in c["games"]:
+                sched[gid] = out[-1]["wake_at_utc"]
+    if record:
+        json.dump(sched, open(sched_path, "w"), indent=1)
+    print(json.dumps(out, indent=1))
+    return out
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    args = sys.argv[2:]
+    if cmd == "fit":
+        fit()
+    elif cmd == "plan":
+        plan(record="--dry" not in args)
+    elif cmd == "watch":
+        mins = float(args[args.index("--minutes") + 1]) if "--minutes" in args else 25
+        only = set(args[args.index("--games") + 1].split(",")) if "--games" in args else None
+        watch(mins, only)
+    elif cmd == "eval":  # force-evaluate given game ids now (testing / manual)
+        gs = {}
+        for lg in ("nba", "nfl"):
+            gs.update(scoreboard(lg))
+        res = evaluate_halftime([gs[x] for x in args if x in gs])
+        print(json.dumps(res, indent=1, default=str))
+    else:
+        print(__doc__)
