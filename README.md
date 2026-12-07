@@ -21,7 +21,9 @@ Dashboard: https://claude.ai/artifact/G8sVPmzZF3qfM2VtVu1ZsJ
 ## Settings (environment variables)
 `PF_BANKROLL` (1000), `PF_KELLY` (0.25), `PF_MAX_STAKE` (0.03), `PF_MIN_EV` (0.02),
 `PF_FEE_RATE` (0.05, Polymarket sports taker fee rate), `PF_MIN_LIQ` (300),
-`PF_ODDS_API_KEY` (optional: adds Pinnacle and other books), `PF_ODDS_BOOKS`.
+`PF_ODDS_API_KEY` (optional: adds Pinnacle, FanDuel and Hard Rock Bet), `PF_ODDS_BOOKS`,
+`PF_ODDS_HOURS` (Eastern hours when the Odds API is called; default 11-13 and 17-19, i.e. the
+12:23pm and 6:23pm scans, about 360 credits/month; `all` for every scan).
 
 ## Network hosts needed
 gamma-api.polymarket.com, clob.polymarket.com, data-api.polymarket.com,

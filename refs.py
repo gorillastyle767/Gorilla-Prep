@@ -135,6 +135,10 @@ def odds_api_refs(league, games):
     key = os.environ.get("PF_ODDS_API_KEY")
     if not key:
         return {}, None
+    # Save credits: by default only call The Odds API on scans in these US Eastern hours
+    hours = os.environ.get("PF_ODDS_HOURS", "11,12,13,17,18,19")
+    if hours != "all" and dt.datetime.now(ET).hour not in {int(h) for h in hours.split(",") if h.strip()}:
+        return {}, None
     books = os.environ.get("PF_ODDS_BOOKS", "pinnacle,draftkings,fanduel,hardrockbet,hardrockbet_fl")
     try:
         r = get(f"{ODDS_API}/{ODDS_SPORT[league]}/odds",
