@@ -94,7 +94,13 @@ def _parse_events(sb):
             hs, as_ = float(t["home"]["score"]), float(t["away"]["score"])
         except (KeyError, TypeError, ValueError):
             continue
-        out.append({"id": ev["id"], "start": ev["date"],
+        def h1(c):
+            ls = [x.get("value") for x in c.get("linescores", [])]
+            try:
+                return float(ls[0]) + float(ls[1])
+            except (IndexError, TypeError, ValueError):
+                return None
+        out.append({"id": ev["id"], "start": ev["date"], "hh1": h1(t["home"]), "ah1": h1(t["away"]),
                     "home": t["home"]["team"]["id"], "away": t["away"]["team"]["id"],
                     "home_abbr": t["home"]["team"].get("abbreviation"),
                     "away_abbr": t["away"]["team"].get("abbreviation"),

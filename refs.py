@@ -61,10 +61,12 @@ def _ticker_date(event_ticker):
     return dt.date(2000 + int(m.group(1)), MONTHS.get(m.group(2), 1), int(m.group(3)))
 
 
-def _kalshi_markets(series):
+def _kalshi_markets(series, any_status=False):
     out, cursor = [], None
     for _ in range(10):
-        params = {"series_ticker": series, "status": "open", "limit": 1000}
+        params = {"series_ticker": series, "limit": 1000}
+        if not any_status:
+            params["status"] = "open"
         if cursor:
             params["cursor"] = cursor
         r = get(f"{KALSHI}/markets", params)
@@ -75,11 +77,48 @@ def _kalshi_markets(series):
     return out
 
 
-def kalshi_refs(league, games):
-    """games: ESPN game dicts with home_team/away_team {location,name}. Returns {espn_id: refs}."""
-    ml_s, sp_s, tot_s = KALSHI_SERIES[league]
+KALSHI_ABBR_FIX = {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS",
+                   "JAX": "JAC", "LAR": "LA"}
+
+
+def _ref_without_winner(g, key, kinds):
+    """Match an event that has spread/total markets but no winner pair to an ESPN game."""
+    if not kinds.get("spread") and not kinds.get("total"):
+        return None
+    ref = {"ml": {}, "spread": {}, "total": {}, "asks": {}, "event": "KX" + key}
+    for m in kinds.get("spread", []):
+        sub = m.get("yes_sub_title", "") or ""
+        line = re.search(r"over ([\d.]+) points", sub)
+        p = _mid(m)
+        if not line or p is None:
+            continue
+        name = re.sub(r" wins.*", "", sub)
+        for side in ("home", "away"):
+            if _team_match(name, g[side + "_team"]):
+                ref["spread"][(side, float(line.group(1)))] = p
+    if kinds.get("spread") and not ref["spread"]:
+        return None
+    if not kinds.get("spread"):  # totals only: match team abbreviations in the ticker
+        tail = key.split("-", 1)[0][7:].upper()
+        ab = [KALSHI_ABBR_FIX.get((g.get(s + "_abbr") or "").upper(), (g.get(s + "_abbr") or "").upper())
+              for s in ("away", "home")]
+        raw = [(g.get(s + "_abbr") or "").upper() for s in ("away", "home")]
+        if not ab[0] or not any(tail == x + y for x, y in ((ab[0], ab[1]), (raw[0], raw[1]))):
+            return None
+    for m in kinds.get("total", []):
+        line = re.search(r"[Oo]ver ([\d.]+)", m.get("yes_sub_title", "") or "")
+        p = _mid(m)
+        if line and p is not None:
+            ref["total"][float(line.group(1))] = p
+    return ref if (ref["spread"] or ref["total"]) else None
+
+
+def kalshi_refs(league, games, series=None, any_status=False):
+    """games: ESPN game dicts with home_team/away_team {location,name}. Returns {espn_id: refs}.
+    series: (winner, spread, total) Kalshi series tickers; defaults to the full-game ones."""
+    ml_s, sp_s, tot_s = series or KALSHI_SERIES[league]
     try:
-        mls, sps, tots = (_kalshi_markets(s) for s in (ml_s, sp_s, tot_s))
+        mls, sps, tots = (_kalshi_markets(s, any_status) for s in (ml_s, sp_s, tot_s))
     except Exception as e:
         print(f"  Kalshi {league} failed: {e}")
         return {}
@@ -93,7 +132,13 @@ def kalshi_refs(league, games):
         day = parse_time(g["start"]).astimezone(ET).date()
         for key, kinds in by_event.items():
             mls_ev = kinds.get("ml", [])
-            if len(mls_ev) != 2 or _ticker_date("-" + key) != day:
+            if _ticker_date("-" + key) != day:
+                continue
+            if len(mls_ev) != 2:  # no winner market (e.g. 2H winner not listed)
+                ref = _ref_without_winner(g, key, kinds)
+                if ref:
+                    out[g["espn_id"]] = ref
+                    break
                 continue
             side_of = {}
             for m in mls_ev:
