@@ -339,7 +339,7 @@ def alert_text(r):
     for pk in (pr.get("picks") or [])[:1]:
         parts.append(f"Kalshi {pk['player']} {pk['bet']} @{pk['price']:.2f} EV {pk['ev']:+.0%}")
     for l in (pr.get("safe_legs") or [])[:2]:
-        parts.append(f"{l['player'].split()[-1]} o{l['line']:g} {SHORT.get(l['stat'], l['stat'])} {l['p_over']:.0%}")
+        parts.append(f"{[w for w in l['player'].split() if w.rstrip('.') not in ('Jr', 'Sr', 'II', 'III', 'IV')][-1]} o{l['line']:g} {SHORT.get(l['stat'], l['stat'])} {l['p_over']:.0%}")
     if pr.get("combo") and pr["combo"].get("p_all"):
         parts.append(f"3-leg {pr['combo']['p_all']:.0%}")
     return " · ".join(parts)[:240]
