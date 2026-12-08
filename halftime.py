@@ -278,6 +278,10 @@ def evaluate_team(g, p, kref_full, kref_2h, poly_ev):
             tier = "A" if ev >= 0.05 and k_ev is not None and k_ev > 0 else "B"
             if ev > MAX_EV_LIVE:  # live edges this big are almost always stale prices or bad data
                 tier = "C"
+            if k is None or k_ev is None or k_ev <= 0:
+                # Model-only edges went 0-6 on the first night and the totals model has no backtested
+                # skill: alert only when the Kalshi market also says the price is too low.
+                tier = "C"
             kelly = max(0.0, (fair - cost) / (1 - cost))
             stake = round(min(kelly * CONFIG["KELLY_FRACTION"], CONFIG["MAX_STAKE_PCT"]) * CONFIG["BANKROLL"], 2)
             picks.append({"league": g["league"], "game": f"{g['away']} @ {g['home']}", "start": g["start"],
