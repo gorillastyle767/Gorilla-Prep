@@ -67,7 +67,7 @@ def parse_box(summary):
                 "name": a["athlete"]["displayName"], "team": team, "starter": bool(a.get("starter")),
                 "min": mins, "pts": _num(s.get("PTS")) or 0, "reb": _num(s.get("REB")) or 0,
                 "ast": _num(s.get("AST")) or 0, "fg3": _num((s.get("3PT") or "0-0").split("-")[0]) or 0,
-                "pf": _num(s.get("PF")) or 0}
+                "pf": _num(s.get("PF")) or 0, "active": a.get("active", True) is not False}
     return out
 
 
@@ -329,12 +329,15 @@ def live(game_ids, replay=False, kprops=None):
             pr = prior(hist.get(aid, []), day)
             if not pr or pr["min"] < 15:
                 continue
+            if not replay and not d.get("active", True):
+                continue  # ruled out / not returning (e.g. minutes restriction)
+            low_min = d["min"] < 0.6 * pr["min"] / 2
             e = {"blow": blow, "pf1": d["pf"], **{f"p_{k}": pr[k] for k in STATS}, **{f"x_{k}": d[k] for k in STATS}}
             for k in STATS:
                 pk = params[k]
                 mu = mu_2h(pk, e, k)
                 proj = d[k] + mu
-                warn = "4+ fouls" if d["pf"] >= 4 else ""
+                warn = "4+ fouls" if d["pf"] >= 4 else ("low 1H minutes" if low_min else "")
                 # Fair odds for the x.5 lines a sportsbook would offer near the projection
                 if pr[k] < MIN_AVG[k]:
                     continue
@@ -346,7 +349,7 @@ def live(game_ids, replay=False, kprops=None):
                                  "line": line, "now": d[k], "proj": round(proj, 1), "p_over": round(q, 3),
                                  "fair_over": american(q), "fair_under": american(1 - q), "warn": warn})
                 # Kalshi ladder value
-                for r in kprops.get((norm(d["name"]), k), []):
+                for r in ([] if warn else kprops.get((norm(d["name"]), k), [])):
                     if r["n"] <= d[k] or r["ask"] is None:
                         continue
                     q = prob_over(pk, e, k, r["n"])
