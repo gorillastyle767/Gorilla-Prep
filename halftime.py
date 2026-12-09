@@ -174,6 +174,7 @@ def scoreboard(league, days=(0, -1)):
             out[ev["id"]] = {
                 "league": league, "espn_id": ev["id"], "start": ev["date"],
                 "status": st["type"]["name"], "state": st["type"]["state"], "period": st.get("period", 0),
+                "clock": float(st.get("clock") or 0), "quarters": min(len(ls["home"]), len(ls["away"])),
                 "home": c["home"]["team"].get("name"), "away": c["away"]["team"].get("name"),
                 "home_abbr": c["home"]["team"].get("abbreviation"), "away_abbr": c["away"]["team"].get("abbreviation"),
                 "home_team": c["home"]["team"], "away_team": c["away"]["team"],
@@ -416,8 +417,11 @@ def watch(minutes=25, only=None, poll=40):
         for lg in leagues:
             games.update(scoreboard(lg))
         targets = {gid: g for gid, g in games.items() if (not only or gid in only) and gid not in done}
-        ht = [g for g in targets.values() if g["status"] == "STATUS_HALFTIME"
-              or (g["state"] == "in" and g["period"] == 2 and g["status"] == "STATUS_END_PERIOD")]
+        # Halftime only when the 2nd quarter is really over: ESPN can briefly report a
+        # halftime/end-of-period status at the Q1 break or early in Q2.
+        ht = [g for g in targets.values() if g["state"] == "in" and g["period"] == 2
+              and g["clock"] == 0 and g["quarters"] == 2
+              and g["status"] in ("STATUS_HALFTIME", "STATUS_END_PERIOD")]
         pending = [gid for gid, g in targets.items()
                    if g["state"] == "pre" or (g["state"] == "in" and g["period"] <= 2 and g not in ht)]
         if ht:
