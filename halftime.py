@@ -340,7 +340,12 @@ def alert_text(r):
     for p in [x for x in r["picks"] if x["tier"] in ("A", "B")][:2]:
         parts.append(f"{p['tier']}: {p['market']} {p['side']}{'' if p['line'] is None else ' %+g' % p['line'] if p['market'].endswith('Spread') else '' if p['line'] is None else ' %g' % p['line']} @{p['price']:.2f} EV {p['ev']:+.0%}")
     pr = r.get("props") or {}
-    for pk in (pr.get("picks") or [])[:1]:
+    def kalshi_agrees(pk):  # Kalshi's own mid must also beat the price
+        m = pk.get("kalshi_mid")
+        if m is None:
+            return False
+        return (m if pk["bet"].startswith("Yes") else 1 - m) > pk["price"]
+    for pk in [x for x in (pr.get("picks") or []) if kalshi_agrees(x)][:1]:
         parts.append(f"Kalshi {pk['player']} {pk['bet']} @{pk['price']:.2f} EV {pk['ev']:+.0%}")
     for l in (pr.get("safe_legs") or [])[:2]:
         parts.append(f"{[w for w in l['player'].split() if w.rstrip('.') not in ('Jr', 'Sr', 'II', 'III', 'IV')][-1]} o{l['line']:g} {SHORT.get(l['stat'], l['stat'])} {l['p_over']:.0%}")
