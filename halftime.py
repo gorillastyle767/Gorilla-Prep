@@ -419,9 +419,12 @@ def watch(minutes=25, only=None, poll=40):
         targets = {gid: g for gid, g in games.items() if (not only or gid in only) and gid not in done}
         # Halftime only when the 2nd quarter is really over: ESPN can briefly report a
         # halftime/end-of-period status at the Q1 break or early in Q2.
-        ht = [g for g in targets.values() if g["state"] == "in" and g["period"] == 2
-              and g["clock"] == 0 and g["quarters"] == 2
-              and g["status"] in ("STATUS_HALFTIME", "STATUS_END_PERIOD")]
+        ht = [g for g in targets.values() if g["state"] == "in" and (
+              (g["status"] == "STATUS_HALFTIME" and g["period"] in (2, 3))
+              or (g["status"] == "STATUS_END_PERIOD" and g["period"] == 2 and g["clock"] == 0))]
+        for g in targets.values():
+            print(f"  {time.strftime('%H:%M:%S')} {g['espn_id']} {g['status']} p{g['period']} "
+                  f"clock {g['clock']} q{g['quarters']}", file=sys.stderr)
         pending = [gid for gid, g in targets.items()
                    if g["state"] == "pre" or (g["state"] == "in" and g["period"] <= 2 and g not in ht)]
         if ht:
