@@ -36,6 +36,7 @@ STATS = ("pts", "reb", "ast", "fg3")
 STAT_NAME = {"pts": "points", "reb": "rebounds", "ast": "assists", "fg3": "threes"}
 KALSHI_PROPS = {"pts": "KXNBAPTS", "reb": "KXNBAREB", "ast": "KXNBAAST", "fg3": "KXNBA3PT"}
 PRIOR_GAMES = 15  # recent games averaged for the prior
+BLOWOUT_LEAD = 18  # halftime lead that triggers the bench-risk warning
 MIN_PRIOR_GAMES = 4
 # books only post props for players who average at least this much
 MIN_AVG = {"pts": 10, "reb": 4, "ast": 3, "fg3": 1.5}
@@ -324,6 +325,11 @@ def live(game_ids, replay=False, kprops=None):
         day = (cache.get(gid) or {}).get("day", today)
         blow = abs((st["h1_home"] or 0) - (st["h1_away"] or 0))
         game = f"{st['away']} @ {st['home']}"
+        # Team leading by BLOWOUT_LEAD+ at the half: its regulars often sit the 4th
+        # quarter, so their counting stats can stall short of the line.
+        leader = None
+        if blow >= BLOWOUT_LEAD:
+            leader = st["home"] if (st["h1_home"] or 0) > (st["h1_away"] or 0) else st["away"]
         legs, picks = [], []
         for aid, d in st["players"].items():
             pr = prior(hist.get(aid, []), day)
@@ -345,9 +351,10 @@ def live(game_ids, replay=False, kprops=None):
                     if line <= d[k] or line < 0.6 * pr[k]:
                         continue
                     q = prob_over(pk, e, k, line)
+                    w = warn or ("blowout: may sit 4th Q" if d["team"] == leader and line - d[k] >= 1.5 else "")
                     legs.append({"game": game, "player": d["name"], "team": d["team"], "stat": STAT_NAME[k],
                                  "line": line, "now": d[k], "proj": round(proj, 1), "p_over": round(q, 3),
-                                 "fair_over": american(q), "fair_under": american(1 - q), "warn": warn})
+                                 "fair_over": american(q), "fair_under": american(1 - q), "warn": w})
                 # Kalshi ladder value
                 for r in ([] if warn else kprops.get((norm(d["name"]), k), [])):
                     if r["n"] <= d[k] or r["ask"] is None:
