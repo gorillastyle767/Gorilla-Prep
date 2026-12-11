@@ -784,13 +784,17 @@ def log_and_settle(result):
                 r.update(status="settled", result="push", pnl=0)
     save_log(path, rows)
 
-    settled = [r for r in rows if r["status"] == "settled"]
+    all_settled = [r for r in rows if r["status"] == "settled"]
+    # The record counts only recommended picks (tiers A/B). Tier C rows stay in the
+    # log (flagged as probably stale, never recommended) and are tallied separately.
+    settled = [r for r in all_settled if r.get("tier") != "C"]
+    tier_c = [r for r in all_settled if r.get("tier") == "C"]
     staked = sum(float(r["stake"] or 0) for r in settled)
     pnl = sum(float(r["pnl"] or 0) for r in settled)
     wins = sum(r["result"] == "win" for r in settled)
     clvs = [float(r["clv"]) for r in rows if r.get("clv") not in (None, "")]
     result["record"] = {
-        "logged": len(rows), "open": len(rows) - len(settled), "settled": len(settled),
+        "logged": len(rows), "open": len(rows) - len(all_settled), "settled": len(settled),
         "wins": wins, "losses": sum(r["result"] == "loss" for r in settled),
         "staked": round(staked, 2), "pnl": round(pnl, 2),
         "roi": round(pnl / staked, 4) if staked else None,
@@ -798,6 +802,8 @@ def log_and_settle(result):
         "clv_n": len(clvs), "avg_clv": round(sum(clvs) / len(clvs), 4) if clvs else None,
         "beat_close": round(sum(c > 0 for c in clvs) / len(clvs), 4) if clvs else None,
         "recent": sorted(settled, key=lambda r: r["start"], reverse=True)[:15],
+        "tier_c": {"settled": len(tier_c), "wins": sum(r["result"] == "win" for r in tier_c),
+                   "pnl": round(sum(float(r["pnl"] or 0) for r in tier_c), 2)},
     }
 
 
@@ -962,7 +968,8 @@ def main():
               f"@ {p['price']:.3f} (fair {p['fair']:.3f}) EV {p['ev']*100:+.1f}% "
               f"stake ${p['stake']:.0f} {' '.join(p['signals'])}")
     rec = result["record"]
-    print(f"Record: {rec['settled']} settled, {rec['wins']}-{rec['losses']}, P&L ${rec['pnl']}, ROI {rec['roi']}")
+    print(f"Record: {rec['settled']} settled, {rec['wins']}-{rec['losses']}, P&L ${rec['pnl']}, ROI {rec['roi']}"
+          f" (tier C, not counted: {rec['tier_c']['wins']}-{rec['tier_c']['settled'] - rec['tier_c']['wins']}, ${rec['tier_c']['pnl']})")
 
 
 if __name__ == "__main__":
