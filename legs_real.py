@@ -16,10 +16,17 @@ for aid,d in st['players'].items():
   proj={k:d[k]+P.mu_2h(params[k],e,k) for k in P.STATS}
   print(f"{d['name']} ({d['team']}) | {d['min']:.0f} {d['pf']:.0f} | {d['pts']:.0f}/{d['reb']:.0f}/{d['ast']:.0f} | {pr['pts']:.1f}/{pr['reb']:.1f}/{pr['ast']:.1f} | {proj['pts']:.1f}/{proj['reb']:.1f}/{proj['ast']:.1f}")
   for k in P.STATS:
-    base=math.floor(proj[k])+0.5
+    base=math.floor(proj[k])+0.5;best=None
     for line in (base-2,base-1,base):
       if line<=d[k]: continue
       q=P.prob_over(params[k],e,k,line)
-      if 0.40<=q<=0.72: rows.append((round(q,3),d['name'],k,line,am(q)))
-print("\nBOOK-LIKE LINES (chance, fair odds)")
-for r in sorted(rows,reverse=True)[:25]: print(r)
+      if 0.40<=q<=0.72 and (best is None or abs(q-0.62)<abs(best[0]-0.62)): best=(q,line)
+    if best:
+      q,line=best;sl=line-1
+      sq=1.0 if sl<=d[k] else P.prob_over(params[k],e,k,sl)
+      rows.append((round(q,3),d['name'],k,int(line+0.5),am(q),int(sl+0.5),round(sq,3),'already hit' if sl<=d[k] else am(min(sq,0.999)),int(d[k])))
+LBL={'pts':'points','reb':'rebounds','ast':'assists','fg3':'threes','stl':'steals','blk':'blocks'}
+print("\nLEGS: NORMAL line vs SAFE line (one step easier). 'N+' = N or more (Polymarket style)")
+print("player | stat | now | NORMAL: line chance fair | SAFE: line chance fair")
+for q,n,k,L,a,SL,sq,sa,now in sorted(rows,reverse=True)[:20]:
+  print(f"{n} | {LBL.get(k,k)} | {now} | {L}+ {q:.0%} {a} | {SL}+ {sq:.0%} {sa}")
