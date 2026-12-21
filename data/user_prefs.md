@@ -1,0 +1,1 @@
+- When the user sends a ticket and says "take a note", just log it in data/my_bets.csv and confirm. Do NOT give cash-out advice unless the user asks about cashing out. (Dec 20)
