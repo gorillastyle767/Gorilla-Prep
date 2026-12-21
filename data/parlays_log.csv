@@ -1,0 +1,29 @@
+date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,detail
+2026-12-20,nba,401910149,Wizards @ Nets,main_3leg,Trae Young|ast|8; Julius Randle|reb|4; AJ Dybantsa|ast|4,0.63,1.59,settled,win,3/3,Trae Young ast 9/8 Y; Julius Randle reb 8/4 Y; AJ Dybantsa ast 6/4 Y
+2026-12-20,nba,401910150,Rockets @ Raptors,main_3leg,Alperen Sengun|reb|7; Kevin Durant|ast|3; Collin Murray-Boyles|pts|9,0.53,1.89,settled,loss,2/3,Alperen Sengun reb 10/7 Y; Kevin Durant ast 2/3 N; Collin Murray-Boyles pts 20/9 Y
+2026-12-20,nba,401910150,Rockets @ Raptors,safe_2leg,Alperen Sengun|reb|7; Collin Murray-Boyles|reb|7,0.81,1.23,settled,win,2/2,Alperen Sengun reb 10/7 Y; Collin Murray-Boyles reb 8/7 Y
+2026-12-20,nba,401910151,Suns @ Grizzlies,main_3leg,Devin Booker|ast|5; Cedric Coward|reb|6; Dejounte Murray|ast|4,0.65,1.54,settled,win,3/3,Devin Booker ast 5/5 Y; Cedric Coward reb 6/6 Y; Dejounte Murray ast 5/4 Y
+2026-12-20,nba,401910151,Suns @ Grizzlies,safe_2leg,Devin Booker|ast|5; Oso Ighodaro|reb|5,0.8,1.25,settled,win,2/2,Devin Booker ast 5/5 Y; Oso Ighodaro reb 7/5 Y
+2026-12-20,nfl,401873135,Jets @ Cardinals,main_3leg,Breece Hall|rush_yds|60; Trey McBride|rec_yds|60; Kedon Slovis|pass_yds|175,0.5,2.0,settled,loss,1/3,Breece Hall rush_yds 40/60 N; Trey McBride rec_yds 71/60 Y; Kedon Slovis pass_yds 117/175 N
+2026-12-20,nfl,401873135,Jets @ Cardinals,safe_2leg,Breece Hall|rush_yds|60; Trey McBride|rec_yds|60,0.66,1.52,settled,loss,1/2,Breece Hall rush_yds 40/60 N; Trey McBride rec_yds 71/60 Y
+2026-12-20,nfl,401873136,Cowboys @ Rams,main_3leg,Matthew Stafford|pass_yds|175; Dak Prescott|pass_yds|180; Blake Corum|rush_yds|65,0.47,2.13,settled,win,3/3,Matthew Stafford pass_yds 180/175 Y; Dak Prescott pass_yds 181/180 Y; Blake Corum rush_yds 149/65 Y
+2026-12-20,nfl,401873136,Cowboys @ Rams,safe_2leg,Matthew Stafford|pass_yds|175; Dak Prescott|pass_yds|180,0.66,1.52,settled,win,2/2,Matthew Stafford pass_yds 180/175 Y; Dak Prescott pass_yds 181/180 Y
+2026-12-20,nfl,401873137,Broncos @ Raiders,main_3leg,Bo Nix|pass_yds|225; Brock Bowers|rec_yds|90; Pat Bryant|rec_yds|70,0.47,2.13,settled,win,3/3,Bo Nix pass_yds 326/225 Y; Brock Bowers rec_yds 110/90 Y; Pat Bryant rec_yds 84/70 Y
+2026-12-20,nfl,401873137,Broncos @ Raiders,safe_2leg,Bo Nix|pass_yds|225; Brock Bowers|rec_yds|90,0.62,1.61,settled,win,2/2,Bo Nix pass_yds 326/225 Y; Brock Bowers rec_yds 110/90 Y
+2026-12-20,nba,401910153,Kings @ Heat,main_3leg,Davion Mitchell|ast|7; Giannis Antetokounmpo|reb|8; Precious Achiuwa|reb|4,0.65,1.54,settled,win,3/3,Davion Mitchell ast 9/7 Y; Giannis Antetokounmpo reb 10/8 Y; Precious Achiuwa reb 5/4 Y
+2026-12-20,nba,401910153,Kings @ Heat,safe_2leg,Davion Mitchell|ast|7; Precious Achiuwa|reb|4,0.8,1.25,settled,win,2/2,Davion Mitchell ast 9/7 Y; Precious Achiuwa reb 5/4 Y
+2026-12-20,nba,401910152,Jazz @ Cavaliers,main_3leg,Ace Bailey|reb|5; Donovan Mitchell|ast|4; James Harden|reb|5,0.7,1.43,settled,loss,1/3,Ace Bailey reb 4/5 N; Donovan Mitchell ast 4/4 Y; James Harden reb 4/5 N
+2026-12-20,nba,401910152,Jazz @ Cavaliers,safe_2leg,Ace Bailey|reb|5; Donovan Mitchell|ast|4,0.8,1.25,settled,loss,1/2,Ace Bailey reb 4/5 N; Donovan Mitchell ast 4/4 Y
+2026-12-20,nba,401910154,Thunder @ Hawks,main_3leg,Onyeka Okongwu|reb|10; Isaiah Hartenstein|reb|15; Kingston Flemings|ast|4,0.64,1.56,settled,win,3/3,Onyeka Okongwu reb 10/10 Y; Isaiah Hartenstein reb 16/15 Y; Kingston Flemings ast 8/4 Y
+2026-12-20,nba,401910154,Thunder @ Hawks,safe_2leg,Onyeka Okongwu|reb|10; Kingston Flemings|ast|4,0.77,1.3,settled,win,2/2,Onyeka Okongwu reb 10/10 Y; Kingston Flemings ast 8/4 Y
+2026-12-20,nba,401910155,Spurs @ Pelicans,main_3leg,Dylan Harper|reb|6; Yves Missi|reb|6; Victor Wembanyama|reb|10,0.65,1.54,settled,win,3/3,Dylan Harper reb 7/6 Y; Yves Missi reb 9/6 Y; Victor Wembanyama reb 12/10 Y
+2026-12-20,nba,401910155,Spurs @ Pelicans,safe_2leg,Dylan Harper|reb|6; Yves Missi|reb|6,0.79,1.27,settled,win,2/2,Dylan Harper reb 7/6 Y; Yves Missi reb 9/6 Y
+2026-12-20,nba,401910157,Warriors @ Bucks,main_3leg,Kel'el Ware|reb|8; Charles Bassey|reb|8; Stephen Curry|ast|5,0.61,1.64,settled,loss,2/3,Kel'el Ware reb 6/8 N; Charles Bassey reb 13/8 Y; Stephen Curry ast 6/5 Y
+2026-12-20,nba,401910157,Warriors @ Bucks,safe_2leg,Kel'el Ware|reb|8; Stephen Curry|ast|5,0.71,1.41,settled,loss,1/2,Kel'el Ware reb 6/8 N; Stephen Curry ast 6/5 Y
+2026-12-20,nba,401910156,Pistons @ Celtics,main_3leg,John Collins|reb|7; Derrick White|ast|5; Paul George|reb|4,0.7,1.43,settled,win,3/3,John Collins reb 10/7 Y; Derrick White ast 7/5 Y; Paul George reb 4/4 Y
+2026-12-20,nba,401910156,Pistons @ Celtics,safe_2leg,John Collins|reb|7; Derrick White|ast|5,0.8,1.25,settled,win,2/2,John Collins reb 10/7 Y; Derrick White ast 7/5 Y
+2026-12-20,nfl,401873138,Lions @ Vikings,main_3leg,Kirk Cousins|pass_yds|200; Jared Goff|pass_yds|200; Justin Jefferson|rec_yds|60,0.47,2.13,settled,loss,1/3,Kirk Cousins pass_yds 262/200 Y; Jared Goff pass_yds 167/200 N; Justin Jefferson rec_yds 54/60 N
+2026-12-20,nfl,401873138,Lions @ Vikings,safe_2leg,Kirk Cousins|pass_yds|200; Jared Goff|pass_yds|200,0.62,1.61,settled,loss,1/2,Kirk Cousins pass_yds 262/200 Y; Jared Goff pass_yds 167/200 N
+2026-12-20,nba,401910158,Pacers @ Clippers,main_3leg,Andrew Nembhard|ast|8; Pascal Siakam|reb|2; Kobe Sanders|pts|10,0.64,1.56,settled,loss,2/3,Andrew Nembhard ast 10/8 Y; Pascal Siakam reb 5/2 Y; Kobe Sanders pts 9/10 N
+2026-12-20,nba,401910158,Pacers @ Clippers,safe_2leg,Andrew Nembhard|ast|8; Kobe Sanders|pts|10,0.74,1.35,settled,loss,1/2,Andrew Nembhard ast 10/8 Y; Kobe Sanders pts 9/10 N
+2026-12-20,nba,401910158,Pacers @ Clippers,payout_3leg,Andrew Nembhard|ast|8; Darius Garland|ast|7; Max Strus|pts|9,0.55,1.82,settled,win,3/3,Andrew Nembhard ast 10/8 Y; Darius Garland ast 13/7 Y; Max Strus pts 25/9 Y

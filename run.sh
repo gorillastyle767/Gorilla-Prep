@@ -7,3 +7,4 @@ if [ ! -f data/model_params.json ] || [ -n "$(find data/model_params.json -mtime
   python3 model.py backtest
 fi
 python3 scanner.py
+python3 grade_parlays.py || echo "parlay grading failed (non-fatal)"
