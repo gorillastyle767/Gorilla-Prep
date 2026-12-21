@@ -745,13 +745,14 @@ def log_and_settle(result):
 
     def closing(r):
         start = int(parse_time(r["start"]).timestamp())
+        # The CLOB /prices-history endpoint was retired (HTTP 410); the Data API v2
+        # returns the last price at or before `as_of`.
         try:
-            h = get(f"{CLOB}/prices-history", {"market": r["token_id"], "startTs": start - 6 * 3600,
-                                               "endTs": start, "fidelity": 5}).get("history", [])
+            h = get(f"{DATA_API}/prices-history", {"token_id": r["token_id"], "as_of": start}).get("data") or []
         except Exception:
             return None
-        h = [x for x in h if x["t"] <= start]
-        return h[-1]["p"] if h else None
+        h = [x for x in h if start - 24 * 3600 <= x["timestamp"] <= start]
+        return h[-1]["price"] if h else None
 
     with cf.ThreadPoolExecutor(8) as pool:
         for r, cp in zip(need, pool.map(closing, need)):
@@ -792,7 +793,8 @@ def log_and_settle(result):
     staked = sum(float(r["stake"] or 0) for r in settled)
     pnl = sum(float(r["pnl"] or 0) for r in settled)
     wins = sum(r["result"] == "win" for r in settled)
-    clvs = [float(r["clv"]) for r in rows if r.get("clv") not in (None, "")]
+    # CLV counts recommended picks only (tiers A/B), like the record above
+    clvs = [float(r["clv"]) for r in rows if r.get("clv") not in (None, "") and r.get("tier") != "C"]
     result["record"] = {
         "logged": len(rows), "open": len(rows) - len(all_settled), "settled": len(settled),
         "wins": wins, "losses": sum(r["result"] == "loss" for r in settled),
