@@ -283,6 +283,10 @@ def evaluate_team(g, p, kref_full, kref_2h, poly_ev):
                 # Model-only edges went 0-6 on the first night and the totals model has no backtested
                 # skill: alert only when the Kalshi market also says the price is too low.
                 tier = "C"
+            # Dec 21 review of settled halftime picks: EV above 10% went 2-13 (stale prices),
+            # prices under 0.15 went 0-15, and NFL live picks went 1-9. Those stay logged as C.
+            if ev >= 0.10 or price < 0.15 or price > 0.85 or g["league"] == "nfl":
+                tier = "C"
             kelly = max(0.0, (fair - cost) / (1 - cost))
             stake = round(min(kelly * CONFIG["KELLY_FRACTION"], CONFIG["MAX_STAKE_PCT"]) * CONFIG["BANKROLL"], 2)
             picks.append({"league": g["league"], "game": f"{g['away']} @ {g['home']}", "start": g["start"],
