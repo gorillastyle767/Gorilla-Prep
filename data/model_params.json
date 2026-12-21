@@ -2,8 +2,8 @@
  "nba": {
   "halflife": 30,
   "lam": 2.0,
-  "sigma_m": 14.338,
-  "sigma_t": 18.694,
+  "sigma_m": 14.123,
+  "sigma_t": 18.472,
   "w_ml": 0.0,
   "w_spread": 0.0,
   "w_total": 0.0
@@ -11,11 +11,11 @@
  "nfl": {
   "halflife": 60,
   "lam": 2.0,
-  "sigma_m": 12.517,
-  "sigma_t": 14.046,
+  "sigma_m": 12.38,
+  "sigma_t": 13.685,
   "w_ml": 0.0,
   "w_spread": 0.0,
   "w_total": 0.0
  },
- "updated": "2026-12-14T17:23:44+00:00"
+ "updated": "2026-12-21T20:23:38+00:00"
 }
