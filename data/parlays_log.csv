@@ -36,3 +36,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910161,Kings @ Magic,safe_2leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4,0.7,1.43,open,,,
 2026-12-21,nba,401910161,Kings @ Magic,main_3leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4; De'Andre Hunter|reb|5,0.57,1.75,open,,,
 2026-12-21,nba,401910161,Kings @ Magic,payout_3leg,Desmond Bane|3pm|5; Tristan da Silva|pts|12; Darius Acuff Jr.|ast|5,0.4,2.5,open,,,
+2026-12-21,nba,401910163,Bulls @ Heat,safe_2leg,Josh Giddey|ast|9; Davion Mitchell|ast|8,0.83,1.2,open,,,
+2026-12-21,nba,401910163,Bulls @ Heat,main_3leg,Josh Giddey|ast|9; Davion Mitchell|ast|8; Bam Adebayo|reb|6,0.72,1.39,open,,,
+2026-12-21,nba,401910163,Bulls @ Heat,payout_3leg,Josh Giddey|ast|10; Davion Mitchell|ast|9; Bam Adebayo|pts|18,0.43,2.33,open,,,
