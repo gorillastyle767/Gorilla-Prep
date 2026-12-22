@@ -45,3 +45,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910166,Bucks @ Spurs,safe_2leg,Brayden Burries|reb|3; Kel'el Ware|reb|9,0.79,1.27,open,,,
 2026-12-21,nba,401910166,Bucks @ Spurs,main_3leg,Brayden Burries|reb|3; Kel'el Ware|reb|9; Dylan Harper|ast|5,0.7,1.43,open,,,
 2026-12-21,nba,401910166,Bucks @ Spurs,payout_3leg,Ryan Rollins|pts|17; Dylan Harper|ast|6; Julian Champagnie|reb|5,0.43,2.33,open,,,
+2026-12-21,nba,401910165,Grizzlies @ Pelicans,safe_2leg,Yves Missi|reb|7; Cedric Coward|reb|7,0.74,1.35,open,,,
+2026-12-21,nba,401910165,Grizzlies @ Pelicans,main_3leg,Yves Missi|reb|7; Cedric Coward|reb|7; Isaiah Stewart|reb|3,0.59,1.69,open,,,
+2026-12-21,nba,401910165,Grizzlies @ Pelicans,payout_3leg,Jalen Green|pts|10; Cam Spencer|ast|6; Yves Missi|reb|8,0.4,2.5,open,,,
