@@ -57,3 +57,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910167,Pacers @ Lakers,safe_2leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7,0.8,1.25,open,,,
 2026-12-21,nba,401910167,Pacers @ Lakers,main_3leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7; Luka Doncic|ast|4,0.67,1.49,open,,,
 2026-12-21,nba,401910167,Pacers @ Lakers,payout_3leg,Walker Kessler|reb|13; Aaron Nesmith|reb|5; Luka Doncic|ast|5,0.46,2.17,open,,,
+2026-12-21,nba,401910168,Nuggets @ Clippers,safe_2leg,Jamal Murray|ast|6; Brandon Ingram|reb|4,0.75,1.33,open,,,
+2026-12-21,nba,401910168,Nuggets @ Clippers,main_3leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6,0.63,1.59,open,,,
+2026-12-21,nba,401910168,Nuggets @ Clippers,payout_3leg,Nikola Jokic|ast|9; Derrick Jones Jr.|reb|8; Aaron Gordon|pts|13,0.43,2.33,open,,,
