@@ -27,3 +27,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-20,nba,401910158,Pacers @ Clippers,main_3leg,Andrew Nembhard|ast|8; Pascal Siakam|reb|2; Kobe Sanders|pts|10,0.64,1.56,settled,loss,2/3,Andrew Nembhard ast 10/8 Y; Pascal Siakam reb 5/2 Y; Kobe Sanders pts 9/10 N
 2026-12-20,nba,401910158,Pacers @ Clippers,safe_2leg,Andrew Nembhard|ast|8; Kobe Sanders|pts|10,0.74,1.35,settled,loss,1/2,Andrew Nembhard ast 10/8 Y; Kobe Sanders pts 9/10 N
 2026-12-20,nba,401910158,Pacers @ Clippers,payout_3leg,Andrew Nembhard|ast|8; Darius Garland|ast|7; Max Strus|pts|9,0.55,1.82,settled,win,3/3,Andrew Nembhard ast 10/8 Y; Darius Garland ast 13/7 Y; Max Strus pts 25/9 Y
+2026-12-21,nba,401910160,Knicks @ Cavaliers,safe_2leg,OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.79,1.27,open,,,
+2026-12-21,nba,401910160,Knicks @ Cavaliers,main_3leg,Jarrett Allen|reb|7; OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.7,1.43,open,,,
+2026-12-21,nba,401910160,Knicks @ Cavaliers,payout_3leg,Karl-Anthony Towns|reb|12; Evan Mobley|reb|6; Mikal Bridges|pts|14,0.48,2.08,open,,,
