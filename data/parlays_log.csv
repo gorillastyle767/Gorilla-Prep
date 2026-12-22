@@ -42,3 +42,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910162,Trail Blazers @ Nets,safe_2leg,Julius Randle|reb|6; Ja Morant|ast|5,0.78,1.28,open,,,
 2026-12-21,nba,401910162,Trail Blazers @ Nets,main_3leg,Julius Randle|reb|6; Ja Morant|ast|5; Donovan Clingan|reb|9,0.67,1.49,open,,,
 2026-12-21,nba,401910162,Trail Blazers @ Nets,payout_3leg,Scoot Henderson|pts|12; Egor Demin|pts|11; Toumani Camara|reb|5,0.46,2.17,open,,,
+2026-12-21,nba,401910166,Bucks @ Spurs,safe_2leg,Brayden Burries|reb|3; Kel'el Ware|reb|9,0.79,1.27,open,,,
+2026-12-21,nba,401910166,Bucks @ Spurs,main_3leg,Brayden Burries|reb|3; Kel'el Ware|reb|9; Dylan Harper|ast|5,0.7,1.43,open,,,
+2026-12-21,nba,401910166,Bucks @ Spurs,payout_3leg,Ryan Rollins|pts|17; Dylan Harper|ast|6; Julian Champagnie|reb|5,0.43,2.33,open,,,
