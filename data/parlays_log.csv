@@ -30,3 +30,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910160,Knicks @ Cavaliers,safe_2leg,OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.79,1.27,open,,,
 2026-12-21,nba,401910160,Knicks @ Cavaliers,main_3leg,Jarrett Allen|reb|7; OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.7,1.43,open,,,
 2026-12-21,nba,401910160,Knicks @ Cavaliers,payout_3leg,Karl-Anthony Towns|reb|12; Evan Mobley|reb|6; Mikal Bridges|pts|14,0.48,2.08,open,,,
+2026-12-21,nba,401910159,76ers @ Hornets,safe_2leg,VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.81,1.23,open,,,
+2026-12-21,nba,401910159,76ers @ Hornets,main_3leg,Naz Reid|reb|10; VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.71,1.41,open,,,
+2026-12-21,nba,401910159,76ers @ Hornets,payout_3leg,Grayson Allen|3pm|4; Brandon Miller|ast|3; LeBron James|ast|6,0.43,2.33,open,,,
