@@ -27,38 +27,38 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-20,nba,401910158,Pacers @ Clippers,main_3leg,Andrew Nembhard|ast|8; Pascal Siakam|reb|2; Kobe Sanders|pts|10,0.64,1.56,settled,loss,2/3,Andrew Nembhard ast 10/8 Y; Pascal Siakam reb 5/2 Y; Kobe Sanders pts 9/10 N
 2026-12-20,nba,401910158,Pacers @ Clippers,safe_2leg,Andrew Nembhard|ast|8; Kobe Sanders|pts|10,0.74,1.35,settled,loss,1/2,Andrew Nembhard ast 10/8 Y; Kobe Sanders pts 9/10 N
 2026-12-20,nba,401910158,Pacers @ Clippers,payout_3leg,Andrew Nembhard|ast|8; Darius Garland|ast|7; Max Strus|pts|9,0.55,1.82,settled,win,3/3,Andrew Nembhard ast 10/8 Y; Darius Garland ast 13/7 Y; Max Strus pts 25/9 Y
-2026-12-21,nba,401910160,Knicks @ Cavaliers,safe_2leg,OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.79,1.27,open,,,
-2026-12-21,nba,401910160,Knicks @ Cavaliers,main_3leg,Jarrett Allen|reb|7; OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.7,1.43,open,,,
-2026-12-21,nba,401910160,Knicks @ Cavaliers,payout_3leg,Karl-Anthony Towns|reb|12; Evan Mobley|reb|6; Mikal Bridges|pts|14,0.48,2.08,open,,,
-2026-12-21,nba,401910159,76ers @ Hornets,safe_2leg,VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.81,1.23,open,,,
-2026-12-21,nba,401910159,76ers @ Hornets,main_3leg,Naz Reid|reb|10; VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.71,1.41,open,,,
-2026-12-21,nba,401910159,76ers @ Hornets,payout_3leg,Grayson Allen|3pm|4; Brandon Miller|ast|3; LeBron James|ast|6,0.43,2.33,open,,,
-2026-12-21,nba,401910161,Kings @ Magic,safe_2leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4,0.7,1.43,open,,,
-2026-12-21,nba,401910161,Kings @ Magic,main_3leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4; De'Andre Hunter|reb|5,0.57,1.75,open,,,
-2026-12-21,nba,401910161,Kings @ Magic,payout_3leg,Desmond Bane|3pm|5; Tristan da Silva|pts|12; Darius Acuff Jr.|ast|5,0.4,2.5,open,,,
-2026-12-21,nba,401910163,Bulls @ Heat,safe_2leg,Josh Giddey|ast|9; Davion Mitchell|ast|8,0.83,1.2,open,,,
-2026-12-21,nba,401910163,Bulls @ Heat,main_3leg,Josh Giddey|ast|9; Davion Mitchell|ast|8; Bam Adebayo|reb|6,0.72,1.39,open,,,
-2026-12-21,nba,401910163,Bulls @ Heat,payout_3leg,Josh Giddey|ast|10; Davion Mitchell|ast|9; Bam Adebayo|pts|18,0.43,2.33,open,,,
-2026-12-21,nba,401910162,Trail Blazers @ Nets,safe_2leg,Julius Randle|reb|6; Ja Morant|ast|5,0.78,1.28,open,,,
-2026-12-21,nba,401910162,Trail Blazers @ Nets,main_3leg,Julius Randle|reb|6; Ja Morant|ast|5; Donovan Clingan|reb|9,0.67,1.49,open,,,
-2026-12-21,nba,401910162,Trail Blazers @ Nets,payout_3leg,Scoot Henderson|pts|12; Egor Demin|pts|11; Toumani Camara|reb|5,0.46,2.17,open,,,
-2026-12-21,nba,401910166,Bucks @ Spurs,safe_2leg,Brayden Burries|reb|3; Kel'el Ware|reb|9,0.79,1.27,open,,,
-2026-12-21,nba,401910166,Bucks @ Spurs,main_3leg,Brayden Burries|reb|3; Kel'el Ware|reb|9; Dylan Harper|ast|5,0.7,1.43,open,,,
-2026-12-21,nba,401910166,Bucks @ Spurs,payout_3leg,Ryan Rollins|pts|17; Dylan Harper|ast|6; Julian Champagnie|reb|5,0.43,2.33,open,,,
-2026-12-21,nba,401910165,Grizzlies @ Pelicans,safe_2leg,Yves Missi|reb|7; Cedric Coward|reb|7,0.74,1.35,open,,,
-2026-12-21,nba,401910165,Grizzlies @ Pelicans,main_3leg,Yves Missi|reb|7; Cedric Coward|reb|7; Isaiah Stewart|reb|3,0.59,1.69,open,,,
-2026-12-21,nba,401910165,Grizzlies @ Pelicans,payout_3leg,Jalen Green|pts|10; Cam Spencer|ast|6; Yves Missi|reb|8,0.4,2.5,open,,,
-2026-12-21,nba,401910164,Suns @ Timberwolves,safe_2leg,Jonathan Kuminga|reb|4; Devin Booker|ast|5,0.8,1.25,open,,,
-2026-12-21,nba,401910164,Suns @ Timberwolves,main_3leg,Jonathan Kuminga|reb|4; Devin Booker|ast|5; Trey Lyles|reb|4,0.71,1.41,open,,,
-2026-12-21,nba,401910164,Suns @ Timberwolves,payout_3leg,Dejounte Murray|ast|3; Miles Bridges|reb|5; Jaden McDaniels|pts|18,0.43,2.33,open,,,
-2026-12-21,nfl,401873139,Patriots @ Chiefs,safe_2leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180,0.76,1.32,open,,,
-2026-12-21,nfl,401873139,Patriots @ Chiefs,main_3leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180; Rhamondre Stevenson|rush_yds|65,0.62,1.61,open,,,
-2026-12-21,nfl,401873139,Patriots @ Chiefs,payout_3leg,Kenneth Walker III|rush_yds|100; Travis Kelce|rec_yds|50; Tommy DeVito|pass_yds|200,0.42,2.38,open,,,
-2026-12-21,nba,401910167,Pacers @ Lakers,safe_2leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7,0.8,1.25,open,,,
-2026-12-21,nba,401910167,Pacers @ Lakers,main_3leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7; Luka Doncic|ast|4,0.67,1.49,open,,,
-2026-12-21,nba,401910167,Pacers @ Lakers,payout_3leg,Walker Kessler|reb|13; Aaron Nesmith|reb|5; Luka Doncic|ast|5,0.46,2.17,open,,,
-2026-12-21,nba,401910168,Nuggets @ Clippers,safe_2leg,Jamal Murray|ast|6; Brandon Ingram|reb|4,0.75,1.33,open,,,
-2026-12-21,nba,401910168,Nuggets @ Clippers,main_3leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6,0.63,1.59,open,,,
-2026-12-21,nba,401910168,Nuggets @ Clippers,payout_3leg,Nikola Jokic|ast|9; Derrick Jones Jr.|reb|8; Aaron Gordon|pts|13,0.43,2.33,open,,,
-2026-12-21,nba,401910168,Nuggets @ Clippers,safe_4leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6; Derrick Jones Jr.|reb|8,0.55,1.82,open,,,
-2026-12-21,nba,401910168,Nuggets @ Clippers,payout_4leg,Jamal Murray|ast|6; Derrick Jones Jr.|reb|8; Nikola Jokic|ast|9; Aaron Gordon|pts|13,0.38,2.63,open,,,
+2026-12-21,nba,401910160,Knicks @ Cavaliers,safe_2leg,OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.79,1.27,settled,win,2/2,OG Anunoby reb 5/5 Y; Donovan Mitchell ast 7/4 Y
+2026-12-21,nba,401910160,Knicks @ Cavaliers,main_3leg,Jarrett Allen|reb|7; OG Anunoby|reb|5; Donovan Mitchell|ast|4,0.7,1.43,settled,win,3/3,Jarrett Allen reb 11/7 Y; OG Anunoby reb 5/5 Y; Donovan Mitchell ast 7/4 Y
+2026-12-21,nba,401910160,Knicks @ Cavaliers,payout_3leg,Karl-Anthony Towns|reb|12; Evan Mobley|reb|6; Mikal Bridges|pts|14,0.48,2.08,settled,win,3/3,Karl-Anthony Towns reb 19/12 Y; Evan Mobley reb 12/6 Y; Mikal Bridges pts 14/14 Y
+2026-12-21,nba,401910159,76ers @ Hornets,safe_2leg,VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.81,1.23,settled,win,2/2,VJ Edgecombe ast 5/5 Y; Jaylen Brown reb 3/3 Y
+2026-12-21,nba,401910159,76ers @ Hornets,main_3leg,Naz Reid|reb|10; VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.71,1.41,settled,win,3/3,Naz Reid reb 16/10 Y; VJ Edgecombe ast 5/5 Y; Jaylen Brown reb 3/3 Y
+2026-12-21,nba,401910159,76ers @ Hornets,payout_3leg,Grayson Allen|3pm|4; Brandon Miller|ast|3; LeBron James|ast|6,0.43,2.33,settled,win,3/3,Grayson Allen 3pm 5/4 Y; Brandon Miller ast 3/3 Y; LeBron James ast 9/6 Y
+2026-12-21,nba,401910161,Kings @ Magic,safe_2leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4,0.7,1.43,settled,win,2/2,Wendell Carter Jr. reb 7/7 Y; Anthony Black ast 4/4 Y
+2026-12-21,nba,401910161,Kings @ Magic,main_3leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4; De'Andre Hunter|reb|5,0.57,1.75,settled,win,3/3,Wendell Carter Jr. reb 7/7 Y; Anthony Black ast 4/4 Y; De'Andre Hunter reb 5/5 Y
+2026-12-21,nba,401910161,Kings @ Magic,payout_3leg,Desmond Bane|3pm|5; Tristan da Silva|pts|12; Darius Acuff Jr.|ast|5,0.4,2.5,settled,win,3/3,Desmond Bane 3pm 7/5 Y; Tristan da Silva pts 13/12 Y; Darius Acuff Jr. ast 6/5 Y
+2026-12-21,nba,401910163,Bulls @ Heat,safe_2leg,Josh Giddey|ast|9; Davion Mitchell|ast|8,0.83,1.2,settled,win,2/2,Josh Giddey ast 14/9 Y; Davion Mitchell ast 9/8 Y
+2026-12-21,nba,401910163,Bulls @ Heat,main_3leg,Josh Giddey|ast|9; Davion Mitchell|ast|8; Bam Adebayo|reb|6,0.72,1.39,settled,win,3/3,Josh Giddey ast 14/9 Y; Davion Mitchell ast 9/8 Y; Bam Adebayo reb 8/6 Y
+2026-12-21,nba,401910163,Bulls @ Heat,payout_3leg,Josh Giddey|ast|10; Davion Mitchell|ast|9; Bam Adebayo|pts|18,0.43,2.33,settled,win,3/3,Josh Giddey ast 14/10 Y; Davion Mitchell ast 9/9 Y; Bam Adebayo pts 24/18 Y
+2026-12-21,nba,401910162,Trail Blazers @ Nets,safe_2leg,Julius Randle|reb|6; Ja Morant|ast|5,0.78,1.28,settled,loss,1/2,Julius Randle reb 5/6 N; Ja Morant ast 5/5 Y
+2026-12-21,nba,401910162,Trail Blazers @ Nets,main_3leg,Julius Randle|reb|6; Ja Morant|ast|5; Donovan Clingan|reb|9,0.67,1.49,settled,loss,1/3,Julius Randle reb 5/6 N; Ja Morant ast 5/5 Y; Donovan Clingan reb 8/9 N
+2026-12-21,nba,401910162,Trail Blazers @ Nets,payout_3leg,Scoot Henderson|pts|12; Egor Demin|pts|11; Toumani Camara|reb|5,0.46,2.17,settled,loss,2/3,Scoot Henderson pts 11/12 N; Egor Demin pts 19/11 Y; Toumani Camara reb 5/5 Y
+2026-12-21,nba,401910166,Bucks @ Spurs,safe_2leg,Brayden Burries|reb|3; Kel'el Ware|reb|9,0.79,1.27,settled,win,2/2,Brayden Burries reb 5/3 Y; Kel'el Ware reb 10/9 Y
+2026-12-21,nba,401910166,Bucks @ Spurs,main_3leg,Brayden Burries|reb|3; Kel'el Ware|reb|9; Dylan Harper|ast|5,0.7,1.43,settled,win,3/3,Brayden Burries reb 5/3 Y; Kel'el Ware reb 10/9 Y; Dylan Harper ast 7/5 Y
+2026-12-21,nba,401910166,Bucks @ Spurs,payout_3leg,Ryan Rollins|pts|17; Dylan Harper|ast|6; Julian Champagnie|reb|5,0.43,2.33,settled,win,3/3,Ryan Rollins pts 20/17 Y; Dylan Harper ast 7/6 Y; Julian Champagnie reb 7/5 Y
+2026-12-21,nba,401910165,Grizzlies @ Pelicans,safe_2leg,Yves Missi|reb|7; Cedric Coward|reb|7,0.74,1.35,settled,loss,1/2,Yves Missi reb 6/7 N; Cedric Coward reb 9/7 Y
+2026-12-21,nba,401910165,Grizzlies @ Pelicans,main_3leg,Yves Missi|reb|7; Cedric Coward|reb|7; Isaiah Stewart|reb|3,0.59,1.69,settled,loss,2/3,Yves Missi reb 6/7 N; Cedric Coward reb 9/7 Y; Isaiah Stewart reb 5/3 Y
+2026-12-21,nba,401910165,Grizzlies @ Pelicans,payout_3leg,Jalen Green|pts|10; Cam Spencer|ast|6; Yves Missi|reb|8,0.4,2.5,settled,loss,2/3,Jalen Green pts 16/10 Y; Cam Spencer ast 7/6 Y; Yves Missi reb 6/8 N
+2026-12-21,nba,401910164,Suns @ Timberwolves,safe_2leg,Jonathan Kuminga|reb|4; Devin Booker|ast|5,0.8,1.25,settled,win,2/2,Jonathan Kuminga reb 6/4 Y; Devin Booker ast 7/5 Y
+2026-12-21,nba,401910164,Suns @ Timberwolves,main_3leg,Jonathan Kuminga|reb|4; Devin Booker|ast|5; Trey Lyles|reb|4,0.71,1.41,settled,win,3/3,Jonathan Kuminga reb 6/4 Y; Devin Booker ast 7/5 Y; Trey Lyles reb 5/4 Y
+2026-12-21,nba,401910164,Suns @ Timberwolves,payout_3leg,Dejounte Murray|ast|3; Miles Bridges|reb|5; Jaden McDaniels|pts|18,0.43,2.33,settled,loss,1/3,Dejounte Murray ast 5/3 Y; Miles Bridges reb 4/5 N; Jaden McDaniels pts 13/18 N
+2026-12-21,nfl,401873139,Patriots @ Chiefs,safe_2leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180,0.76,1.32,settled,win,2/2,Kenneth Walker III rush_yds 113/90 Y; Tommy DeVito pass_yds 255/180 Y
+2026-12-21,nfl,401873139,Patriots @ Chiefs,main_3leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180; Rhamondre Stevenson|rush_yds|65,0.62,1.61,settled,win,3/3,Kenneth Walker III rush_yds 113/90 Y; Tommy DeVito pass_yds 255/180 Y; Rhamondre Stevenson rush_yds 81/65 Y
+2026-12-21,nfl,401873139,Patriots @ Chiefs,payout_3leg,Kenneth Walker III|rush_yds|100; Travis Kelce|rec_yds|50; Tommy DeVito|pass_yds|200,0.42,2.38,settled,win,3/3,Kenneth Walker III rush_yds 113/100 Y; Travis Kelce rec_yds 62/50 Y; Tommy DeVito pass_yds 255/200 Y
+2026-12-21,nba,401910167,Pacers @ Lakers,safe_2leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7,0.8,1.25,settled,win,2/2,Ivica Zubac reb 9/7 Y; Andrew Nembhard ast 9/7 Y
+2026-12-21,nba,401910167,Pacers @ Lakers,main_3leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7; Luka Doncic|ast|4,0.67,1.49,settled,win,3/3,Ivica Zubac reb 9/7 Y; Andrew Nembhard ast 9/7 Y; Luka Doncic ast 7/4 Y
+2026-12-21,nba,401910167,Pacers @ Lakers,payout_3leg,Walker Kessler|reb|13; Aaron Nesmith|reb|5; Luka Doncic|ast|5,0.46,2.17,settled,loss,2/3,Walker Kessler reb 20/13 Y; Aaron Nesmith reb 4/5 N; Luka Doncic ast 7/5 Y
+2026-12-21,nba,401910168,Nuggets @ Clippers,safe_2leg,Jamal Murray|ast|6; Brandon Ingram|reb|4,0.75,1.33,settled,loss,0/2,Jamal Murray ast 5/6 N; Brandon Ingram reb 3/4 N
+2026-12-21,nba,401910168,Nuggets @ Clippers,main_3leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6,0.63,1.59,settled,loss,1/3,Jamal Murray ast 5/6 N; Brandon Ingram reb 3/4 N; Aaron Gordon reb 7/6 Y
+2026-12-21,nba,401910168,Nuggets @ Clippers,payout_3leg,Nikola Jokic|ast|9; Derrick Jones Jr.|reb|8; Aaron Gordon|pts|13,0.43,2.33,settled,win,3/3,Nikola Jokic ast 12/9 Y; Derrick Jones Jr. reb 11/8 Y; Aaron Gordon pts 13/13 Y
+2026-12-21,nba,401910168,Nuggets @ Clippers,safe_4leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6; Derrick Jones Jr.|reb|8,0.55,1.82,settled,loss,2/4,Jamal Murray ast 5/6 N; Brandon Ingram reb 3/4 N; Aaron Gordon reb 7/6 Y; Derrick Jones Jr. reb 11/8 Y
+2026-12-21,nba,401910168,Nuggets @ Clippers,payout_4leg,Jamal Murray|ast|6; Derrick Jones Jr.|reb|8; Nikola Jokic|ast|9; Aaron Gordon|pts|13,0.38,2.63,settled,loss,3/4,Jamal Murray ast 5/6 N; Derrick Jones Jr. reb 11/8 Y; Nikola Jokic ast 12/9 Y; Aaron Gordon pts 13/13 Y
