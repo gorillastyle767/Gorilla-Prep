@@ -54,3 +54,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nfl,401873139,Patriots @ Chiefs,safe_2leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180,0.76,1.32,open,,,
 2026-12-21,nfl,401873139,Patriots @ Chiefs,main_3leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180; Rhamondre Stevenson|rush_yds|65,0.62,1.61,open,,,
 2026-12-21,nfl,401873139,Patriots @ Chiefs,payout_3leg,Kenneth Walker III|rush_yds|100; Travis Kelce|rec_yds|50; Tommy DeVito|pass_yds|200,0.42,2.38,open,,,
+2026-12-21,nba,401910167,Pacers @ Lakers,safe_2leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7,0.8,1.25,open,,,
+2026-12-21,nba,401910167,Pacers @ Lakers,main_3leg,Ivica Zubac|reb|7; Andrew Nembhard|ast|7; Luka Doncic|ast|4,0.67,1.49,open,,,
+2026-12-21,nba,401910167,Pacers @ Lakers,payout_3leg,Walker Kessler|reb|13; Aaron Nesmith|reb|5; Luka Doncic|ast|5,0.46,2.17,open,,,
