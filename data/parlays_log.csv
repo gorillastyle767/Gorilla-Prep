@@ -60,3 +60,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910168,Nuggets @ Clippers,safe_2leg,Jamal Murray|ast|6; Brandon Ingram|reb|4,0.75,1.33,open,,,
 2026-12-21,nba,401910168,Nuggets @ Clippers,main_3leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6,0.63,1.59,open,,,
 2026-12-21,nba,401910168,Nuggets @ Clippers,payout_3leg,Nikola Jokic|ast|9; Derrick Jones Jr.|reb|8; Aaron Gordon|pts|13,0.43,2.33,open,,,
+2026-12-21,nba,401910168,Nuggets @ Clippers,safe_4leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6; Derrick Jones Jr.|reb|8,0.55,1.82,open,,,
+2026-12-21,nba,401910168,Nuggets @ Clippers,payout_4leg,Jamal Murray|ast|6; Derrick Jones Jr.|reb|8; Nikola Jokic|ast|9; Aaron Gordon|pts|13,0.38,2.63,open,,,
