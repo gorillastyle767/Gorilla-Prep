@@ -51,3 +51,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910164,Suns @ Timberwolves,safe_2leg,Jonathan Kuminga|reb|4; Devin Booker|ast|5,0.8,1.25,open,,,
 2026-12-21,nba,401910164,Suns @ Timberwolves,main_3leg,Jonathan Kuminga|reb|4; Devin Booker|ast|5; Trey Lyles|reb|4,0.71,1.41,open,,,
 2026-12-21,nba,401910164,Suns @ Timberwolves,payout_3leg,Dejounte Murray|ast|3; Miles Bridges|reb|5; Jaden McDaniels|pts|18,0.43,2.33,open,,,
+2026-12-21,nfl,401873139,Patriots @ Chiefs,safe_2leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180,0.76,1.32,open,,,
+2026-12-21,nfl,401873139,Patriots @ Chiefs,main_3leg,Kenneth Walker III|rush_yds|90; Tommy DeVito|pass_yds|180; Rhamondre Stevenson|rush_yds|65,0.62,1.61,open,,,
+2026-12-21,nfl,401873139,Patriots @ Chiefs,payout_3leg,Kenneth Walker III|rush_yds|100; Travis Kelce|rec_yds|50; Tommy DeVito|pass_yds|200,0.42,2.38,open,,,
