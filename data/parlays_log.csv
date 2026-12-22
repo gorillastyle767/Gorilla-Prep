@@ -33,3 +33,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910159,76ers @ Hornets,safe_2leg,VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.81,1.23,open,,,
 2026-12-21,nba,401910159,76ers @ Hornets,main_3leg,Naz Reid|reb|10; VJ Edgecombe|ast|5; Jaylen Brown|reb|3,0.71,1.41,open,,,
 2026-12-21,nba,401910159,76ers @ Hornets,payout_3leg,Grayson Allen|3pm|4; Brandon Miller|ast|3; LeBron James|ast|6,0.43,2.33,open,,,
+2026-12-21,nba,401910161,Kings @ Magic,safe_2leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4,0.7,1.43,open,,,
+2026-12-21,nba,401910161,Kings @ Magic,main_3leg,Wendell Carter Jr.|reb|7; Anthony Black|ast|4; De'Andre Hunter|reb|5,0.57,1.75,open,,,
+2026-12-21,nba,401910161,Kings @ Magic,payout_3leg,Desmond Bane|3pm|5; Tristan da Silva|pts|12; Darius Acuff Jr.|ast|5,0.4,2.5,open,,,
