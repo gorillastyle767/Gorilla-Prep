@@ -48,3 +48,21 @@ covers ~2 scans a day, the 20K plan covers hourly scans.
   is Polymarket lagging or mispricing versus that consensus.
 - Judge the system by CLV first (beat the close on >55% of picks, positive average), then ROI
   after a few hundred picks. Not betting advice.
+
+## Weather markets (`weather.py`)
+Daily-high markets ("Highest temperature in Miami on ..."), station KMIA, data from api.weather.gov.
+```
+python3 weather.py forecast KMIA --prices "78-:2,79-80:2,81-82:45,83-84:48,85-86:4,87+:2" --log
+python3 weather.py grade        # fills actual highs, prints NWS vs ours vs actual
+python3 tests/test_weather.py   # offline math checks
+```
+Method: NWS grid high + station's recent NWS miss (shrunk) + nowcast vs the NWS hourly curve,
+floored at today's max so far; morning sd 2.5F narrowing to 0.7F late afternoon; 50/50 blend with
+the market price; no "No" bet on the bucket holding our own mean; 2% per bucket, 3% per market.
+Track record: `data/weather_actuals.csv` (NWS forecast vs actual) and `data/weather_log.csv`.
+
+Why it is built this way: the Dec 21 miss. I forecast 74.8F from raw model output; KMIA hit 78.8F
+and the market (76-77 / 78-79) was right. Causes: trusted raw models' 100% cloud cover while
+observations already showed clear spells, and the sky broke by 11 AM; a 4-day bias check from a
+cool, cloudy regime; sd of 1.7F (too narrow for an 8 AM forecast); and treating a 33-point
+disagreement with a liquid market as edge instead of a warning.

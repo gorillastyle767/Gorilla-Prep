@@ -1,0 +1,4 @@
+station,date,nws_max,actual,note
+KMIA,2026-12-21,76.0,78.8,NWS high from user's 7:59 AM screenshot; my forecast was 74.8 (wrong)
+KMIA,2026-12-22,79.0,80.6,NWS high from Dec 21 screenshot (Tuesday)
+KMIA,2026-12-23,83.0,,
