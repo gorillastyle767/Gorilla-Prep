@@ -62,18 +62,18 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-21,nba,401910168,Nuggets @ Clippers,payout_3leg,Nikola Jokic|ast|9; Derrick Jones Jr.|reb|8; Aaron Gordon|pts|13,0.43,2.33,settled,win,3/3,Nikola Jokic ast 12/9 Y; Derrick Jones Jr. reb 11/8 Y; Aaron Gordon pts 13/13 Y
 2026-12-21,nba,401910168,Nuggets @ Clippers,safe_4leg,Jamal Murray|ast|6; Brandon Ingram|reb|4; Aaron Gordon|reb|6; Derrick Jones Jr.|reb|8,0.55,1.82,settled,loss,2/4,Jamal Murray ast 5/6 N; Brandon Ingram reb 3/4 N; Aaron Gordon reb 7/6 Y; Derrick Jones Jr. reb 11/8 Y
 2026-12-21,nba,401910168,Nuggets @ Clippers,payout_4leg,Jamal Murray|ast|6; Derrick Jones Jr.|reb|8; Nikola Jokic|ast|9; Aaron Gordon|pts|13,0.38,2.63,settled,loss,3/4,Jamal Murray ast 5/6 N; Derrick Jones Jr. reb 11/8 Y; Nikola Jokic ast 12/9 Y; Aaron Gordon pts 13/13 Y
-2026-12-22,nba,401910169,Raptors @ Wizards,safe_2leg,Trae Young|ast|9; Anthony Davis|reb|11,0.82,1.22,open,,,
-2026-12-22,nba,401910169,Raptors @ Wizards,main_3leg,Trae Young|ast|9; Anthony Davis|reb|11; Immanuel Quickley|ast|7,0.7,1.43,open,,,
-2026-12-22,nba,401910169,Raptors @ Wizards,payout_3leg,Anthony Davis|reb|12; Trae Young|ast|10; Collin Murray-Boyles|pts|19,0.45,2.22,open,,,
-2026-12-22,nba,401910169,Raptors @ Wizards,safe_4leg,Trae Young|ast|9; Anthony Davis|reb|11; Immanuel Quickley|ast|7; AJ Dybantsa|reb|5,0.6,1.67,open,,,
-2026-12-22,nba,401910169,Raptors @ Wizards,payout_4leg,Trae Young|ast|10; Anthony Davis|reb|12; Immanuel Quickley|ast|7; Collin Murray-Boyles|pts|19,0.38,2.63,open,,,
-2026-12-22,nba,401910170,Pistons @ Thunder,safe_2leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11,0.8,1.25,open,,,
-2026-12-22,nba,401910170,Pistons @ Thunder,main_3leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11; Ausar Thompson|reb|5,0.69,1.45,open,,,
-2026-12-22,nba,401910170,Pistons @ Thunder,payout_3leg,Isaiah Hartenstein|reb|12; Ausar Thompson|ast|9; Isaiah Joe|3pm|4,0.46,2.17,open,,,
-2026-12-22,nba,401910170,Pistons @ Thunder,safe_4leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11; Ausar Thompson|reb|5; Daniss Jenkins|ast|6,0.6,1.67,open,,,
-2026-12-22,nba,401910170,Pistons @ Thunder,payout_4leg,Isaiah Hartenstein|reb|12; Ausar Thompson|ast|9; Isaiah Joe|3pm|4; Daniss Jenkins|ast|6,0.4,2.5,open,,,
-2026-12-22,nba,401910171,Mavericks @ Warriors,safe_2leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9,0.77,1.3,open,,,
-2026-12-22,nba,401910171,Mavericks @ Warriors,main_3leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9; Charles Bassey|reb|10,0.67,1.49,open,,,
-2026-12-22,nba,401910171,Mavericks @ Warriors,payout_3leg,Cooper Flagg|ast|4; Yaxel Lendeborg|reb|3; Zaccharie Risacher|pts|15,0.43,2.33,open,,,
-2026-12-22,nba,401910171,Mavericks @ Warriors,safe_4leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9; Charles Bassey|reb|10; Zaccharie Risacher|reb|3,0.55,1.82,open,,,
-2026-12-22,nba,401910171,Mavericks @ Warriors,payout_4leg,Charles Bassey|reb|10; Cooper Flagg|ast|4; Yaxel Lendeborg|reb|3; Zaccharie Risacher|pts|15,0.37,2.7,open,,,
+2026-12-22,nba,401910169,Raptors @ Wizards,safe_2leg,Trae Young|ast|9; Anthony Davis|reb|11,0.82,1.22,settled,win,2/2,Trae Young ast 11/9 Y; Anthony Davis reb 16/11 Y
+2026-12-22,nba,401910169,Raptors @ Wizards,main_3leg,Trae Young|ast|9; Anthony Davis|reb|11; Immanuel Quickley|ast|7,0.7,1.43,settled,loss,2/3,Trae Young ast 11/9 Y; Anthony Davis reb 16/11 Y; Immanuel Quickley ast 6/7 N
+2026-12-22,nba,401910169,Raptors @ Wizards,payout_3leg,Anthony Davis|reb|12; Trae Young|ast|10; Collin Murray-Boyles|pts|19,0.45,2.22,settled,win,3/3,Anthony Davis reb 16/12 Y; Trae Young ast 11/10 Y; Collin Murray-Boyles pts 22/19 Y
+2026-12-22,nba,401910169,Raptors @ Wizards,safe_4leg,Trae Young|ast|9; Anthony Davis|reb|11; Immanuel Quickley|ast|7; AJ Dybantsa|reb|5,0.6,1.67,settled,loss,3/4,Trae Young ast 11/9 Y; Anthony Davis reb 16/11 Y; Immanuel Quickley ast 6/7 N; AJ Dybantsa reb 6/5 Y
+2026-12-22,nba,401910169,Raptors @ Wizards,payout_4leg,Trae Young|ast|10; Anthony Davis|reb|12; Immanuel Quickley|ast|7; Collin Murray-Boyles|pts|19,0.38,2.63,settled,loss,3/4,Trae Young ast 11/10 Y; Anthony Davis reb 16/12 Y; Immanuel Quickley ast 6/7 N; Collin Murray-Boyles pts 22/19 Y
+2026-12-22,nba,401910170,Pistons @ Thunder,safe_2leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11,0.8,1.25,settled,win,2/2,Shai Gilgeous-Alexander ast 4/3 Y; Isaiah Hartenstein reb 12/11 Y
+2026-12-22,nba,401910170,Pistons @ Thunder,main_3leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11; Ausar Thompson|reb|5,0.69,1.45,settled,win,3/3,Shai Gilgeous-Alexander ast 4/3 Y; Isaiah Hartenstein reb 12/11 Y; Ausar Thompson reb 5/5 Y
+2026-12-22,nba,401910170,Pistons @ Thunder,payout_3leg,Isaiah Hartenstein|reb|12; Ausar Thompson|ast|9; Isaiah Joe|3pm|4,0.46,2.17,settled,win,3/3,Isaiah Hartenstein reb 12/12 Y; Ausar Thompson ast 13/9 Y; Isaiah Joe 3pm 4/4 Y
+2026-12-22,nba,401910170,Pistons @ Thunder,safe_4leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11; Ausar Thompson|reb|5; Daniss Jenkins|ast|6,0.6,1.67,settled,win,4/4,Shai Gilgeous-Alexander ast 4/3 Y; Isaiah Hartenstein reb 12/11 Y; Ausar Thompson reb 5/5 Y; Daniss Jenkins ast 6/6 Y
+2026-12-22,nba,401910170,Pistons @ Thunder,payout_4leg,Isaiah Hartenstein|reb|12; Ausar Thompson|ast|9; Isaiah Joe|3pm|4; Daniss Jenkins|ast|6,0.4,2.5,settled,win,4/4,Isaiah Hartenstein reb 12/12 Y; Ausar Thompson ast 13/9 Y; Isaiah Joe 3pm 4/4 Y; Daniss Jenkins ast 6/6 Y
+2026-12-22,nba,401910171,Mavericks @ Warriors,safe_2leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9,0.77,1.3,settled,win,2/2,Morez Johnson Jr. reb 13/6 Y; Brandin Podziemski ast 11/9 Y
+2026-12-22,nba,401910171,Mavericks @ Warriors,main_3leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9; Charles Bassey|reb|10,0.67,1.49,settled,win,3/3,Morez Johnson Jr. reb 13/6 Y; Brandin Podziemski ast 11/9 Y; Charles Bassey reb 13/10 Y
+2026-12-22,nba,401910171,Mavericks @ Warriors,payout_3leg,Cooper Flagg|ast|4; Yaxel Lendeborg|reb|3; Zaccharie Risacher|pts|15,0.43,2.33,settled,win,3/3,Cooper Flagg ast 7/4 Y; Yaxel Lendeborg reb 4/3 Y; Zaccharie Risacher pts 20/15 Y
+2026-12-22,nba,401910171,Mavericks @ Warriors,safe_4leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9; Charles Bassey|reb|10; Zaccharie Risacher|reb|3,0.55,1.82,settled,loss,3/4,Morez Johnson Jr. reb 13/6 Y; Brandin Podziemski ast 11/9 Y; Charles Bassey reb 13/10 Y; Zaccharie Risacher reb 2/3 N
+2026-12-22,nba,401910171,Mavericks @ Warriors,payout_4leg,Charles Bassey|reb|10; Cooper Flagg|ast|4; Yaxel Lendeborg|reb|3; Zaccharie Risacher|pts|15,0.37,2.7,settled,win,4/4,Charles Bassey reb 13/10 Y; Cooper Flagg ast 7/4 Y; Yaxel Lendeborg reb 4/3 Y; Zaccharie Risacher pts 20/15 Y
