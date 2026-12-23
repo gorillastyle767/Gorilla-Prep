@@ -67,3 +67,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-22,nba,401910169,Raptors @ Wizards,payout_3leg,Anthony Davis|reb|12; Trae Young|ast|10; Collin Murray-Boyles|pts|19,0.45,2.22,open,,,
 2026-12-22,nba,401910169,Raptors @ Wizards,safe_4leg,Trae Young|ast|9; Anthony Davis|reb|11; Immanuel Quickley|ast|7; AJ Dybantsa|reb|5,0.6,1.67,open,,,
 2026-12-22,nba,401910169,Raptors @ Wizards,payout_4leg,Trae Young|ast|10; Anthony Davis|reb|12; Immanuel Quickley|ast|7; Collin Murray-Boyles|pts|19,0.38,2.63,open,,,
+2026-12-22,nba,401910170,Pistons @ Thunder,safe_2leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11,0.8,1.25,open,,,
+2026-12-22,nba,401910170,Pistons @ Thunder,main_3leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11; Ausar Thompson|reb|5,0.69,1.45,open,,,
+2026-12-22,nba,401910170,Pistons @ Thunder,payout_3leg,Isaiah Hartenstein|reb|12; Ausar Thompson|ast|9; Isaiah Joe|3pm|4,0.46,2.17,open,,,
+2026-12-22,nba,401910170,Pistons @ Thunder,safe_4leg,Shai Gilgeous-Alexander|ast|3; Isaiah Hartenstein|reb|11; Ausar Thompson|reb|5; Daniss Jenkins|ast|6,0.6,1.67,open,,,
+2026-12-22,nba,401910170,Pistons @ Thunder,payout_4leg,Isaiah Hartenstein|reb|12; Ausar Thompson|ast|9; Isaiah Joe|3pm|4; Daniss Jenkins|ast|6,0.4,2.5,open,,,
