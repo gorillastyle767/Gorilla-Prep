@@ -6,8 +6,11 @@ Method (rebuilt after the Dec 21 miss, see README "Weather"):
      model 2 m temperatures.
   2. Add this station's recent NWS miss (actual - NWS), shrunk toward 0 while the sample is small.
   3. Nowcast: shift by part of how far the latest observation runs above/below the NWS hourly curve.
-  4. Floor: the high cannot end below the highest reading already observed today.
-  5. Uncertainty: wide in the morning (2.5 F), narrowing through the afternoon; wider again when the
+  4. Floor: the settled high cannot end below the highest ROUTINE METAR already reported today.
+     Settlement (Polymarket rules, Dec 2026): highest hourly-temperature remark (T-group, tenths of
+     a degree C) of any routine METAR on the local date; SPECI, 5-minute data and the NWS daily
+     climate report do NOT count. That value often runs 1-2 F below the official daily high.
+  5. Uncertainty: wide in the morning (2.0 F), narrowing through the afternoon; wider again when the
      sky is clearer or cloudier than forecast.
   6. Blend with the market price (50/50 by default): a liquid market is information, and a 20+ point
      disagreement is treated as "I am probably missing something", not as a huge edge.
@@ -54,6 +57,40 @@ def get(url):
                                                "Accept": "application/geo+json"})
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r)
+
+
+def settlement_reports(station, day, tz):
+    """Routine METARs for the local date: [(local dt, F from T-group or body, raw)].
+    Source: Iowa State's METAR archive (report_type=3 = routine only), mirroring aviationweather.gov,
+    which is the markets' resolution source."""
+    import re
+    d2 = day + dt.timedelta(days=1)
+    url = ("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=" + station[1:] +
+           f"&data=metar&year1={day.year}&month1={day.month}&day1={day.day}"
+           f"&year2={d2.year}&month2={d2.month}&day2={d2.day}&tz={tz}&format=onlycomma&report_type=3")
+    req = urllib.request.Request(url, headers={"User-Agent": "gorilla-prep-weather/1.0"})
+    text = urllib.request.urlopen(req, timeout=25).read().decode()
+    out = []
+    for r in csv.DictReader(text.splitlines()):
+        m = r.get("metar") or ""
+        if not r.get("valid", "").startswith(str(day)) or m.startswith("SPECI"):
+            continue
+        t = re.search(r" T([01])(\d{3})[01]\d{3}", m)
+        if t:
+            c = (-1 if t.group(1) == "1" else 1) * int(t.group(2)) / 10
+        else:
+            b = re.search(r" (M?\d{2})/(M?\d{2})? ", m)
+            if not b:
+                continue
+            c = int(b.group(1).replace("M", "-"))
+        ts = dt.datetime.fromisoformat(r["valid"]).replace(tzinfo=ZoneInfo(tz))
+        out.append((ts, c_to_f(c), m))
+    return out
+
+
+def settle_round(f):
+    """Polymarket rounding: nearest whole F, exact halves up."""
+    return math.floor(f + 0.5)
 
 
 def c_to_f(c):
@@ -112,7 +149,8 @@ def ncdf(x):
 
 def parse_bucket(name):
     """'81-82' -> (81, 82); '78-' / '78 or below' -> (-inf, 78); '87+' -> (87, inf)."""
-    s = name.strip().lower().replace("or below", "-").replace("or above", "+").replace(" ", "")
+    s = name.strip().lower().replace("°f", "").replace(" to ", "-").replace("or higher", "+")
+    s = s.replace("or below", "-").replace("or above", "+").replace(" ", "")
     if s.endswith("+"):
         return float(s[:-1]), math.inf
     if s.endswith("-"):
@@ -142,7 +180,7 @@ def bucket_probs(mean, sd, floor, buckets):
 
 def base_sd(hour):
     if hour < 9:
-        return 2.5
+        return 2.0   # NWS same-day high RMSE is ~2F
     if hour < 11:
         return 2.0
     if hour < 13:
@@ -188,7 +226,15 @@ def forecast(station, prices=None, now=None, log=False):
         sys.exit("NWS grid has no max temperature for today (after ~7 PM it moves to tomorrow).")
 
     notes = []
-    floor = max((t for _, t, _ in obs), default=None)
+    try:
+        reps = settlement_reports(station, day, st["tz"])
+    except Exception as e:   # archive down or rate-limited: fall back to the NWS feed's :53 reports
+        notes.append(f"METAR archive unavailable ({e.__class__.__name__}); using NWS :53 reports")
+        reps = [(ts, t, "") for ts, t, _ in obs if 50 <= ts.minute <= 59]
+    floor = max((t for _, t, _ in reps), default=None)
+    if reps:
+        ts, t, raw = reps[-1]
+        notes.append(f"latest routine METAR {ts:%H:%M}: {t:.1f}F | {raw[:90]}")
     latest = obs[-1] if obs else None
     hour = now.hour + now.minute / 60
 
@@ -216,7 +262,7 @@ def forecast(station, prices=None, now=None, log=False):
             notes.append(f"SKY MISMATCH: observed '{sky_now}' (~{o_sky}%) vs forecast {f_sky}% "
                          f"-> {'upside' if o_sky < f_sky else 'downside'} risk, sd widened")
     if floor is not None:
-        notes.append(f"max so far today {floor:.1f}F (floor)")
+        notes.append(f"settlement max so far {floor:.1f}F -> {settle_round(floor)}F (floor)")
 
     buckets = list(prices) if prices else default_buckets(mean)
     model = bucket_probs(mean, sd, floor, buckets)
@@ -313,9 +359,9 @@ def grade():
             st = STATIONS[r["station"]]
             day = dt.date.fromisoformat(r["date"])
             if day < dt.datetime.now(ZoneInfo(st["tz"])).date():
-                obs = observations(r["station"], day, st["tz"])
-                if obs:
-                    upsert_actual(r["station"], day, actual=max(t for _, t, _ in obs))
+                reps = settlement_reports(r["station"], day, st["tz"])
+                if reps:
+                    upsert_actual(r["station"], day, actual=max(t for _, t, _ in reps))
     ours = {}
     if os.path.exists(LOG):
         for r in csv.DictReader(open(LOG)):
@@ -333,6 +379,22 @@ def grade():
     print(f"\nKMIA shrunk bias {b:+.2f}F over {n} days" + (f", RMSE {rmse:.1f}F" if rmse else ""))
 
 
+def market_prices(city, day):
+    """Live Polymarket bands for 'Highest temperature in <city> on <date>':
+    {band: (yes_ask, no_ask)} in cents, from the order book's best bid/ask."""
+    slug = f"highest-temperature-in-{city.lower()}-on-{day:%B}-{day.day}-{day.year}".lower()
+    ev = get(f"https://gamma-api.polymarket.com/events?slug={slug}")
+    if not ev:
+        sys.exit(f"no Polymarket event {slug}")
+    out = {}
+    for m in ev[0]["markets"]:
+        ask, bid = m.get("bestAsk"), m.get("bestBid")
+        yes = float(ask) * 100 if ask else None
+        no = (1 - float(bid)) * 100 if bid else 100.0
+        out[m["groupItemTitle"]] = (yes, no)
+    return slug, out
+
+
 def parse_prices(s):
     out = {}
     for part in s.split(","):
@@ -347,11 +409,19 @@ def main():
     f = sub.add_parser("forecast")
     f.add_argument("station", choices=sorted(STATIONS))
     f.add_argument("--prices", help='market Yes prices in cents, e.g. "81-82:45,83-84:48,87+:2"')
+    f.add_argument("--live", action="store_true", help="fetch bands and prices from Polymarket")
     f.add_argument("--log", action="store_true", help="append to data/weather_log.csv")
     sub.add_parser("grade")
     a = ap.parse_args()
     if a.cmd == "forecast":
-        forecast(a.station, parse_prices(a.prices) if a.prices else None, log=a.log)
+        prices = parse_prices(a.prices) if a.prices else None
+        if a.live:
+            st = STATIONS[a.station]
+            slug, book = market_prices(st["city"], dt.datetime.now(ZoneInfo(st["tz"])).date())
+            print(f"Polymarket {slug}\n" + "  ".join(f"{b}: YES {y if y is None else round(y, 1)}c / "
+                  f"NO {round(n, 1)}c" for b, (y, n) in book.items()) + "\n")
+            prices = {b: y for b, (y, n) in book.items() if y is not None}
+        forecast(a.station, prices, log=a.log)
     else:
         grade()
 

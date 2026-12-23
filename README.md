@@ -50,14 +50,18 @@ covers ~2 scans a day, the 20K plan covers hourly scans.
   after a few hundred picks. Not betting advice.
 
 ## Weather markets (`weather.py`)
-Daily-high markets ("Highest temperature in Miami on ..."), station KMIA, data from api.weather.gov.
+Daily-high markets ("Highest temperature in Miami on ..."), station KMIA. Settlement = highest routine
+METAR T-group (tenths C) on the local date, not the official daily high (often 1-2F lower).
+Data: api.weather.gov, mesonet.agron.iastate.edu (METAR archive, CLI, radar), gamma-api/clob.polymarket.com.
+Analyst protocol: `.claude/skills/weather-analyst/SKILL.md`.
 ```
-python3 weather.py forecast KMIA --prices "78-:2,79-80:2,81-82:45,83-84:48,85-86:4,87+:2" --log
+python3 weather.py forecast KMIA --live --log   # live Polymarket bands and asks
+python3 weather.py forecast KMIA --prices "81-82:45,83-84:48,87+:2"   # or prices by hand
 python3 weather.py grade        # fills actual highs, prints NWS vs ours vs actual
 python3 tests/test_weather.py   # offline math checks
 ```
 Method: NWS grid high + station's recent NWS miss (shrunk) + nowcast vs the NWS hourly curve,
-floored at today's max so far; morning sd 2.5F narrowing to 0.7F late afternoon; 50/50 blend with
+floored at the settlement max so far; morning sd 2.0F narrowing to 0.7F late afternoon; 50/50 blend with
 the market price; no "No" bet on the bucket holding our own mean; 2% per bucket, 3% per market.
 Track record: `data/weather_actuals.csv` (NWS forecast vs actual) and `data/weather_log.csv`.
 
