@@ -248,14 +248,14 @@ def forecast(station, prices=None, now=None, log=False):
 
     if latest:
         ts, t_now, sky_now = latest
-        f_now = temps.get(ts.replace(minute=0, second=0, microsecond=0))
+        f_now = temps.get((ts + dt.timedelta(minutes=30)).replace(minute=0, second=0, microsecond=0))
         if f_now is not None and 7 <= ts.hour <= 16:
             dev = t_now - f_now
             w = nowcast_weight(ts.hour)
             mean += w * dev
             notes.append(f"latest {t_now:.1f}F at {ts:%H:%M} vs NWS hourly {f_now}F: "
                          f"{dev:+.1f}F x {w} applied")
-        f_sky = sky.get(ts.replace(minute=0, second=0, microsecond=0))
+        f_sky = sky.get((ts + dt.timedelta(minutes=30)).replace(minute=0, second=0, microsecond=0))
         o_sky = sky_pct(sky_now)
         if f_sky is not None and o_sky is not None and abs(o_sky - f_sky) >= 30 and ts.hour < 14:
             sd += 0.5
