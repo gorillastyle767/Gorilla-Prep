@@ -15,3 +15,4 @@
 - 3-leg tracker sheet: https://claude.ai/artifact/BRkcFdswcKCScBMjprhpzC (sheet "3-leg parlays", node 01aea42d-4dd9). Add each new main/payout 3-leg row and mark Win/Loss after grading.
 - Player stats cache (data/ props cache) last updated Dec 6: say so when using season averages until refreshed.
 - When user sends a ticket built from my legs, log it in my_bets.csv without asking; mark LOST as soon as a leg is dead.
+- Polymarket player props ARE in the Gamma API (game event markets, e.g. "C.J. Stroud: Passing Yards O/U 199.5"; NBA too). At halftime, pull them with scanner.poly_events(league) and build parlays from the offered lines (edge >= 5) even without screenshots. Prices on thin props are noisy (out-of-order ladders): use bid/ask via CLOB when possible, flag any line with a weird price, and say the combo payout may differ in the app.
