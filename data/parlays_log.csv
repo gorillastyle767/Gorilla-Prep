@@ -92,3 +92,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-23,nba,401910174,Cavaliers @ Wizards,payout_3leg,Jarrett Allen|reb|10; James Harden|ast|9; AJ Dybantsa|reb|6,0.42,2.38,open,,,
 2026-12-23,nba,401910174,Cavaliers @ Wizards,safe_4leg,Jarrett Allen|reb|9; Donovan Mitchell|ast|5; Trae Young|ast|6; AJ Dybantsa|reb|5,0.58,1.72,open,,,
 2026-12-23,nba,401910174,Cavaliers @ Wizards,payout_4leg,Jarrett Allen|reb|10; James Harden|ast|9; Trae Young|ast|6; AJ Dybantsa|reb|6,0.37,2.7,open,,,
+2026-12-23,nba,401910178,Jazz @ Knicks,safe_2leg,Josh Hart|ast|7; Keyonte George|ast|12,0.78,1.28,open,,,
+2026-12-23,nba,401910178,Jazz @ Knicks,main_3leg,Josh Hart|ast|7; Keyonte George|ast|12; Ace Bailey|reb|3,0.69,1.45,open,,,
+2026-12-23,nba,401910178,Jazz @ Knicks,payout_3leg,Karl-Anthony Towns|reb|9; Lauri Markkanen|3pm|5; Mikal Bridges|pts|17,0.4,2.5,open,,,
+2026-12-23,nba,401910178,Jazz @ Knicks,safe_4leg,Josh Hart|ast|7; Keyonte George|ast|12; Ace Bailey|reb|3; Karl-Anthony Towns|reb|8,0.56,1.79,open,,,
+2026-12-23,nba,401910178,Jazz @ Knicks,payout_4leg,Josh Hart|ast|8; Lauri Markkanen|3pm|5; Karl-Anthony Towns|reb|8; Ace Bailey|reb|3,0.4,2.5,open,,,
