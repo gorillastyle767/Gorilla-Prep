@@ -107,3 +107,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-23,nba,401910177,Bulls @ Heat,payout_3leg,Josh Giddey|ast|8; Giannis Antetokounmpo|reb|12; Davion Mitchell|ast|7,0.42,2.38,open,,,
 2026-12-23,nba,401910177,Bulls @ Heat,safe_4leg,Josh Giddey|ast|7; Giannis Antetokounmpo|reb|11; Pelle Larsson|ast|4; Davion Mitchell|ast|7,0.44,2.27,open,,,
 2026-12-23,nba,401910177,Bulls @ Heat,payout_4leg,Josh Giddey|ast|8; Giannis Antetokounmpo|reb|12; Davion Mitchell|ast|7; Pelle Larsson|pts|11,0.32,3.12,open,,,
+2026-12-23,nba,401910176,Spurs @ Nets,safe_2leg,Dylan Harper|reb|6; Trey Murphy III|reb|5,0.79,1.27,open,,,
+2026-12-23,nba,401910176,Spurs @ Nets,main_3leg,Dylan Harper|reb|6; Trey Murphy III|reb|5; Victor Wembanyama|reb|12,0.66,1.52,open,,,
+2026-12-23,nba,401910176,Spurs @ Nets,payout_3leg,Victor Wembanyama|reb|13; Stephon Castle|ast|6; Julius Randle|reb|11,0.45,2.22,open,,,
+2026-12-23,nba,401910176,Spurs @ Nets,safe_4leg,Dylan Harper|reb|6; Trey Murphy III|reb|5; Victor Wembanyama|reb|12; Stephon Castle|ast|6,0.54,1.85,open,,,
+2026-12-23,nba,401910176,Spurs @ Nets,payout_4leg,Victor Wembanyama|reb|13; Stephon Castle|ast|6; Julius Randle|reb|11; Trey Murphy III|reb|5,0.4,2.5,open,,,
