@@ -9,3 +9,9 @@
 - Screenshot prop comparisons: always include each player's season average per game for that stat (user asked Dec 23).
 - Halftime parlays: starters, plus bench players who average 22+ min/game AND are playing in the 2H (shown as Bench-OK with avg minutes). Low-minute bench players: avoid. ESPN "COACH'S DECISION" reason shows on everyone, it does not mean benched.
 - Every halftime card and prop comparison: show for each leg the player's season avg per game for that stat AND role (Starter/Bench). Parlays use starters plus Bench-OK (22+ min/g) players (Dec 23).
+- Value over safety (Dec 23): legs needing only 1-2 more are priced 90%+ or not offered on Polymarket. Build parlays from lines Polymarket actually offers; each leg needs my chance >= price + 5 pts. When the user sends prop screenshots, the parlays come FROM those lines (no separate card), with the real combined payout.
+- Re-pull the ESPN box score right before posting a card; if any number changed, rebuild.
+- Flag blowout risk (15+ lead): leading team's starters may sit the 4th (Flemings Dec 23).
+- 3-leg tracker sheet: https://claude.ai/artifact/BRkcFdswcKCScBMjprhpzC (sheet "3-leg parlays", node 01aea42d-4dd9). Add each new main/payout 3-leg row and mark Win/Loss after grading.
+- Player stats cache (data/ props cache) last updated Dec 6: say so when using season averages until refreshed.
+- When user sends a ticket built from my legs, log it in my_bets.csv without asking; mark LOST as soon as a leg is dead.
