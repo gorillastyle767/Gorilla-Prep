@@ -112,3 +112,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-23,nba,401910176,Spurs @ Nets,payout_3leg,Victor Wembanyama|reb|13; Stephon Castle|ast|6; Julius Randle|reb|11,0.45,2.22,open,,,
 2026-12-23,nba,401910176,Spurs @ Nets,safe_4leg,Dylan Harper|reb|6; Trey Murphy III|reb|5; Victor Wembanyama|reb|12; Stephon Castle|ast|6,0.54,1.85,open,,,
 2026-12-23,nba,401910176,Spurs @ Nets,payout_4leg,Victor Wembanyama|reb|13; Stephon Castle|ast|6; Julius Randle|reb|11; Trey Murphy III|reb|5,0.4,2.5,open,,,
+2026-12-23,nba,401910179,Rockets @ 76ers,safe_2leg,Tyrese Maxey|ast|3; Amen Thompson|reb|1,0.75,1.33,open,,,
+2026-12-23,nba,401910179,Rockets @ 76ers,main_3leg,Tyrese Maxey|ast|3; Amen Thompson|reb|1; VJ Edgecombe|ast|3,0.63,1.59,open,,,
+2026-12-23,nba,401910179,Rockets @ 76ers,payout_3leg,Tyrese Maxey|pts|22; Alperen Sengun|reb|9; VJ Edgecombe|ast|3,0.4,2.5,open,,,
+2026-12-23,nba,401910179,Rockets @ 76ers,safe_4leg,Tyrese Maxey|ast|3; Amen Thompson|reb|1; VJ Edgecombe|ast|3; Fred VanVleet|ast|3,0.55,1.82,open,,,
+2026-12-23,nba,401910179,Rockets @ 76ers,payout_4leg,Tyrese Maxey|pts|22; VJ Edgecombe|ast|3; Amen Thompson|reb|1; Alperen Sengun|reb|9,0.36,2.78,open,,,
