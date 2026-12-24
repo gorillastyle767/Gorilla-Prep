@@ -6,3 +6,4 @@
 - User wants the 4-legs as real blocks, same as the 2/3-leg ones: a table (# | Player | Bet | Now | Needs | Chance)
   plus the bold "Chance X% → take only if payout ≥ Y.YYx" line. Two blocks: 🟢 SAFE 4-LEG (~50-60%) and
   💰 BIGGER 4-LEG (~35-40%). Log both with grade_parlays.py add (kinds safe_4leg / payout_4leg).
+- Screenshot prop comparisons: always include each player's season average per game for that stat (user asked Dec 23).
