@@ -77,3 +77,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-22,nba,401910171,Mavericks @ Warriors,payout_3leg,Cooper Flagg|ast|4; Yaxel Lendeborg|reb|3; Zaccharie Risacher|pts|15,0.43,2.33,settled,win,3/3,Cooper Flagg ast 7/4 Y; Yaxel Lendeborg reb 4/3 Y; Zaccharie Risacher pts 20/15 Y
 2026-12-22,nba,401910171,Mavericks @ Warriors,safe_4leg,Morez Johnson Jr.|reb|6; Brandin Podziemski|ast|9; Charles Bassey|reb|10; Zaccharie Risacher|reb|3,0.55,1.82,settled,loss,3/4,Morez Johnson Jr. reb 13/6 Y; Brandin Podziemski ast 11/9 Y; Charles Bassey reb 13/10 Y; Zaccharie Risacher reb 2/3 N
 2026-12-22,nba,401910171,Mavericks @ Warriors,payout_4leg,Charles Bassey|reb|10; Cooper Flagg|ast|4; Yaxel Lendeborg|reb|3; Zaccharie Risacher|pts|15,0.37,2.7,settled,win,4/4,Charles Bassey reb 13/10 Y; Cooper Flagg ast 7/4 Y; Yaxel Lendeborg reb 4/3 Y; Zaccharie Risacher pts 20/15 Y
+2026-12-23,nba,401910172,Pistons @ Hawks,safe_2leg,Ausar Thompson|ast|3; Dyson Daniels|reb|3,0.74,1.35,open,,,
+2026-12-23,nba,401910172,Pistons @ Hawks,main_3leg,Ausar Thompson|ast|3; Dyson Daniels|reb|3; Onyeka Okongwu|reb|7,0.62,1.61,open,,,
+2026-12-23,nba,401910172,Pistons @ Hawks,payout_3leg,Ausar Thompson|reb|6; Daniss Jenkins|pts|14; Onyeka Okongwu|reb|7,0.41,2.44,open,,,
+2026-12-23,nba,401910172,Pistons @ Hawks,safe_4leg,Ausar Thompson|ast|3; Dyson Daniels|reb|3; Onyeka Okongwu|reb|7; Kingston Flemings|ast|5,0.52,1.92,open,,,
+2026-12-23,nba,401910172,Pistons @ Hawks,payout_4leg,Daniss Jenkins|pts|14; Ausar Thompson|reb|5; Onyeka Okongwu|reb|7; Kingston Flemings|ast|5,0.4,2.5,open,,,
