@@ -102,3 +102,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-23,nba,401910175,Trail Blazers @ Celtics,payout_3leg,Jayson Tatum|reb|7; Deni Avdija|ast|5; Scoot Henderson|reb|4,0.44,2.27,open,,,
 2026-12-23,nba,401910175,Trail Blazers @ Celtics,safe_4leg,Jayson Tatum|ast|1; Paul George|reb|3; Toumani Camara|reb|3; Deni Avdija|reb|4,0.52,1.92,open,,,
 2026-12-23,nba,401910175,Trail Blazers @ Celtics,payout_4leg,Jayson Tatum|reb|7; Deni Avdija|ast|5; Scoot Henderson|reb|4; Paul George|reb|3,0.37,2.7,open,,,
+2026-12-23,nba,401910177,Bulls @ Heat,safe_2leg,Josh Giddey|ast|7; Giannis Antetokounmpo|reb|11,0.76,1.32,open,,,
+2026-12-23,nba,401910177,Bulls @ Heat,main_3leg,Josh Giddey|ast|7; Giannis Antetokounmpo|reb|11; Pelle Larsson|ast|4,0.59,1.69,open,,,
+2026-12-23,nba,401910177,Bulls @ Heat,payout_3leg,Josh Giddey|ast|8; Giannis Antetokounmpo|reb|12; Davion Mitchell|ast|7,0.42,2.38,open,,,
+2026-12-23,nba,401910177,Bulls @ Heat,safe_4leg,Josh Giddey|ast|7; Giannis Antetokounmpo|reb|11; Pelle Larsson|ast|4; Davion Mitchell|ast|7,0.44,2.27,open,,,
+2026-12-23,nba,401910177,Bulls @ Heat,payout_4leg,Josh Giddey|ast|8; Giannis Antetokounmpo|reb|12; Davion Mitchell|ast|7; Pelle Larsson|pts|11,0.32,3.12,open,,,
