@@ -7,5 +7,5 @@
   plus the bold "Chance X% → take only if payout ≥ Y.YYx" line. Two blocks: 🟢 SAFE 4-LEG (~50-60%) and
   💰 BIGGER 4-LEG (~35-40%). Log both with grade_parlays.py add (kinds safe_4leg / payout_4leg).
 - Screenshot prop comparisons: always include each player's season average per game for that stat (user asked Dec 23).
-- Halftime parlays: use STARTERS only (check ESPN 'starter' flag); no bench players like Anthony Black (Dec 23). ESPN 'COACH'S DECISION' reason shows on everyone, it does not mean benched.
-- Every halftime card and prop comparison: show for each leg the player's season avg per game for that stat AND role (Starter/Bench). Parlays use starters only (Dec 23).
+- Halftime parlays: starters, plus bench players who average 22+ min/game AND are playing in the 2H (shown as Bench-OK with avg minutes). Low-minute bench players: avoid. ESPN "COACH'S DECISION" reason shows on everyone, it does not mean benched.
+- Every halftime card and prop comparison: show for each leg the player's season avg per game for that stat AND role (Starter/Bench). Parlays use starters plus Bench-OK (22+ min/g) players (Dec 23).
