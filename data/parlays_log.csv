@@ -129,3 +129,4 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-25,nfl,401873141,Packers @ Bears,payout_3leg,Jonnu Smith|rec_yds|40; Colston Loveland|rec|4; D'Andre Swift|rush_yds|U40,0.22,4.55,open,,,
 2026-12-25,nfl,401873141,Packers @ Bears,safe_4leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60; Colston Loveland|rec|4,0.19,5.26,open,,,
 2026-12-25,nfl,401873141,Packers @ Bears,payout_4leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60; Matthew Golden|rec|6,0.15,6.67,open,,,
+2026-12-25,nba,401909098,Heat @ Celtics,safe_2leg,Paul George|ast|U2; Neemias Queta|reb|6,0.48,2.08,open,,,
