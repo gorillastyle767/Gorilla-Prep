@@ -76,7 +76,7 @@ def legs(gid, min_edge=0.05):
             out.append({**base, "bet": f"{N}+ {LBL[k]}", "side": "yes", "line": N, "needs": N - int(d[k]),
                         "price": round(ask, 3), "chance": round(q, 3), "edge": round(q - ask, 3)})
         if bid is not None and bid > 0.03:
-            out.append({**base, "bet": f"NO {N}+ {LBL[k]}", "side": "no", "line": N, "needs": f"stay under {N}",
+            out.append({**base, "bet": f"NO {N}+ {LBL[k]}", "side": "no", "line": N, "needs": f"can afford {N - 1 - int(d[k])} more (dies at {N})",
                         "price": round(1 - bid, 3), "chance": round(1 - q, 3), "edge": round((1 - q) - (1 - bid), 3)})
     value = [x for x in out if x["edge"] >= min_edge and 0.45 <= x["price"] <= 0.85 and (x["spread"] or 0) <= 0.25]
     value.sort(key=lambda x: -x["edge"])
