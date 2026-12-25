@@ -175,7 +175,7 @@ def examples(cache):
 def features(e, k):
     P, x = e[f"p_{k}"], e[f"x_{k}"]
     b = min(e["blow"], 30) / 10
-    foul = 1.0 if e["pf1"] >= 4 else 0.0
+    foul = 1.0 if e["pf1"] >= 3 else 0.0  # 3 fouls at the half already costs 2H minutes (checked Dec 25)
     return [P, P * b, x - P / 2, P * foul]
 
 
