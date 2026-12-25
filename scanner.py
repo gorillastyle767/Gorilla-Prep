@@ -347,7 +347,7 @@ def build_sides(game, ev, kref, books, mdl):
             mp = (pred, params)
 
     def book_vals(kind, key):
-        vals = {bk: (ref.get(kind) or {}).get(key) for bk, ref in books.items()}
+        vals = {bk: (ref.get(kind) or {}).get(key) for bk, ref in books.items() if bk != "draftkings"}
         return {bk: v for bk, v in vals.items() if v is not None}
 
     # Moneyline
@@ -442,7 +442,8 @@ def hardrock_bets(game, ev, kref, books):
     if not hr:
         return []
     raw, kref = hr.get("raw", {}), kref or {}
-    others = {bk: ref for bk, ref in books.items() if bk != "hardrockbet"}
+    # DraftKings comes from ESPN; an Odds API DK snapshot would override it with a different feed
+    others = {bk: ref for bk, ref in books.items() if bk not in ("hardrockbet", "draftkings")}
     markets = ev.get("markets", []) if ev else []
     dk = game.get("dk") or {}
     names = {"home": game["home"], "away": game["away"]}
@@ -505,6 +506,9 @@ def hardrock_bets(game, ev, kref, books):
         for bk, r in others.items():
             if (r.get("spread") or {}).get(key) is not None:
                 pf[bk] = r["spread"][key]
+        if float(point).is_integer():  # a push only returns the stake; ladder prices can't see it
+            pf.pop("kalshi", None)
+            pf.pop("polymarket", None)
         comps = {k: (v if side == fav else (1 - v)) if v is not None else None for k, v in pf.items()}
         add("Spread", names[side], point, price, comps)
 
@@ -526,6 +530,9 @@ def hardrock_bets(game, ev, kref, books):
         for bk, r in others.items():
             if (r.get("total") or {}).get(point) is not None:
                 po[bk] = r["total"][point]
+        if float(point).is_integer():  # same push issue as spreads
+            po.pop("kalshi", None)
+            po.pop("polymarket", None)
         comps = {k: (v if side == "over" else 1 - v) if v is not None else None for k, v in po.items()}
         add("Total", side.capitalize(), point, price, comps)
     return out
@@ -897,7 +904,7 @@ def export_dashboard(result):
         "sharp_wallets": result["sharp_wallets"],
         "arbs_now": len(result.get("arbs", [])),
         "hardrock_now": len(result.get("hardrock", [])), "hardrock_priced": result.get("hardrock_priced", 0),
-        "hardrock_feed": "on" if result.get("odds_api") else "off",
+        "hardrock_feed": ("on" if result.get("hardrock_priced") else "nodata") if result.get("odds_api") else "off",
         "clv_n": rec.get("clv_n"), "avg_clv": rec.get("avg_clv"), "beat_close": rec.get("beat_close"),
         "sources": ", ".join(result.get("sources_used", [])),
         "fee_rate": cfg["FEE_RATE"], "min_ev": cfg["MIN_EV"], "bankroll": cfg["BANKROLL"],

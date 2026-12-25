@@ -184,7 +184,7 @@ def odds_api_refs(league, games):
     hours = os.environ.get("PF_ODDS_HOURS", "11,12,13,17,18,19")
     if hours != "all" and dt.datetime.now(ET).hour not in {int(h) for h in hours.split(",") if h.strip()}:
         return {}, None
-    books = os.environ.get("PF_ODDS_BOOKS", "pinnacle,draftkings,fanduel,hardrockbet,hardrockbet_fl")
+    books = os.environ.get("PF_ODDS_BOOKS", "pinnacle,fanduel,betmgm,caesars,hardrockbet,hardrockbet_fl")
     try:
         r = get(f"{ODDS_API}/{ODDS_SPORT[league]}/odds",
                 {"apiKey": key, "bookmakers": books, "markets": "h2h,spreads,totals", "oddsFormat": "american"})
@@ -205,12 +205,22 @@ def odds_api_refs(league, games):
                 oc = mk.get("outcomes", [])
                 if len(oc) != 2:
                     continue
-                for o in oc:  # raw prices, for betting at this book
-                    side = ("over" if o["name"].lower() == "over" else "under") if mk["key"] == "totals" else \
-                        ("home" if norm(o["name"]) == norm(ev["home_team"]) else "away")
-                    kind = {"h2h": "ml", "spreads": "spread", "totals": "total"}.get(mk["key"])
-                    if kind:
-                        ref["raw"][kind][side] = o["price"] if kind == "ml" else (o.get("point"), o["price"])
+                kind = {"h2h": "ml", "spreads": "spread", "totals": "total"}.get(mk["key"])
+                if kind:  # raw prices, for betting at this book; keep only a clean pair of sides
+                    raw = {}
+                    for o in oc:
+                        if kind == "total":
+                            side = o["name"].lower()
+                        elif norm(o["name"]) == norm(ev["home_team"]):
+                            side = "home"
+                        elif norm(o["name"]) == norm(ev["away_team"]):
+                            side = "away"
+                        else:
+                            side = None
+                        if side:
+                            raw[side] = o["price"] if kind == "ml" else (o.get("point"), o["price"])
+                    if set(raw) in ({"home", "away"}, {"over", "under"}):
+                        ref["raw"][kind] = raw
                 if mk["key"] == "h2h":
                     d = {("home" if norm(o["name"]) == norm(ev["home_team"]) else "away"): american_to_prob(o["price"]) for o in oc}
                     if len(d) == 2:
@@ -229,7 +239,15 @@ def odds_api_refs(league, games):
                         ref["total"][d["over"][0]] = po
             per_book[bk["key"]] = ref
         # Prefer Hard Rock's Florida feed; it is only filled when it differs from the base feed
+        # (merge per market: a market missing from the FL feed keeps the base feed's line)
         if "hardrockbet_fl" in per_book:
-            per_book["hardrockbet"] = per_book.pop("hardrockbet_fl")
+            fl, base = per_book.pop("hardrockbet_fl"), per_book.get("hardrockbet") or \
+                {"ml": {}, "spread": {}, "total": {}, "raw": {"ml": {}, "spread": {}, "total": {}}}
+            for k in ("ml", "spread", "total"):
+                if fl[k]:
+                    base[k] = fl[k]
+                if fl["raw"][k]:
+                    base["raw"][k] = fl["raw"][k]
+            per_book["hardrockbet"] = base
         out[g["espn_id"]] = per_book
     return out, None

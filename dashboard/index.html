@@ -357,6 +357,8 @@
     const r = summary();
     el.textContent = r && r.hardrock_feed === 'off'
       ? 'Hard Rock odds come from The Odds API, which is not switched on yet. Once its key is set for the scanner, Hard Rock bets appear here.'
+      : r && r.hardrock_feed === 'nodata'
+      ? 'No Hard Rock lines came back on the last scan (The Odds API may be out of credits or skipped this hour), so nothing was priced.'
       : 'No +EV bets at Hard Rock right now: every line is priced at or below fair after its margin.';
   });
 
