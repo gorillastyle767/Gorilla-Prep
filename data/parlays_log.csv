@@ -124,3 +124,8 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-24,nfl,401873140,Texans @ Eagles,payout_4leg,C.J. Stroud|pass_yds|U150; Tank Bigsby|rush_yds|70; Tanner McKee|pass_yds|U100; GAME|total|U32.5,0.34,2.94,settled,loss,2/4,C.J. Stroud pass_yds 114/U150 Y; Tank Bigsby rush_yds 69/70 N; Tanner McKee pass_yds 119/U100 N; GAME total 30/U32.5 Y
 2026-12-25,nba,401909097,Spurs @ Knicks,safe_2leg,Julian Champagnie|3pm|U3; Victor Wembanyama|pts|30,0.54,1.85,open,,,
 2026-12-25,nba,401909097,Spurs @ Knicks,payout_3leg,Stephon Castle|ast|8; Julian Champagnie|3pm|U3; Victor Wembanyama|pts|30,0.41,2.44,open,,,
+2026-12-25,nfl,401873141,Packers @ Bears,safe_2leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50,0.49,2.04,open,,,
+2026-12-25,nfl,401873141,Packers @ Bears,main_3leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60,0.31,3.23,open,,,
+2026-12-25,nfl,401873141,Packers @ Bears,payout_3leg,Jonnu Smith|rec_yds|40; Colston Loveland|rec|4; D'Andre Swift|rush_yds|U40,0.22,4.55,open,,,
+2026-12-25,nfl,401873141,Packers @ Bears,safe_4leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60; Colston Loveland|rec|4,0.19,5.26,open,,,
+2026-12-25,nfl,401873141,Packers @ Bears,payout_4leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60; Matthew Golden|rec|6,0.15,6.67,open,,,
