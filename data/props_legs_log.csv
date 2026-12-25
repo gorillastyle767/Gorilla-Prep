@@ -6,3 +6,11 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-25T20:49:58+00:00,401909098,MIA @ BOS,Paul George,Starter,ast,no,2,0,0.5,0.586,0.086,settled,2,0
 2026-12-25T20:49:58+00:00,401909098,MIA @ BOS,Neemias Queta,Starter,pts,yes,10,5,0.45,0.52,0.07,settled,15,1
 2026-12-25T20:49:58+00:00,401909098,MIA @ BOS,Neemias Queta,Starter,reb,yes,6,4,0.75,0.812,0.062,settled,9,1
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Austin Reaves,Starter,pts,no,30,13,0.57,0.702,0.132,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Quentin Grimes,Starter,pts,no,25,16,0.53,0.637,0.107,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Austin Reaves,Starter,ast,no,8,4,0.6,0.696,0.096,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Tyrese Maxey,Starter,fg3,no,3,1,0.78,0.828,0.048,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Jake LaRavia,Starter,pts,no,10,5,0.6,0.627,0.027,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Austin Reaves,Starter,fg3,no,3,1,0.64,0.657,0.017,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Jaylen Brown,Starter,pts,no,20,8,0.61,0.622,0.012,open,,
+2026-12-25T23:24:28+00:00,401909099,PHI @ LAL,Austin Reaves,Starter,fg3,no,4,1,0.85,0.854,0.004,open,,

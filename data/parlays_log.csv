@@ -130,3 +130,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-25,nfl,401873141,Packers @ Bears,safe_4leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60; Colston Loveland|rec|4,0.19,5.26,settled,loss,1/4,Jonnu Smith rec_yds 35/40 N; Josh Jacobs rush_yds 29/U50 Y; Kyle Monangai rush_yds 54/60 N; Colston Loveland rec 3/4 N
 2026-12-25,nfl,401873141,Packers @ Bears,payout_4leg,Jonnu Smith|rec_yds|40; Josh Jacobs|rush_yds|U50; Kyle Monangai|rush_yds|60; Matthew Golden|rec|6,0.15,6.67,settled,loss,1/4,Jonnu Smith rec_yds 35/40 N; Josh Jacobs rush_yds 29/U50 Y; Kyle Monangai rush_yds 54/60 N; Matthew Golden rec 4/6 N
 2026-12-25,nba,401909098,Heat @ Celtics,safe_2leg,Paul George|ast|U2; Neemias Queta|reb|6,0.48,2.08,settled,loss,1/2,Paul George ast 2/U2 N; Neemias Queta reb 9/6 Y
+2026-12-25,nba,401909099,76ers @ Lakers,safe_2leg,Austin Reaves|ast|U8; Quentin Grimes|pts|U25,0.43,2.33,open,,,
+2026-12-25,nba,401909099,76ers @ Lakers,alt_2leg,Austin Reaves|pts|U30; Quentin Grimes|pts|U25,0.4,2.5,open,,,
