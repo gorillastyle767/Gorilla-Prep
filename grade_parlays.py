@@ -104,12 +104,16 @@ def grade():
         legs = [x.strip() for x in r["legs"].split(";") if x.strip()]
         for leg in legs:
             player, stat, line = [x.strip() for x in leg.split("|")]
-            v = stat_value(d, r["league"], player, stat)
+            if player == "GAME" and stat == "total":
+                v = float(sum(int(c.get("score") or 0) for c in d["header"]["competitions"][0]["competitors"]))
+            else:
+                v = stat_value(d, r["league"], player, stat)
             if v is None:
                 missing = True
                 detail.append(f"{player} {stat} ?")
                 continue
-            ok = v >= float(line)
+            # "U150" = under 150 (leg wins if the final value is below the number)
+            ok = v < float(line[1:]) if line.upper().startswith("U") else v >= float(line)
             hit += ok
             detail.append(f"{player} {stat} {v:g}/{line} {'Y' if ok else 'N'}")
         r["legs_hit"] = f"{hit}/{len(legs)}"
