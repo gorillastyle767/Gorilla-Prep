@@ -116,6 +116,9 @@ if __name__ == "__main__":
         sys.exit(2)
     st, blow, value = legs(gid, me)
     pl = parlays(value)
+    if "--log" in sys.argv:
+        import learn
+        learn.log(gid, f"{st['away']} @ {st['home']}", value)
     if "--json" in sys.argv:
         print(json.dumps({"game": f"{st['away']} @ {st['home']}", "score": [st["h1_away"], st["h1_home"]],
                           "lead": blow, "legs": value, "parlays": pl}, indent=1))

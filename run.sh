@@ -13,3 +13,4 @@ if [ ! -f data/props_params.json ] || [ -n "$(find data/props_params.json -mmin 
 fi
 python3 scanner.py
 python3 grade_parlays.py || echo "parlay grading failed (non-fatal)"
+python3 learn.py grade || echo "props leg grading failed (non-fatal)"
