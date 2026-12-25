@@ -39,3 +39,5 @@ Goal: WIN (profit). Real money, never "fun money". Honest numbers; if nothing is
 - Dec 25: players with 3 first-half fouls underperformed the model (fixed in the model).
 - Dec 25: at halftime, lines above season average are not coin flips; what's left to get vs a normal 2H matters.
 - Pregame team model showed no edge (record 22-39 pregame).
+- Dec 25 (Juan, "take a note"): game-line combos have value too, not only props: moneylines, spreads and totals, also mixed across games (e.g. Bears ML + Over 39.5 + Bills ML). Price these on every card where the game offers them, side by side with props.
+- Dec 25 GB@CHI: every one of my 5 parlays used Jonnu Smith 40+ (he had 35 at HT, finished 35) so one leg sank all 5 tickets. Spread risk across tickets instead of anchoring all of them on one leg.
