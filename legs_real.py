@@ -10,7 +10,7 @@ print(f"{st['away']} {st['h1_away']} - {st['home']} {st['h1_home']}  lead {blow}
 print("player | role | MIN PF | now pts/reb/ast | season avg (min/g) | proj   Bench-OK = bench player averaging 22+ min/game")
 rows=[]
 for aid,d in st['players'].items():
-  pr=P.prior(hist.get(aid,[]),'2026-12-12')
+  pr=P.prior(hist.get(aid,[]),st["date"][:10] or "2099-01-01")
   if not pr or pr['min']<15 or not d.get('active',True): continue
   e={"blow":blow,"pf1":d["pf"],**{f"p_{k}":pr[k] for k in P.STATS},**{f"x_{k}":d[k] for k in P.STATS}}
   proj={k:d[k]+P.mu_2h(params[k],e,k) for k in P.STATS}

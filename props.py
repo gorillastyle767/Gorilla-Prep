@@ -209,7 +209,53 @@ def p_at_least(n, mu, disp):
 def prob_over(p, e, k, line):
     """P(final stat > line) for an x.5 line (or >= line for an integer 'N+' ladder rung)."""
     need = math.floor(line) + 1 - e[f"x_{k}"] if line != int(line) else line - e[f"x_{k}"]
-    return p_at_least(need, mu_2h(p, e, k), p["disp"])
+    raw = p_at_least(need, mu_2h(p, e, k), p["disp"])
+    return calibrate(raw, p.get("cal")) if need > 0 else raw
+
+
+def _pav(xs, ys):
+    """Pool-adjacent-violators: monotone (isotonic) fit of ys on sorted xs. Returns knots [(x, y)]."""
+    blocks = []  # [sum_y, n, sum_x]
+    for x, y in sorted(zip(xs, ys)):
+        blocks.append([y, 1, x])
+        while len(blocks) > 1 and blocks[-2][0] / blocks[-2][1] > blocks[-1][0] / blocks[-1][1]:
+            a = blocks.pop()
+            blocks[-1] = [blocks[-1][0] + a[0], blocks[-1][1] + a[1], blocks[-1][2] + a[2]]
+    return [(b[2] / b[1], b[0] / b[1]) for b in blocks]
+
+
+def fit_calibration(preds, ys, min_block=150):
+    """Isotonic map from model chance to observed hit rate, merged into blocks of at least min_block tests."""
+    # equal-count blocks first, so the map is not driven by a handful of tests
+    pairs = sorted(zip(preds, ys))
+    out, chunk = [], []
+    for x, y in pairs:
+        chunk.append((x, y))
+        if len(chunk) >= min_block:
+            out.append((sum(a for a, _ in chunk) / len(chunk), sum(b for _, b in chunk) / len(chunk)))
+            chunk = []
+    if chunk and out:
+        n0 = min_block
+        lx, ly = out.pop()
+        allc = n0 + len(chunk)
+        out.append(((lx * n0 + sum(a for a, _ in chunk)) / allc, (ly * n0 + sum(b for _, b in chunk)) / allc))
+    elif chunk:
+        out.append((sum(a for a, _ in chunk) / len(chunk), sum(b for _, b in chunk) / len(chunk)))
+    # make it monotone
+    mono = _pav([x for x, _ in out], [y for _, y in out])
+    return [[round(x, 4), round(min(max(y, 0.001), 0.999), 4)] for x, y in mono]
+
+
+def calibrate(p_model, cal):
+    """Apply an isotonic calibration map (linear between knots, flat beyond the ends)."""
+    if not cal:
+        return p_model
+    if p_model <= cal[0][0]:
+        return cal[0][1] if p_model >= 0.4 else p_model
+    for (x0, y0), (x1, y1) in zip(cal, cal[1:]):
+        if p_model <= x1:
+            return y0 + (y1 - y0) * (p_model - x0) / (x1 - x0) if x1 > x0 else y1
+    return cal[-1][1]
 
 
 def naive(p_fit):
@@ -254,6 +300,9 @@ def fit():
         for c in cal:
             print(f"      {c['bin']:>8}: n={c['n']:<4} predicted {c['predicted']:.3f}  actual {c['actual']:.3f}")
         params[k] = fit_stat(ex, k)
+        sel = [(a, b) for a, b in zip(res["model"], res["y"]) if a >= 0.35]
+        params[k]["cal"] = fit_calibration([a for a, _ in sel], [b for _, b in sel])
+        print(f"      calibration map: {params[k]['cal']}")
         report.append({"stat": STAT_NAME[k], "tests": len(res["y"]), "logloss_model": round(ll["model"], 4),
                        "logloss_naive": round(ll["naive"], 4), "calibration": cal})
     params["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
