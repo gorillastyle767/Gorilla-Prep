@@ -1,4 +1,4 @@
 logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,final,won
-2026-12-25T18:13:31+00:00,401909097,SA @ NY,Stephon Castle,Starter,ast,yes,8,5,0.66,0.756,0.096,open,,
-2026-12-25T18:13:31+00:00,401909097,SA @ NY,Julian Champagnie,Starter,fg3,no,3,1,0.68,0.75,0.07,open,,
-2026-12-25T18:13:31+00:00,401909097,SA @ NY,Julian Champagnie,Starter,pts,no,10,4,0.61,0.671,0.061,open,,
+2026-12-25T18:13:31+00:00,401909097,SA @ NY,Stephon Castle,Starter,ast,yes,8,5,0.66,0.756,0.096,settled,7,0
+2026-12-25T18:13:31+00:00,401909097,SA @ NY,Julian Champagnie,Starter,fg3,no,3,1,0.68,0.75,0.07,settled,2,1
+2026-12-25T18:13:31+00:00,401909097,SA @ NY,Julian Champagnie,Starter,pts,no,10,4,0.61,0.671,0.061,settled,7,1
