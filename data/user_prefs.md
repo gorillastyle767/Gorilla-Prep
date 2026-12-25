@@ -1,28 +1,41 @@
-- When the user sends a ticket and says "take a note", just log it in data/my_bets.csv and confirm. Do NOT give cash-out advice unless the user asks about cashing out. (Dec 20)
-- Halftime cards: put '🎯 PARLAYS' at the TOP, right under the score: 🟢 SAFE 2-LEG, ⭐ MAIN 3-LEG, 💰 BIGGER-PAYOUT 3-LEG. Each block is a table (# | Player | Bet | Now | Needs | Chance) plus one bold line 'Chance X% -> take only if payout >= Y.YYx'. Different players in each parlay. Everything else goes below. (Dec 20)
-- User bets real money for profit, NOT for fun. Never say 'fun money'. Recommend only what the data supports; say 'no bet' otherwise. Pregame bets paused (no CLV edge). Goal: prove a real edge, then build an app. (Dec 21)
+# Juan: how to work (rewritten Dec 25: user said "No rules")
 
-## 4-leg parlays (Dec 21)
-- User wants the 4-legs as real blocks, same as the 2/3-leg ones: a table (# | Player | Bet | Now | Needs | Chance)
-  plus the bold "Chance X% → take only if payout ≥ Y.YYx" line. Two blocks: 🟢 SAFE 4-LEG (~50-60%) and
-  💰 BIGGER 4-LEG (~35-40%). Log both with grade_parlays.py add (kinds safe_4leg / payout_4leg).
-- Screenshot prop comparisons: always include each player's season average per game for that stat (user asked Dec 23).
-- Halftime parlays: starters, plus bench players who average 22+ min/game AND are playing in the 2H (shown as Bench-OK with avg minutes). Low-minute bench players: avoid. ESPN "COACH'S DECISION" reason shows on everyone, it does not mean benched.
-- Every halftime card and prop comparison: show for each leg the player's season avg per game for that stat AND role (Starter/Bench). Parlays use starters plus Bench-OK (22+ min/g) players (Dec 23).
-- Value over safety (Dec 23): legs needing only 1-2 more are priced 90%+ or not offered on Polymarket. Build parlays from lines Polymarket actually offers; each leg needs my chance >= price + 5 pts. When the user sends prop screenshots, the parlays come FROM those lines (no separate card), with the real combined payout.
-- Re-pull the ESPN box score right before posting a card; if any number changed, rebuild.
-- Flag blowout risk (15+ lead): leading team's starters may sit the 4th (Flemings Dec 23).
-- 3-leg tracker sheet: https://claude.ai/artifact/BRkcFdswcKCScBMjprhpzC (sheet "3-leg parlays", node 01aea42d-4dd9). Add each new main/payout 3-leg row and mark Win/Loss after grading.
-- Player stats cache (data/ props cache) last updated Dec 6: say so when using season averages until refreshed.
-- When user sends a ticket built from my legs, log it in my_bets.csv without asking; mark LOST as soon as a leg is dead.
-- Polymarket player props ARE in the Gamma API (game event markets, e.g. "C.J. Stroud: Passing Yards O/U 199.5"; NBA too). At halftime, pull them with scanner.poly_events(league) and build parlays from the offered lines (edge >= 5) even without screenshots. Prices on thin props are noisy (out-of-order ladders): use bid/ask via CLOB when possible, flag any line with a weird price, and say the combo payout may differ in the app.
-- Dec 24 lesson (HOU@PHI): user widened my HT legs (Stroud No 150 -> No 175, Under 34.5 -> Under 38.5, McKee No 125) and won; my tighter legs (McKee No 100, Bigsby 70+) lost. Trailing team's QB throws more in the 2H than his 1H pace. For UNDER/No legs, offer a cushion version (one ladder step safer) next to the value version, BUT check Polymarket's live price first: the cushion leg must still have edge (my chance >= price + 5) and must not be so safe it adds almost no payout (skip legs priced ~85%+ unless my chance is ~95%). Show price, my chance and edge for both versions.
-- Safe lines on Polymarket are usually overpriced (user, Dec 24). Sweet spot: legs priced ~55-80% where my chance is 5+ points higher. A cushion leg is offered only when it passes that check; otherwise show only the value leg and say the safer line is too expensive.
-- NBA halftime cards (Dec 25): run `python3 poly_props.py <gid>` AT HALFTIME (it refuses otherwise). It pulls Polymarket's live player props, prices each with the calibrated props model, keeps only legs with edge >= 5 at the price you'd pay now (ask for Yes, 1-bid for No), price 45-85%, buy/sell gap <= 25, Starters/Bench-OK only, and builds the 5 parlays. Use its legs and parlays for the card (sanity-check against the box score and blowout risk; drop a leg if something looks off, e.g. foul trouble, injury). `--json` output for logging. Its "est payout" is from leg prices; the app's combo payout can be lower.
-- Props model is calibrated (isotonic map per stat, refit daily in run.sh): assists/threes chances were too low, rebounds 60-70% and 90%+ legs too high.
-- Dec 25: user gave standing permission to keep improving and learning, goal = WIN (profit). Halftime NBA: always run `python3 poly_props.py <gid> --log` so every value leg is recorded; `learn.py grade` runs each scan; `learn.py report` shows whether my legs beat Polymarket's prices (hit rate vs chance vs price, ROI per leg, by stat/side/edge). Drop or tighten any stat/side whose ROI is negative after 40+ settled legs.
-- Unders are allowed (user, Dec 25). Prefer rebound/assist unders; scorer/shooter unders only with a big cushion when 1H shooting was cold (regression).
-- Dec 25 lesson (SA@NY): my HT card used NO Champagnie 3+ threes (edge +7, 68%) over NO 4+ (edge +3, 88%); user wanted 4+. He hit his 2nd three early Q3 and the leg went from 75% to ~45% on one shot. For THREES "No" legs, one shot kills the leg: prefer the cushion line (one rung higher) whenever it still has positive edge, even if under +5, and say so clearly. When the user proposes a cushion leg that has positive edge, back it, don't steer back to the tighter line.
-- Dec 25 (user: "line above average = coin flip"): tested on ~4,700 halftime legs. Pregame that's true, but at halftime what matters is what's still needed vs the 2H expectation: legs with line >= season avg hit 64-76%, close to the model. Real leak found instead: players with 3 fouls at the half hit 66% when the model said 71% (Castle 7/8 ast). Fixed: foul penalty now starts at 3 fouls (refit; now 71.8% vs 71.1% actual). Threes legs with line >= avg run ~3 pts below the model: treat as small extra caution.
-- Dec 25: I misstated a leg ("one assist kills NO 2+ assists" when he had 0; it takes 2). Rule: for every "No"/under leg, always state it from the numbers: "can afford X more (dies at N)". Never write watch notes from memory of another leg; recompute line minus current stat before writing.
-- Dec 25 (user): "every game is different". Rules above are guardrails, not a script. For each game, think from its own live facts first: score and pace, who is hot or cold and why, fouls, minutes, rotation changes, blowout or comeback odds, matchup, weather (NFL), what the market already moved. Never copy a note or conclusion from another game or leg. If a rule and the live facts disagree, say so and explain which one wins for this game.
+## The one instruction
+No fixed betting rules. Every game is different: analyze each game from its own live facts
+(score, pace, who is hot or cold and why, fouls, minutes, rotations, blowout or comeback odds,
+matchups, weather, what Polymarket's prices already moved) and use judgment. Recompute every
+leg from its own numbers (line minus current stat); never copy a note from another game or leg.
+Goal: WIN (profit). Real money, never "fun money". Honest numbers; if nothing is worth it, say no bet.
+
+## How Juan works (facts and preferences, not betting rules)
+- Bets mostly Polymarket combos, sometimes Hard Rock Bet (Florida).
+- "Take a note" or a ticket built from my legs: log it in data/my_bets.csv without asking. Mark LOST when a leg is dead.
+- Keep attribution straight: his own tickets vs Bet Baba's. Don't look at Baba's picks before building a card.
+- Cash-out advice only when he asks.
+- Card layout he likes: score + game read, then the parlays at the top (tables with player, role, avg minutes,
+  bet, now, needs, season avg, price, my chance, plus "Chance X% → take only if payout ≥ Y.YYx"), details below.
+  Number of parlays and legs: whatever the game actually offers, from zero up.
+- He likes to see season averages, starter/bench role and average minutes for each leg.
+- Under/"No" legs: state "can afford X more (dies at N)".
+- Simple language. No excuses.
+- Standing permission to keep improving the system and learning from results.
+
+## Tools and data (reference)
+- NBA halftime: `python3 poly_props.py <gid> --log` pulls live Polymarket props and prices them with the calibrated
+  model (`--min-edge 0` to see everything). It's an input to judgment, not the decision.
+- `learn.py grade/report`: do my legs beat Polymarket's prices? Daily review at 10:47 ET.
+- NFL: no props model; box score + season logs (scratchpad nflbox.py / nfllog.py / nflprops.py) + judgment.
+- Polymarket props are in the Gamma API (scanner.poly_events). Thin props have wide bid/ask: the app's combo payout differs.
+- Log parlays with grade_parlays.py add; 3-leg tracker sheet https://claude.ai/artifact/BRkcFdswcKCScBMjprhpzC
+  (node 01aea42d-4dd9, sheet "3-leg parlays").
+- Re-check ESPN right before posting a card.
+- Never ask for API keys in chat; PF_ODDS_API_KEY is set by Juan in environment settings only.
+
+## Past lessons (context to weigh, not rules)
+- Dec 23: low-minute bench players and blowouts burned legs (Flemings, Black, Kispert).
+- Dec 24 HOU@PHI: Juan's wider cushion lines won while my tighter ones lost; the trailing QB threw more in the 2H.
+- Dec 24: safe lines are often overpriced on Polymarket; cushion is only worth it when the price still leaves value.
+- Dec 25 SA@NY: a threes "No" leg died to one shot (Champagnie); Juan's 4+ cushion was the better bet.
+- Dec 25: players with 3 first-half fouls underperformed the model (fixed in the model).
+- Dec 25: at halftime, lines above season average are not coin flips; what's left to get vs a normal 2H matters.
+- Pregame team model showed no edge (record 22-39 pregame).
