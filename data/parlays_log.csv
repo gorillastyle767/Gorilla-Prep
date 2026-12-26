@@ -146,3 +146,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-26,nfl,401873145,Bengals @ Colts,pre_alt_2leg,Seth McGowan|rush_yds|30; Jonathan Taylor|rec_yds|20,0.45,2.22,void,,,"withdrawn before kickoff: my error, McGowan is an IND backup, not CIN starter (Perine is CIN lead back)"
 2026-12-26,nba,401910189,Pacers @ Jazz,pre_alt_2leg,Ace Bailey|pts|15; Pascal Siakam|ast|U4,0.39,2.56,open,,,
 2026-12-26,nfl,401873145,Bengals @ Colts,pre_safe_3leg,Laquon Treadwell|rec|U4; Anthony Gould|rec_yds|23; Anthony Richardson Sr.|pass_yds|U225,0.47,2.13,open,,,
+2026-12-26,nba,401910188,Hornets @ Hawks,safe_2leg,Onyeka Okongwu|pts|15; Nickeil Alexander-Walker|pts|U25,0.73,1.37,open,,,
+2026-12-26,nba,401910188,Hornets @ Hawks,alt_2leg,Brandon Miller|pts|U25; Kingston Flemings|pts|U15,0.5,2.0,open,,,
