@@ -136,3 +136,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,Tyler Higbee|rec|U3; Blake Corum|rush_yds|70,0.36,2.78,open,,,
 2026-12-25,nba,401909100,Thunder @ Timberwolves,safe_2leg,Isaiah Hartenstein|pts|U10; Trey Lyles|3pm|U2,0.7,1.43,open,,,
 2026-12-25,nba,401909100,Thunder @ Timberwolves,alt_2leg,Ayo Dosunmu|pts|U15; Shai Gilgeous-Alexander|pts|U40,0.45,2.22,open,,,
+2026-12-25,nfl,401873143,Rams @ Seahawks,safe_2leg,Konata Mumpfield|rec_yds|60; Sam Darnold|pass_yds|U225,0.87,1.15,open,,,
+2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,AJ Barner|rec_yds|20; Rams|ml|1,0.25,4.0,open,,,
