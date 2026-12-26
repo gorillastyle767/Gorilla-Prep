@@ -41,3 +41,4 @@ Goal: WIN (profit). Real money, never "fun money". Honest numbers; if nothing is
 - Pregame team model showed no edge (record 22-39 pregame).
 - Dec 25 (Juan, "take a note"): game-line combos have value too, not only props: moneylines, spreads and totals, also mixed across games (e.g. Bears ML + Over 39.5 + Bills ML). Price these on every card where the game offers them, side by side with props.
 - Dec 25 GB@CHI: every one of my 5 parlays used Jonnu Smith 40+ (he had 35 at HT, finished 35) so one leg sank all 5 tickets. Spread risk across tickets instead of anchoring all of them on one leg.
+- Dec 25 night: Juan's wins were 3-leg and 6-leg Thunder/Wolves tickets with cushion lines (+$30.93); long NFL tickets died on one leg (Corum 56/60). DEN@GS: I faded Jokic rebounds off a weak season trend and he got 8 in the 2H (14 total) in a close game; when the market prices a star well above his season average, ask why before calling it an edge.
