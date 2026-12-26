@@ -132,3 +132,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-25,nba,401909098,Heat @ Celtics,safe_2leg,Paul George|ast|U2; Neemias Queta|reb|6,0.48,2.08,settled,loss,1/2,Paul George ast 2/U2 N; Neemias Queta reb 9/6 Y
 2026-12-25,nba,401909099,76ers @ Lakers,safe_2leg,Austin Reaves|ast|U8; Quentin Grimes|pts|U25,0.43,2.33,settled,win,2/2,Austin Reaves ast 6/U8 Y; Quentin Grimes pts 18/U25 Y
 2026-12-25,nba,401909099,76ers @ Lakers,alt_2leg,Austin Reaves|pts|U30; Quentin Grimes|pts|U25,0.4,2.5,settled,win,2/2,Austin Reaves pts 25/U30 Y; Quentin Grimes pts 18/U25 Y
+2026-12-25,nfl,401873143,Rams @ Seahawks,safe_2leg,Konata Mumpfield|rec|4; Sam Darnold|pass_yds|U225,0.36,2.78,open,,,
+2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,Tyler Higbee|rec|U3; Blake Corum|rush_yds|70,0.36,2.78,open,,,
