@@ -132,9 +132,9 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-25,nba,401909098,Heat @ Celtics,safe_2leg,Paul George|ast|U2; Neemias Queta|reb|6,0.48,2.08,settled,loss,1/2,Paul George ast 2/U2 N; Neemias Queta reb 9/6 Y
 2026-12-25,nba,401909099,76ers @ Lakers,safe_2leg,Austin Reaves|ast|U8; Quentin Grimes|pts|U25,0.43,2.33,settled,win,2/2,Austin Reaves ast 6/U8 Y; Quentin Grimes pts 18/U25 Y
 2026-12-25,nba,401909099,76ers @ Lakers,alt_2leg,Austin Reaves|pts|U30; Quentin Grimes|pts|U25,0.4,2.5,settled,win,2/2,Austin Reaves pts 25/U30 Y; Quentin Grimes pts 18/U25 Y
-2026-12-25,nfl,401873143,Rams @ Seahawks,safe_2leg,Konata Mumpfield|rec|4; Sam Darnold|pass_yds|U225,0.36,2.78,open,,,
-2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,Tyler Higbee|rec|U3; Blake Corum|rush_yds|70,0.36,2.78,open,,,
-2026-12-25,nba,401909100,Thunder @ Timberwolves,safe_2leg,Isaiah Hartenstein|pts|U10; Trey Lyles|3pm|U2,0.7,1.43,open,,,
-2026-12-25,nba,401909100,Thunder @ Timberwolves,alt_2leg,Ayo Dosunmu|pts|U15; Shai Gilgeous-Alexander|pts|U40,0.45,2.22,open,,,
-2026-12-25,nfl,401873143,Rams @ Seahawks,safe_2leg,Konata Mumpfield|rec_yds|60; Sam Darnold|pass_yds|U225,0.87,1.15,open,,,
-2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,AJ Barner|rec_yds|20; Rams|ml|1,0.25,4.0,open,,,
+2026-12-25,nfl,401873143,Rams @ Seahawks,safe_2leg,Konata Mumpfield|rec|4; Sam Darnold|pass_yds|U225,0.36,2.78,settled,win,2/2,Konata Mumpfield rec 6/4 Y; Sam Darnold pass_yds 173/U225 Y
+2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,Tyler Higbee|rec|U3; Blake Corum|rush_yds|70,0.36,2.78,settled,loss,1/2,Tyler Higbee rec 2/U3 Y; Blake Corum rush_yds 56/70 N
+2026-12-25,nba,401909100,Thunder @ Timberwolves,safe_2leg,Isaiah Hartenstein|pts|U10; Trey Lyles|3pm|U2,0.7,1.43,settled,win,2/2,Isaiah Hartenstein pts 8/U10 Y; Trey Lyles 3pm 1/U2 Y
+2026-12-25,nba,401909100,Thunder @ Timberwolves,alt_2leg,Ayo Dosunmu|pts|U15; Shai Gilgeous-Alexander|pts|U40,0.45,2.22,settled,loss,1/2,Ayo Dosunmu pts 18/U15 N; Shai Gilgeous-Alexander pts 38/U40 Y
+2026-12-25,nfl,401873143,Rams @ Seahawks,safe_2leg,Konata Mumpfield|rec_yds|60; Sam Darnold|pass_yds|U225,0.87,1.15,settled,win,2/2,Konata Mumpfield rec_yds 73/60 Y; Sam Darnold pass_yds 173/U225 Y
+2026-12-25,nfl,401873143,Rams @ Seahawks,alt_2leg,AJ Barner|rec_yds|20; Rams|ml|1,0.25,4.0,settled,loss,0/2,AJ Barner rec_yds 12/20 N; Rams ml lost 13-20 N
