@@ -142,3 +142,6 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-25,nba,401909101,Nuggets @ Warriors,alt_2leg,Cameron Johnson|pts|U10; Gui Santos|reb|U4,0.42,2.38,settled,loss,0/2,Cameron Johnson pts 15/U10 N; Gui Santos reb 6/U4 N
 2026-12-26,nba,401910187,Blazers @ Wizards,safe_2leg,Trae Young|pts|U20; Deni Avdija|pts|U25,0.73,1.37,settled,win,2/2,Trae Young pts 13/U20 Y; Deni Avdija pts 9/U25 Y
 2026-12-26,nba,401910187,Blazers @ Wizards,alt_2leg,Ja Morant|ast|U8; Wizards|ml|1,0.38,2.63,settled,loss,1/2,Ja Morant ast 9/U8 N; Wizards ml won 123-113 Y
+2026-12-26,nfl,401873145,Bengals @ Colts,pre_safe_2leg,Seth McGowan|rush_yds|20; Anthony Richardson Sr.|pass_yds|U225,0.64,1.56,open,,,
+2026-12-26,nfl,401873145,Bengals @ Colts,pre_alt_2leg,Seth McGowan|rush_yds|30; Jonathan Taylor|rec_yds|20,0.45,2.22,open,,,
+2026-12-26,nba,401910189,Pacers @ Jazz,pre_alt_2leg,Ace Bailey|pts|15; Pascal Siakam|ast|U4,0.39,2.56,open,,,
