@@ -41,3 +41,10 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-26T04:45:52+00:00,401909101,DEN @ GS,Draymond Green,Starter,pts,no,5,0,0.82,0.849,0.029,settled,3,1
 2026-12-26T04:45:52+00:00,401909101,DEN @ GS,Nikola Jokic,Starter,fg3,no,2,0,0.83,0.855,0.025,settled,0,1
 2026-12-26T04:45:52+00:00,401909101,DEN @ GS,Stephen Curry,Starter,pts,no,25,11,0.45,0.475,0.025,settled,23,1
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Ja Morant,Starter,ast,no,8,4,0.53,0.714,0.184,open,,
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Trae Young,Starter,pts,no,20,6,0.75,0.847,0.097,open,,
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Deni Avdija,Starter,pts,no,20,7,0.57,0.658,0.088,open,,
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Ja Morant,Starter,pts,no,25,13,0.61,0.688,0.078,open,,
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Deni Avdija,Starter,pts,no,25,7,0.8,0.863,0.063,open,,
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Toumani Camara,Starter,pts,yes,15,11,0.79,0.804,0.014,open,,
+2026-12-26T19:15:27+00:00,401910187,POR @ WSH,Scoot Henderson,Bench-OK,pts,no,15,6,0.71,0.714,0.004,open,,
