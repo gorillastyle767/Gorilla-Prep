@@ -148,3 +148,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-26,nfl,401873145,Bengals @ Colts,pre_safe_3leg,Laquon Treadwell|rec|U4; Anthony Gould|rec_yds|23; Anthony Richardson Sr.|pass_yds|U225,0.47,2.13,open,,,
 2026-12-26,nba,401910188,Hornets @ Hawks,safe_2leg,Onyeka Okongwu|pts|15; Nickeil Alexander-Walker|pts|U25,0.73,1.37,open,,,
 2026-12-26,nba,401910188,Hornets @ Hawks,alt_2leg,Brandon Miller|pts|U25; Kingston Flemings|pts|U15,0.5,2.0,open,,,
+2026-12-26,nfl,401873145,Bengals @ Colts,safe_2leg,Anthony Richardson Sr.|pass_yds|U200; Anthony Gould|rec|U3,0.54,1.85,open,,,
+2026-12-26,nfl,401873145,Bengals @ Colts,alt_2leg,Joe Burrow|pass_td|U2,0.4,2.5,open,,,
