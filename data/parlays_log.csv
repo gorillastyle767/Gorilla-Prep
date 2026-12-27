@@ -156,3 +156,4 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-26,nba,401910191,Raptors @ Magic,safe_2leg,Jalen Suggs|pts|U15; Ja'Kobe Walter|pts|U10,0.43,2.33,open,,,
 2026-12-26,nba,401910192,Pistons @ Bulls,safe_2leg,Kevin Huerter|pts|U10; Caleb Wilson|pts|10,0.45,2.22,open,,,
 2026-12-26,nba,401910193,Suns @ Mavericks,safe_2leg,Morez Johnson Jr.|pts|U10; Caleb Martin|pts|10,0.43,2.33,open,,,
+2026-12-26,nba,401910194,Grizzlies @ Clippers,safe_2leg,Keaton Wagler|pts|U10; Aaron Gordon|pts|U15,0.73,1.37,open,,,
