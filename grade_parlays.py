@@ -23,7 +23,8 @@ COLS = ["date_et", "league", "game_id", "game", "kind", "legs", "chance", "min_p
 SPORT = {"nba": "basketball/nba", "nfl": "football/nfl"}
 NBA_KEY = {"pts": "PTS", "reb": "REB", "ast": "AST", "3pm": "3PT"}
 NFL_KEY = {"pass_yds": ("passing", "YDS"), "rush_yds": ("rushing", "YDS"),
-           "rec_yds": ("receiving", "YDS"), "rec": ("receiving", "REC")}
+           "rec_yds": ("receiving", "YDS"), "rec": ("receiving", "REC"),
+           "pass_td": ("passing", "TD"), "rush_td": ("rushing", "TD"), "rec_td": ("receiving", "TD")}
 
 
 def norm(s):
@@ -65,10 +66,14 @@ def stat_value(d, league, player, stat):
                 labels = cat.get("labels") or []
                 vals = dict(zip(labels, a.get("stats") or []))
                 if league == "nba":
+                    if stat not in NBA_KEY:
+                        return None
                     v = vals.get(NBA_KEY[stat])
                     if v is None:
                         continue
                     return float(v.split("-")[0]) if stat == "3pm" else float(v)
+                if stat not in NFL_KEY:
+                    return None
                 c, k = NFL_KEY[stat]
                 if cat.get("name") == c and k in vals:
                     return float(vals[k])
@@ -104,8 +109,16 @@ def grade():
         legs = [x.strip() for x in r["legs"].split(";") if x.strip()]
         for leg in legs:
             player, stat, line = [x.strip() for x in leg.split("|")]
+            comps = d["header"]["competitions"][0]["competitors"]
+            team = next((c for c in comps if norm(player) in (norm(c["team"].get("name", "")), norm(c["team"].get("displayName", "")), norm(c["team"].get("abbreviation", "")))), None)
             if player == "GAME" and stat == "total":
-                v = float(sum(int(c.get("score") or 0) for c in d["header"]["competitions"][0]["competitors"]))
+                v = float(sum(int(c.get("score") or 0) for c in comps))
+            elif team is not None and stat in ("ml", "spread"):
+                other = next(c for c in comps if c is not team)
+                margin = float(team.get("score") or 0) - float(other.get("score") or 0)
+                # ml: leg wins if margin > 0 (line "1" = win by 1+); spread "-5.5": wins if margin > 5.5
+                v = margin if stat == "ml" else margin + float(line)
+                line = "1" if stat == "ml" else "0.0001"
             else:
                 v = stat_value(d, r["league"], player, stat)
             if v is None:

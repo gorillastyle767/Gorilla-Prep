@@ -144,16 +144,16 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-26,nba,401910187,Blazers @ Wizards,alt_2leg,Ja Morant|ast|U8; Wizards|ml|1,0.38,2.63,settled,loss,1/2,Ja Morant ast 9/U8 N; Wizards ml won 123-113 Y
 2026-12-26,nfl,401873145,Bengals @ Colts,pre_safe_2leg,Seth McGowan|rush_yds|20; Anthony Richardson Sr.|pass_yds|U225,0.64,1.56,void,,,"withdrawn before kickoff: my error, McGowan is an IND backup, not CIN starter (Perine is CIN lead back)"
 2026-12-26,nfl,401873145,Bengals @ Colts,pre_alt_2leg,Seth McGowan|rush_yds|30; Jonathan Taylor|rec_yds|20,0.45,2.22,void,,,"withdrawn before kickoff: my error, McGowan is an IND backup, not CIN starter (Perine is CIN lead back)"
-2026-12-26,nba,401910189,Pacers @ Jazz,pre_alt_2leg,Ace Bailey|pts|15; Pascal Siakam|ast|U4,0.39,2.56,open,,,
-2026-12-26,nfl,401873145,Bengals @ Colts,pre_safe_3leg,Laquon Treadwell|rec|U4; Anthony Gould|rec_yds|23; Anthony Richardson Sr.|pass_yds|U225,0.47,2.13,open,,,
+2026-12-26,nba,401910189,Pacers @ Jazz,pre_alt_2leg,Ace Bailey|pts|15; Pascal Siakam|ast|U4,0.39,2.56,settled,loss,0/2,Ace Bailey pts 13/15 N; Pascal Siakam ast 8/U4 N
+2026-12-26,nfl,401873145,Bengals @ Colts,pre_safe_3leg,Laquon Treadwell|rec|U4; Anthony Gould|rec_yds|23; Anthony Richardson Sr.|pass_yds|U225,0.47,2.13,settled,win,3/3,Laquon Treadwell rec 2/U4 Y; Anthony Gould rec_yds 53/23 Y; Anthony Richardson Sr. pass_yds 203/U225 Y
 2026-12-26,nba,401910188,Hornets @ Hawks,safe_2leg,Onyeka Okongwu|pts|15; Nickeil Alexander-Walker|pts|U25,0.73,1.37,settled,win,2/2,Onyeka Okongwu pts 29/15 Y; Nickeil Alexander-Walker pts 12/U25 Y
 2026-12-26,nba,401910188,Hornets @ Hawks,alt_2leg,Brandon Miller|pts|U25; Kingston Flemings|pts|U15,0.5,2.0,settled,win,2/2,Brandon Miller pts 19/U25 Y; Kingston Flemings pts 12/U15 Y
-2026-12-26,nfl,401873145,Bengals @ Colts,safe_2leg,Anthony Richardson Sr.|pass_yds|U200; Anthony Gould|rec|U3,0.54,1.85,open,,,
-2026-12-26,nfl,401873145,Bengals @ Colts,alt_2leg,Joe Burrow|pass_td|U2,0.4,2.5,open,,,
-2026-12-26,nba,401910189,Pacers @ Jazz,safe_2leg,Andrew Nembhard|pts|U20; GAME|total|U228.5,0.53,1.89,open,,,
-2026-12-26,nba,401910189,Pacers @ Jazz,alt_2leg,Keyonte George|ast|U8; Pacers|spread|-5.5,0.48,2.08,open,,,
-2026-12-26,nba,401910190,Pelicans @ Nets,single,Derik Queen|reb|6,0.8,1.25,open,,,
-2026-12-26,nba,401910191,Raptors @ Magic,safe_2leg,Jalen Suggs|pts|U15; Ja'Kobe Walter|pts|U10,0.43,2.33,open,,,
-2026-12-26,nba,401910192,Pistons @ Bulls,safe_2leg,Kevin Huerter|pts|U10; Caleb Wilson|pts|10,0.45,2.22,open,,,
-2026-12-26,nba,401910193,Suns @ Mavericks,safe_2leg,Morez Johnson Jr.|pts|U10; Caleb Martin|pts|10,0.43,2.33,open,,,
-2026-12-26,nba,401910194,Grizzlies @ Clippers,safe_2leg,Keaton Wagler|pts|U10; Aaron Gordon|pts|U15,0.73,1.37,open,,,
+2026-12-26,nfl,401873145,Bengals @ Colts,safe_2leg,Anthony Richardson Sr.|pass_yds|U200; Anthony Gould|rec|U3,0.54,1.85,settled,loss,0/2,Anthony Richardson Sr. pass_yds 203/U200 N; Anthony Gould rec 5/U3 N
+2026-12-26,nfl,401873145,Bengals @ Colts,alt_2leg,Joe Burrow|pass_td|U2,0.4,2.5,settled,loss,0/1,Joe Burrow pass_td 4/U2 N
+2026-12-26,nba,401910189,Pacers @ Jazz,safe_2leg,Andrew Nembhard|pts|U20; GAME|total|U228.5,0.53,1.89,settled,loss,1/2,Andrew Nembhard pts 10/U20 Y; GAME total 232/U228.5 N
+2026-12-26,nba,401910189,Pacers @ Jazz,alt_2leg,Keyonte George|ast|U8; Pacers|spread|-5.5,0.48,2.08,settled,loss,0/2,Keyonte George ast 8/U8 N; Pacers spread -1.5/0.0001 N
+2026-12-26,nba,401910190,Pelicans @ Nets,single,Derik Queen|reb|6,0.8,1.25,settled,loss,0/1,Derik Queen reb 5/6 N
+2026-12-26,nba,401910191,Raptors @ Magic,safe_2leg,Jalen Suggs|pts|U15; Ja'Kobe Walter|pts|U10,0.43,2.33,settled,win,2/2,Jalen Suggs pts 8/U15 Y; Ja'Kobe Walter pts 5/U10 Y
+2026-12-26,nba,401910192,Pistons @ Bulls,safe_2leg,Kevin Huerter|pts|U10; Caleb Wilson|pts|10,0.45,2.22,settled,loss,1/2,Kevin Huerter pts 7/U10 Y; Caleb Wilson pts 8/10 N
+2026-12-26,nba,401910193,Suns @ Mavericks,safe_2leg,Morez Johnson Jr.|pts|U10; Caleb Martin|pts|10,0.43,2.33,settled,win,2/2,Morez Johnson Jr. pts 8/U10 Y; Caleb Martin pts 13/10 Y
+2026-12-26,nba,401910194,Grizzlies @ Clippers,safe_2leg,Keaton Wagler|pts|U10; Aaron Gordon|pts|U15,0.73,1.37,settled,win,2/2,Keaton Wagler pts 7/U10 Y; Aaron Gordon pts 10/U15 Y
