@@ -157,5 +157,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-26,nba,401910192,Pistons @ Bulls,safe_2leg,Kevin Huerter|pts|U10; Caleb Wilson|pts|10,0.45,2.22,settled,loss,1/2,Kevin Huerter pts 7/U10 Y; Caleb Wilson pts 8/10 N
 2026-12-26,nba,401910193,Suns @ Mavericks,safe_2leg,Morez Johnson Jr.|pts|U10; Caleb Martin|pts|10,0.43,2.33,settled,win,2/2,Morez Johnson Jr. pts 8/U10 Y; Caleb Martin pts 13/10 Y
 2026-12-26,nba,401910194,Grizzlies @ Clippers,safe_2leg,Keaton Wagler|pts|U10; Aaron Gordon|pts|U15,0.73,1.37,settled,win,2/2,Keaton Wagler pts 7/U10 Y; Aaron Gordon pts 10/U15 Y
-2026-12-27,nba,401910195,Thunder @ Rockets,safe_2leg,Bennett Stirtz|pts|U15; Jared McCain|pts|U20,0.59,1.69,open,,,
+2026-12-27,nba,401910195,Thunder @ Rockets,safe_2leg,Bennett Stirtz|pts|U15; Jared McCain|pts|U20,0.59,1.69,settled,loss,0/2,Bennett Stirtz pts 19/U15 N; Jared McCain pts 29/U20 N
 2026-12-27,nfl,401873153,49ers @ Chiefs,safe_2leg,George Kittle|rec_yds|U40; Brock Purdy|pass_yds|U225,0.45,2.22,open,,,
