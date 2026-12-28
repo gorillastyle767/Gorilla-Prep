@@ -115,3 +115,8 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-27T21:41:16+00:00,401910195,OKC @ HOU,Kevin Durant,Starter,ast,yes,4,2,0.56,0.58,0.02,settled,3,0
 2026-12-27T21:41:16+00:00,401910195,OKC @ HOU,Fred VanVleet,Starter,fg3,no,3,1,0.68,0.695,0.015,settled,2,1
 2026-12-27T21:41:16+00:00,401910195,OKC @ HOU,Alperen Sengun,Starter,ast,yes,6,2,0.47,0.48,0.01,settled,4,0
+2026-12-28T00:08:21+00:00,401910200,UTAH @ SAC,Ace Bailey,Starter,pts,yes,15,9,0.48,0.643,0.163,open,,
+2026-12-28T00:08:21+00:00,401910200,UTAH @ SAC,Darius Acuff Jr.,Starter,ast,no,8,3,0.67,0.744,0.074,open,,
+2026-12-28T00:08:21+00:00,401910200,UTAH @ SAC,Domantas Sabonis,Starter,reb,no,12,5,0.62,0.677,0.057,open,,
+2026-12-28T00:08:21+00:00,401910200,UTAH @ SAC,Darius Acuff Jr.,Starter,pts,no,30,16,0.64,0.68,0.04,open,,
+2026-12-28T00:08:21+00:00,401910200,UTAH @ SAC,Keyonte George,Starter,pts,no,20,11,0.46,0.482,0.022,open,,
