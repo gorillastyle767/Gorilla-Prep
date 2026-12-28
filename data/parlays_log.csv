@@ -158,10 +158,10 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-26,nba,401910193,Suns @ Mavericks,safe_2leg,Morez Johnson Jr.|pts|U10; Caleb Martin|pts|10,0.43,2.33,settled,win,2/2,Morez Johnson Jr. pts 8/U10 Y; Caleb Martin pts 13/10 Y
 2026-12-26,nba,401910194,Grizzlies @ Clippers,safe_2leg,Keaton Wagler|pts|U10; Aaron Gordon|pts|U15,0.73,1.37,settled,win,2/2,Keaton Wagler pts 7/U10 Y; Aaron Gordon pts 10/U15 Y
 2026-12-27,nba,401910195,Thunder @ Rockets,safe_2leg,Bennett Stirtz|pts|U15; Jared McCain|pts|U20,0.59,1.69,settled,loss,0/2,Bennett Stirtz pts 19/U15 N; Jared McCain pts 29/U20 N
-2026-12-27,nfl,401873153,49ers @ Chiefs,safe_2leg,George Kittle|rec_yds|U40; Brock Purdy|pass_yds|U225,0.45,2.22,open,,,
-2026-12-27,nba,401910200,Jazz @ Kings,safe_2leg,Ace Bailey|pts|15; Darius Acuff Jr.|ast|U8,0.47,2.13,open,,,
-2026-12-27,nba,401910196,Wizards @ Cavaliers,safe_2leg,Anthony Davis|pts|25; Sam Merrill|pts|U10,0.63,1.59,open,,,
-2026-12-27,nba,401910197,Hornets @ Heat,alt_2leg,Dennis Schroder|pts|U15; Grant Williams|pts|U10,0.46,2.17,open,,,
-2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_2pick,James Harden|pts|25; Donovan Mitchell|pts|U30,0.44,2.27,open,,,
-2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_3pick,James Harden|pts|25; Donovan Mitchell|pts|U30; Trae Young|pts|U15,0.28,3.57,open,,,
+2026-12-27,nfl,401873153,49ers @ Chiefs,safe_2leg,George Kittle|rec_yds|U40; Brock Purdy|pass_yds|U225,0.45,2.22,settled,win,2/2,George Kittle rec_yds 27/U40 Y; Brock Purdy pass_yds 206/U225 Y
+2026-12-27,nba,401910200,Jazz @ Kings,safe_2leg,Ace Bailey|pts|15; Darius Acuff Jr.|ast|U8,0.47,2.13,settled,win,2/2,Ace Bailey pts 19/15 Y; Darius Acuff Jr. ast 5/U8 Y
+2026-12-27,nba,401910196,Wizards @ Cavaliers,safe_2leg,Anthony Davis|pts|25; Sam Merrill|pts|U10,0.63,1.59,settled,loss,0/2,Anthony Davis pts 22/25 N; Sam Merrill pts 10/U10 N
+2026-12-27,nba,401910197,Hornets @ Heat,alt_2leg,Dennis Schroder|pts|U15; Grant Williams|pts|U10,0.46,2.17,settled,loss,0/2,Dennis Schroder pts 17/U15 N; Grant Williams pts 19/U10 N
+2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_2pick,James Harden|pts|25; Donovan Mitchell|pts|U30,0.44,2.27,settled,loss,1/2,James Harden pts 29/25 Y; Donovan Mitchell pts 34/U30 N
+2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_3pick,James Harden|pts|25; Donovan Mitchell|pts|U30; Trae Young|pts|U15,0.28,3.57,settled,loss,1/3,James Harden pts 29/25 Y; Donovan Mitchell pts 34/U30 N; Trae Young pts 24/U15 N
 2026-12-27,nba,401910203,Pacers @ Nuggets,single,Ivica Zubac|reb|10,0.85,1.18,open,,,
