@@ -160,3 +160,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-27,nba,401910195,Thunder @ Rockets,safe_2leg,Bennett Stirtz|pts|U15; Jared McCain|pts|U20,0.59,1.69,settled,loss,0/2,Bennett Stirtz pts 19/U15 N; Jared McCain pts 29/U20 N
 2026-12-27,nfl,401873153,49ers @ Chiefs,safe_2leg,George Kittle|rec_yds|U40; Brock Purdy|pass_yds|U225,0.45,2.22,open,,,
 2026-12-27,nba,401910200,Jazz @ Kings,safe_2leg,Ace Bailey|pts|15; Darius Acuff Jr.|ast|U8,0.47,2.13,open,,,
+2026-12-27,nba,401910196,Wizards @ Cavaliers,safe_2leg,Anthony Davis|pts|25; Sam Merrill|pts|U10,0.63,1.59,open,,,
+2026-12-27,nba,401910197,Hornets @ Heat,alt_2leg,Dennis Schroder|pts|U15; Grant Williams|pts|U10,0.46,2.17,open,,,
