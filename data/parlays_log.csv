@@ -169,3 +169,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_3pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20; Jaden McDaniels|pts|U20,0.37,2.7,open,,,
 2026-12-27,nfl,401873154,Jaguars @ Cowboys,ud_2pick,Dak Prescott|pass_yds|U300; George Pickens|rec_yds|U80,0.55,1.82,open,,,
 2026-12-27,nba,401910205,76ers @ Clippers,single,Keaton Wagler|pts|U15,0.74,1.35,open,,,
+2026-12-27,nba,401910206,Grizzlies @ Lakers,safe_2leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5,0.5,2.0,open,,,
+2026-12-27,nba,401910206,Grizzlies @ Lakers,payout_3leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5; Walker Kessler|pts|U10,0.37,2.7,open,,,
