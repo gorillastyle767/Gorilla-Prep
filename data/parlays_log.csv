@@ -164,10 +164,10 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-27,nba,401910197,Hornets @ Heat,alt_2leg,Dennis Schroder|pts|U15; Grant Williams|pts|U10,0.46,2.17,settled,loss,0/2,Dennis Schroder pts 17/U15 N; Grant Williams pts 19/U10 N
 2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_2pick,James Harden|pts|25; Donovan Mitchell|pts|U30,0.44,2.27,settled,loss,1/2,James Harden pts 29/25 Y; Donovan Mitchell pts 34/U30 N
 2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_3pick,James Harden|pts|25; Donovan Mitchell|pts|U30; Trae Young|pts|U15,0.28,3.57,settled,loss,1/3,James Harden pts 29/25 Y; Donovan Mitchell pts 34/U30 N; Trae Young pts 24/U15 N
-2026-12-27,nba,401910203,Pacers @ Nuggets,single,Ivica Zubac|reb|10,0.85,1.18,open,,,
-2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_2pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20,0.53,1.89,open,,,
-2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_3pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20; Jaden McDaniels|pts|U20,0.37,2.7,open,,,
-2026-12-27,nfl,401873154,Jaguars @ Cowboys,ud_2pick,Dak Prescott|pass_yds|U300; George Pickens|rec_yds|U80,0.55,1.82,open,,,
-2026-12-27,nba,401910205,76ers @ Clippers,single,Keaton Wagler|pts|U15,0.74,1.35,open,,,
-2026-12-27,nba,401910206,Grizzlies @ Lakers,safe_2leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5,0.5,2.0,open,,,
-2026-12-27,nba,401910206,Grizzlies @ Lakers,payout_3leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5; Walker Kessler|pts|U10,0.37,2.7,open,,,
+2026-12-27,nba,401910203,Pacers @ Nuggets,single,Ivica Zubac|reb|10,0.85,1.18,settled,win,1/1,Ivica Zubac reb 11/10 Y
+2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_2pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20,0.53,1.89,settled,loss,1/2,LaMelo Ball pts 15/U20 Y; Yaxel Lendeborg pts 28/U20 N
+2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_3pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20; Jaden McDaniels|pts|U20,0.37,2.7,settled,loss,1/3,LaMelo Ball pts 15/U20 Y; Yaxel Lendeborg pts 28/U20 N; Jaden McDaniels pts 22/U20 N
+2026-12-27,nfl,401873154,Jaguars @ Cowboys,ud_2pick,Dak Prescott|pass_yds|U300; George Pickens|rec_yds|U80,0.55,1.82,settled,loss,1/2,Dak Prescott pass_yds 287/U300 Y; George Pickens rec_yds 93/U80 N
+2026-12-27,nba,401910205,76ers @ Clippers,single,Keaton Wagler|pts|U15,0.74,1.35,settled,loss,0/1,Keaton Wagler pts 19/U15 N
+2026-12-27,nba,401910206,Grizzlies @ Lakers,safe_2leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5,0.5,2.0,settled,loss,1/2,Austin Reaves pts 40/U30 N; Matisse Thybulle pts 4/U5 Y
+2026-12-27,nba,401910206,Grizzlies @ Lakers,payout_3leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5; Walker Kessler|pts|U10,0.37,2.7,settled,loss,2/3,Austin Reaves pts 40/U30 N; Matisse Thybulle pts 4/U5 Y; Walker Kessler pts 5/U10 Y

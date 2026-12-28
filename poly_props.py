@@ -41,6 +41,9 @@ def find_event(gid):
     return None
 
 
+MODEL_W = 0.5  # weight on my model vs the Polymarket mid (see Dec 28 review)
+
+
 def legs(gid, min_edge=0.05):
     params = json.load(open(P.PARAMS))
     hist = P.player_history(json.load(open(P.CACHE)))
@@ -67,8 +70,12 @@ def legs(gid, min_edge=0.05):
         if role == "Bench" or d[k] > line:  # skip low-minute bench players and lines already decided
             continue
         e = {"blow": blow, "pf1": d["pf"], **{f"p_{s}": pr[s] for s in P.STATS}, **{f"x_{s}": d[s] for s in P.STATS}}
-        q = P.prob_over(params[k], e, k, line)
+        q_raw = P.prob_over(params[k], e, k, line)
         bid, ask = f(m.get("bestBid")), f(m.get("bestAsk"))
+        # Dec 28 review: on 153 settled value legs the model said 70%, legs hit 61%, price 63%.
+        # The market was better calibrated, so shrink the model halfway toward the market mid.
+        mid = (bid + ask) / 2 if bid is not None and ask is not None else None
+        q = q_raw if mid is None else MODEL_W * q_raw + (1 - MODEL_W) * mid
         N = int(line + 0.5)
         base = {"player": d["name"], "team": d["team"], "role": role, "min_avg": round(pr["min"]), "stat": k,
                 "now": int(d[k]), "season_avg": round(pr[k], 1), "spread": None if bid is None or ask is None else round(ask - bid, 2)}
