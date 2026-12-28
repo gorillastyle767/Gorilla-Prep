@@ -165,3 +165,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_2pick,James Harden|pts|25; Donovan Mitchell|pts|U30,0.44,2.27,settled,loss,1/2,James Harden pts 29/25 Y; Donovan Mitchell pts 34/U30 N
 2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_3pick,James Harden|pts|25; Donovan Mitchell|pts|U30; Trae Young|pts|U15,0.28,3.57,settled,loss,1/3,James Harden pts 29/25 Y; Donovan Mitchell pts 34/U30 N; Trae Young pts 24/U15 N
 2026-12-27,nba,401910203,Pacers @ Nuggets,single,Ivica Zubac|reb|10,0.85,1.18,open,,,
+2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_2pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20,0.53,1.89,open,,,
+2026-12-27,nba,401910204,Timberwolves @ Warriors,ud_3pick,LaMelo Ball|pts|U20; Yaxel Lendeborg|pts|U20; Jaden McDaniels|pts|U20,0.37,2.7,open,,,
