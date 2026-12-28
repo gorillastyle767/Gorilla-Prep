@@ -137,3 +137,6 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-28T00:11:19+00:00,401910197,CHA @ MIA,Brandon Miller,Starter,fg3,no,5,3,0.58,0.644,0.064,open,,
 2026-12-28T00:11:19+00:00,401910197,CHA @ MIA,Klay Thompson,Starter,fg3,no,4,2,0.55,0.602,0.052,open,,
 2026-12-28T00:11:19+00:00,401910197,CHA @ MIA,Pelle Larsson,Starter,pts,yes,10,6,0.6,0.625,0.025,open,,
+2026-12-28T02:15:27+00:00,401910203,IND @ DEN,Ivica Zubac,Starter,reb,yes,10,7,0.79,0.848,0.058,open,,
+2026-12-28T02:15:27+00:00,401910203,IND @ DEN,Jamal Murray,Starter,reb,no,4,1,0.74,0.767,0.027,open,,
+2026-12-28T02:15:27+00:00,401910203,IND @ DEN,Cameron Johnson,Starter,fg3,no,3,1,0.75,0.757,0.007,open,,

@@ -164,3 +164,4 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-27,nba,401910197,Hornets @ Heat,alt_2leg,Dennis Schroder|pts|U15; Grant Williams|pts|U10,0.46,2.17,open,,,
 2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_2pick,James Harden|pts|25; Donovan Mitchell|pts|U30,0.44,2.27,open,,,
 2026-12-27,nba,401910196,Wizards @ Cavaliers,ud_3pick,James Harden|pts|25; Donovan Mitchell|pts|U30; Trae Young|pts|U15,0.28,3.57,open,,,
+2026-12-27,nba,401910203,Pacers @ Nuggets,single,Ivica Zubac|reb|10,0.85,1.18,open,,,
