@@ -152,3 +152,5 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-28T03:20:49+00:00,401910206,MEM @ LAL,Cedric Coward,Starter,pts,yes,20,13,0.75,0.764,0.014,settled,16,0
 2026-12-28T03:20:49+00:00,401910206,MEM @ LAL,Cedric Coward,Starter,ast,no,4,1,0.75,0.763,0.013,settled,1,1
 2026-12-28T03:20:49+00:00,401910206,MEM @ LAL,Quentin Grimes,Starter,ast,no,4,2,0.49,0.49,-0.0,settled,5,0
+2026-12-29T02:17:02+00:00,401910208,CLE @ BOS,Evan Mobley,Starter,pts,yes,15,10,0.59,0.646,0.056,open,,
+2026-12-29T02:17:02+00:00,401910208,CLE @ BOS,Donovan Mitchell,Starter,reb,no,4,1,0.68,0.684,0.004,open,,
