@@ -171,4 +171,4 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-27,nba,401910205,76ers @ Clippers,single,Keaton Wagler|pts|U15,0.74,1.35,settled,loss,0/1,Keaton Wagler pts 19/U15 N
 2026-12-27,nba,401910206,Grizzlies @ Lakers,safe_2leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5,0.5,2.0,settled,loss,1/2,Austin Reaves pts 40/U30 N; Matisse Thybulle pts 4/U5 Y
 2026-12-27,nba,401910206,Grizzlies @ Lakers,payout_3leg,Austin Reaves|pts|U30; Matisse Thybulle|pts|U5; Walker Kessler|pts|U10,0.37,2.7,settled,loss,2/3,Austin Reaves pts 40/U30 N; Matisse Thybulle pts 4/U5 Y; Walker Kessler pts 5/U10 Y
-2026-12-28,nba,401910208,Cavaliers @ Celtics,single,Evan Mobley|pts|15,0.65,1.54,open,,,
+2026-12-28,nba,401910208,Cavaliers @ Celtics,single,Evan Mobley|pts|15,0.65,1.54,settled,win,1/1,Evan Mobley pts 21/15 Y
