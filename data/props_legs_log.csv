@@ -157,3 +157,7 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-30T01:06:39+00:00,401910213,LAC @ IND,Kelly Oubre Jr.,Starter,reb,no,4,1,0.67,0.689,0.019,open,,
 2026-12-30T01:06:39+00:00,401910213,LAC @ IND,Aaron Nesmith,Starter,reb,no,4,1,0.68,0.694,0.014,open,,
 2026-12-30T01:07:25+00:00,401910211,CHI @ ATL,Nickeil Alexander-Walker,Starter,fg3,no,3,1,0.58,0.604,0.024,open,,
+2026-12-30T02:06:18+00:00,401910216,MIL @ OKC,Tyler Herro,Starter,pts,no,20,8,0.65,0.655,0.005,open,,
+2026-12-30T02:06:18+00:00,401910216,MIL @ OKC,Kel'el Ware,Starter,pts,no,15,4,0.75,0.751,0.001,open,,
+2026-12-30T02:08:26+00:00,401910215,SA @ MEM,Dylan Harper,Starter,ast,yes,6,4,0.51,0.552,0.042,open,,
+2026-12-30T02:08:26+00:00,401910215,SA @ MEM,Julian Champagnie,Starter,pts,no,10,3,0.75,0.754,0.004,open,,
