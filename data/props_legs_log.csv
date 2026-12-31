@@ -161,3 +161,10 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-30T02:06:18+00:00,401910216,MIL @ OKC,Kel'el Ware,Starter,pts,no,15,4,0.75,0.751,0.001,settled,17,0
 2026-12-30T02:08:26+00:00,401910215,SA @ MEM,Dylan Harper,Starter,ast,yes,6,4,0.51,0.552,0.042,settled,6,1
 2026-12-30T02:08:26+00:00,401910215,SA @ MEM,Julian Champagnie,Starter,pts,no,10,3,0.75,0.754,0.004,settled,10,0
+2026-12-31T01:16:55+00:00,401910220,NO @ DET,Daniss Jenkins,Starter,reb,no,4,2,0.53,0.573,0.043,open,,
+2026-12-31T01:16:55+00:00,401910220,NO @ DET,Daniss Jenkins,Starter,ast,yes,6,5,0.79,0.831,0.041,open,,
+2026-12-31T01:16:55+00:00,401910220,NO @ DET,Ausar Thompson,Starter,pts,yes,10,8,0.81,0.831,0.021,open,,
+2026-12-31T01:16:55+00:00,401910220,NO @ DET,Duncan Robinson,Starter,reb,no,2,0,0.67,0.676,0.006,open,,
+2026-12-31T01:16:55+00:00,401910220,NO @ DET,Duncan Robinson,Starter,pts,no,15,6,0.65,0.655,0.005,open,,
+2026-12-31T02:07:42+00:00,401910222,BOS @ CHI,Caleb Wilson,Bench-OK,reb,yes,4,2,0.61,0.639,0.029,open,,
+2026-12-31T02:07:42+00:00,401910222,BOS @ CHI,Josh Giddey,Starter,reb,yes,6,3,0.57,0.575,0.005,open,,
