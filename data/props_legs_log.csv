@@ -168,3 +168,5 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-31T01:16:55+00:00,401910220,NO @ DET,Duncan Robinson,Starter,pts,no,15,6,0.65,0.655,0.005,open,,
 2026-12-31T02:07:42+00:00,401910222,BOS @ CHI,Caleb Wilson,Bench-OK,reb,yes,4,2,0.61,0.639,0.029,open,,
 2026-12-31T02:07:42+00:00,401910222,BOS @ CHI,Josh Giddey,Starter,reb,yes,6,3,0.57,0.575,0.005,open,,
+2026-12-31T03:08:30+00:00,401910223,PHI @ PHX,Tyrese Maxey,Starter,fg3,no,3,1,0.6,0.66,0.06,open,,
+2026-12-31T03:08:30+00:00,401910223,PHI @ PHX,Tyrese Maxey,Starter,pts,yes,30,24,0.82,0.839,0.019,open,,
