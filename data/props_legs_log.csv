@@ -174,3 +174,6 @@ logged_utc,gid,game,player,role,stat,side,line,now,price,chance,edge,status,fina
 2026-12-31T03:17:19+00:00,401910224,NY @ UTAH,Josh Hart,Starter,ast,yes,6,4,0.7,0.712,0.012,settled,6,1
 2026-12-31T03:17:19+00:00,401910224,NY @ UTAH,Lauri Markkanen,Starter,reb,no,8,3,0.75,0.76,0.01,settled,8,0
 2026-12-31T03:17:19+00:00,401910224,NY @ UTAH,Jalen Brunson,Starter,pts,yes,20,14,0.85,0.85,-0.0,settled,23,1
+2026-12-31T19:10:58+00:00,401910226,SA @ CHA,Victor Wembanyama,Starter,reb,no,12,5,0.46,0.503,0.043,open,,
+2026-12-31T19:10:58+00:00,401910226,SA @ CHA,Victor Wembanyama,Starter,pts,yes,30,18,0.65,0.692,0.042,open,,
+2026-12-31T19:10:58+00:00,401910226,SA @ CHA,Stephon Castle,Starter,ast,yes,10,7,0.63,0.635,0.005,open,,
