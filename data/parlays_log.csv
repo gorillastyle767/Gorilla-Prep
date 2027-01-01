@@ -174,3 +174,5 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-28,nba,401910208,Cavaliers @ Celtics,single,Evan Mobley|pts|15,0.65,1.54,settled,win,1/1,Evan Mobley pts 21/15 Y
 2026-12-30,nba,401910223,76ers @ Suns,single,Tyrese Maxey|3pm|U3,0.66,1.52,settled,win,1/1,Tyrese Maxey 3pm 1/U3 Y
 2026-12-31,nba,401910229,Magic @ Pacers,single,Aaron Nesmith|pts|20,0.57,1.75,settled,win,1/1,Aaron Nesmith pts 20/20 Y
+2026-12-31,nba,401910231,Nets @ Kings,main_3leg,Darius Acuff Jr.|pts|23; Zach LaVine|pts|16; Keegan Murray|pts|9,0.4,2.5,open,,,
+2026-12-31,nba,401910231,Nets @ Kings,safe_2leg,Darius Acuff Jr.|ast|5; Keegan Murray|pts|9,0.61,1.64,open,,,
