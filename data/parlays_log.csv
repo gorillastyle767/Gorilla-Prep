@@ -176,3 +176,7 @@ date_et,league,game_id,game,kind,legs,chance,min_payout,status,result,legs_hit,d
 2026-12-31,nba,401910229,Magic @ Pacers,single,Aaron Nesmith|pts|20,0.57,1.75,settled,win,1/1,Aaron Nesmith pts 20/20 Y
 2026-12-31,nba,401910231,Nets @ Kings,main_3leg,Darius Acuff Jr.|pts|23; Zach LaVine|pts|16; Keegan Murray|pts|9,0.4,2.5,open,,,
 2026-12-31,nba,401910231,Nets @ Kings,safe_2leg,Darius Acuff Jr.|ast|5; Keegan Murray|pts|9,0.61,1.64,open,,,
+2026-12-31,nba,401910231,Nets @ Kings,safe_2leg,Keegan Murray|reb|5; Mikel Brown Jr.|ast|4,0.74,1.35,open,,,
+2026-12-31,nba,401910231,Nets @ Kings,main_3leg,Keegan Murray|reb|5; Julius Randle|ast|4; Darius Acuff Jr.|ast|5,0.59,1.69,open,,,
+2026-12-31,nba,401910231,Nets @ Kings,safe_4leg,Keegan Murray|reb|5; Mikel Brown Jr.|ast|4; Julius Randle|reb|5; Zach LaVine|reb|4,0.49,2.04,open,,,
+2026-12-31,nba,401910231,Nets @ Kings,payout_4leg,Darius Acuff Jr.|ast|5; Zach LaVine|pts|16; Mikel Brown Jr.|pts|17; Danny Wolf|pts|11,0.32,3.12,open,,,
